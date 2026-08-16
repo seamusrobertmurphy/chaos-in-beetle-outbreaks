@@ -1,0 +1,169 @@
+---
+title: "Chaos in beetle outbreaks"
+subtitle: "PROVISIONAL TITLE. Neutral by design until the framing document is approved, and fixed by Seamus thereafter."
+date: today
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  PENDING. Written last, from the result, and reporting a null as a null.
+keywords:
+  - forest health monitoring
+  - bark beetle outbreaks
+format:
+  docx:
+    prefer-html: true
+    reference-doc: ../04.references/style-formal.docx
+    highlight-style: pygments
+  html:
+    toc: true
+    number-sections: false
+    embed-resources: true
+    code-fold: false
+    df-print: kable
+execute:
+  eval: true
+  echo: true
+  warning: false
+  message: false
+  error: true
+  comment: NA
+engine: knitr
+citeproc: true
+editor: visual
+bibliography: ../04.references/references.bib
+csl: ../04.references/apa.csl
+---
+
+```{r}
+#| label: setup
+#| echo: true
+#| output: false
+library(flextable)
+
+root <- normalizePath("..")
+inputs <- file.path(root, "02.inputs")
+outputs <- file.path(root, "03.outputs")
+derived <- file.path(inputs, "derived")
+tables <- file.path(outputs, "tables")
+
+# Figures are written to 03.outputs/figures as well as embedded, so the README
+# and any submission package reference committed files rather than extracting
+# images from a rendered document.
+#
+# The path must be relative to this document. Pandoc resolves an image src
+# against the document's directory, so an absolute path arrives as
+# "./Volumes/..." which resolves to nothing, and embed-resources then drops
+# every figure without failing the render.
+knitr::opts_chunk$set(fig.path = "../03.outputs/figures/",
+                      dpi = 300, dev = "png")
+
+# House table format: 9 pt, centred headers, numeric right and text left,
+# single line spacing, autofit to full width.
+fmt_tbl <- function(df, right = NULL) {
+  right_cols <- union(names(df)[vapply(df, is.numeric, TRUE)], right)
+  left_cols <- setdiff(names(df), right_cols)
+  ft <- flextable::flextable(df)
+  ft <- flextable::fontsize(ft, size = 9, part = "all")
+  ft <- flextable::align(ft, align = "center", part = "header")
+  if (length(right_cols))
+    ft <- flextable::align(ft, j = right_cols, align = "right", part = "body")
+  if (length(left_cols))
+    ft <- flextable::align(ft, j = left_cols, align = "left", part = "body")
+  ft <- flextable::line_spacing(ft, space = 1, part = "all")
+  ft <- flextable::padding(ft, padding.top = 1, padding.bottom = 1, part = "all")
+  flextable::set_table_properties(ft, layout = "autofit", width = 1)
+}
+
+# Every number in the prose is read from a saved table at render time. A table
+# that does not exist yet reads "pending" rather than failing the render or,
+# worse, silently carrying a number from a previous run.
+grab <- function(file) {
+  p <- file.path(tables, file)
+  if (file.exists(p)) utils::read.csv(p, stringsAsFactors = FALSE) else NULL
+}
+val <- function(df, row_col, row_val, col, digits = 3) {
+  if (is.null(df)) return("pending")
+  i <- which(df[[row_col]] == row_val)
+  if (!length(i)) return("pending")
+  v <- df[[col]][i[1]]
+  if (is.numeric(v)) formatC(v, format = "f", digits = digits) else as.character(v)
+}
+num <- function(x, digits = 3) if (is.null(x) || is.na(x)) "pending" else
+  formatC(x, format = "f", digits = digits)
+```
+
+# Introduction
+
+PENDING. The framing gate is open and blocking. Nothing is written here until the framing
+document in `docs/science-superpowers/questions/` exists and is approved, and the prior-work
+survey has fixed what this study adds to what exists.
+
+# Materials and methods
+
+PENDING. Written from the approved analysis plan, before outcome data are analysed.
+
+# Results
+
+PENDING. Results prose is generated from the saved tables rather than typed, so that it
+cannot say something the numbers do not, and so that it is written before the numbers exist
+without being written to suit them. Every sentence is conditional on a verdict or a sign;
+none assumes a direction.
+
+# Discussion and conclusions
+
+PENDING. Generated from the verdicts for the same reason the results are: so that the
+reading of the result is fixed before the result exists. Each branch is written to be
+publishable on its own terms, and the null branch is not a consolation paragraph.
+
+## Limitations
+
+PENDING.
+
+# Data availability
+
+PENDING. Public data only unless Seamus says otherwise; sources, licences and retrieval are
+recorded in `02.inputs/README.md` as each dataset arrives.
+
+# Analysis pipeline
+
+Every chunk in this section is guarded on its own output, so a render executes none of them,
+and each is wrapped in `local()` so that a pipeline object cannot replace one the document is
+using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the `pipe-purl`
+chunk below.
+
+```{r}
+#| label: pipe-purl
+#| echo: true
+#| output: false
+# Writes the Analysis pipeline chunks out to 05.scripts/ so that long jobs can
+# be run from a terminal without rendering the whole document. Files carry a
+# do-not-edit header; edits made there are lost on the next regeneration.
+local({
+  src <- knitr::current_input()
+  if (is.null(src) || !file.exists(src)) return(invisible(NULL))
+  txt <- readLines(src)
+  starts <- grep("^```\\{r\\}", txt)
+  labs <- vapply(starts, function(i) {
+    j <- i + which(grepl("^#\\| label:", txt[(i + 1):min(i + 6, length(txt))]))[1]
+    if (is.na(j)) "" else sub(".*label:\\s*", "", txt[j])
+  }, "")
+  keep <- grepl("^pipe-", labs) & labs != "pipe-purl"
+  for (k in which(keep)) {
+    i <- starts[k]
+    e <- i + which(txt[(i + 1):length(txt)] == "```")[1]
+    body <- txt[(i + 1):(e - 1)]
+    body <- body[!grepl("^#\\|", body)]
+    f <- file.path(root, "05.scripts", paste0(labs[k], ".R"))
+    writeLines(c("# GENERATED FILE. Do not edit.",
+                 "# Written from 01.manuscript/manuscript.qmd by the pipe-purl chunk.",
+                 "# Edit the chunk in the manuscript and regenerate; edits here are lost.",
+                 "# Run from the repository root.", "", body), f)
+  }
+})
+```
+
+# References
+
+::: {#refs}
+:::
