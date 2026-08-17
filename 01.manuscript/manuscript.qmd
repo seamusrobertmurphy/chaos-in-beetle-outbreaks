@@ -1,6 +1,6 @@
 ---
-title: "Chaos in beetle outbreaks"
-subtitle: "PROVISIONAL TITLE. Neutral by design until the framing document is approved, and fixed by Seamus thereafter."
+title: "Period structure of bark beetle disturbance along a temperature gradient: an empirical bifurcation diagram for British Columbia forests"
+subtitle: "PROVISIONAL TITLE. Adopted 2026-08-16, neutral by design until the models have run, and fixed by Seamus thereafter."
 date: today
 author:
   - name: Seamus Murphy
@@ -8,8 +8,11 @@ author:
 abstract: >
   PENDING. Written last, from the result, and reporting a null as a null.
 keywords:
-  - forest health monitoring
   - bark beetle outbreaks
+  - population dynamics
+  - bifurcation
+  - temperature gradient
+  - British Columbia
 format:
   docx:
     prefer-html: true

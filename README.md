@@ -1,4 +1,4 @@
-# Chaos in beetle outbreaks
+# Period structure of bark beetle disturbance along a temperature gradient: an empirical bifurcation diagram for British Columbia forests
 
 ## Abstract
 
