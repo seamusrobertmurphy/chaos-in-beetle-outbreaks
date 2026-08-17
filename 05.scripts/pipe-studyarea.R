@@ -10,6 +10,8 @@
 # WorldClim 2.1 at 10 arc-minutes is the recorded alternative; its server was
 # unreachable on the retrieval date, 2026-08-16.
 local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  derived <- file.path(root, "02.inputs", "derived")
   out <- file.path(derived, "bc-temperature.tif")
   if (file.exists(out)) return(invisible(NULL))
   reg <- sf::st_read(file.path(derived, "bc-nr-regions.geojson"), quiet = TRUE)

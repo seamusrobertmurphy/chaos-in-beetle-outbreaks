@@ -17,6 +17,7 @@ No outcome analysis is run on any file here until the pre-registration is frozen
 |---|---|---|---|---|
 | none (remote read) | CHELSA V2.1 bio1 climatology, 1981-2010, 30 arc-second | `os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif`, read as COG over HTTP by `05.scripts/pipe-studyarea.R` 2026-08-16 | **Unread.** The chelsa-climate.org licence page is script-rendered and could not be read on 2026-08-16; no licence file sits in the bucket. Recorded as unread, never assumed. Must be read before submission. | Only the BC window is transferred; cropped, projected to 1 km BC Albers, masked to regions, written to `derived/bc-temperature.tif`. Data citation Karger et al. 2017. |
 | not retrieved | WorldClim 2.1 bioclimatic variables, 10 arc-minute | worldclim.org / geodata.ucdavis.edu | Read from worldclim.org/about.html 2026-08-16: "The data are freely available for academic use and other non-commercial use... Using the data to create maps for publishing of academic research articles is allowed." | Preferred alternative with a read licence; `geodata.ucdavis.edu` was unreachable on 2026-08-16 (connection timeouts on direct probes). Swap back when the server returns if CHELSA's licence stays unread. |
+| `survey/` | Pest Infestation Polygons, multi-year archive | BC Data Catalogue record `450b67bb-02d5-4526-8bc0-ac7924125a1e`, file `pest_infestation_poly.zip`; this copy taken 2026-08-16 from `budworm-beetle-attribution-test`, which retrieved it from the catalogue the same day | Open Government Licence - British Columbia, `license_title` read from the catalogue API 2026-08-16 in the sibling's manifest | 769,472,357 bytes; SHA-256 `ee982aa8...57f871` matches the sibling's recorded hash exactly. File Geodatabase in a zip, layer `pest_infestation_poly`, 1,172,716 polygons, EPSG:3005, fields incl. species code, severity code, capture year, hectares. A HEAD request on the source URL returns 404 while GET returns the file. Unpacked by `05.scripts/pipe-scan.R`. |
 
 ## Derived
 
@@ -26,7 +27,12 @@ small table the manuscript cites.
 | File | Built by | Contents |
 |---|---|---|
 | `bc-nr-regions.geojson` | Copied 2026-08-16 from `budworm-beetle-attribution-test` (formerly `pine-fir-beetle-attribution-test`), where its `sel-12-selection-map.R` fetched it | BC natural resource regions, 8 features, EPSG 3005, simplified at 500 m. Original source: BC openmaps WFS layer `WHSE_ADMIN_BOUNDARIES.ADM_NR_REGIONS_SPG`, Open Government Licence - British Columbia. Hash in `SHA256SUMS.txt`. |
-| `bc-temperature.tif` | `pipe-studyarea` chunk via `05.scripts/pipe-studyarea.R` | WorldClim bio1 annual mean temperature, cropped, projected to EPSG 3005, masked to the regions. Gitignored. |
+| `bc-temperature.tif` | `pipe-studyarea` chunk via `05.scripts/pipe-studyarea.R` | CHELSA bio1 annual mean temperature, cropped, projected to 1 km EPSG 3005, masked to the regions. Gitignored. |
+| `agent-code-lookup.csv` | Copied 2026-08-16 from `budworm-beetle-attribution-test` | 44 pest species codes with common and Latin names, harvested there from the current-year web service. |
+| `agent-scan.csv` | `pipe-scan` | Polygon count and mapped hectares per species code and capture year, one SQLite pass over the archive's attribute table. |
+| `agent-choice.csv` | `pipe-scan` | The selected agent under the pre-stated counting rule, with the analysis window bounds. |
+| `agent-polys.gpkg` | `pipe-extract` | The selected agent's polygons, all severities and years, streamed out of the File Geodatabase. Gitignored. |
+| `regional-series.csv` | `pipe-series` | Damage extent and newly affected area per region and year, 500 m rasterised, three-year persistence horizon. |
 
 ## Planned
 

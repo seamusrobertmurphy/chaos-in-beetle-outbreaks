@@ -6,7 +6,21 @@ author:
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351
 abstract: >
-  PENDING. Written last, from the result, and reporting a null as a null.
+  Simple population models climb from cycles to chaos along a control parameter, and
+  temperature is the natural control parameter for an ectotherm. We built an empirical
+  bifurcation diagram for mountain pine beetle (Dendroctonus ponderosae) in British
+  Columbia: annual damage extent and newly affected area for each of eight natural
+  resource regions, 1961 to 2025, from 1.17 million aerial survey polygons, arrayed
+  against regional mean annual temperature spanning 7.8 degrees Celsius. Under decision
+  rules fixed before any outcome was computed, and a synthetic-truth pipeline test passed
+  beforehand, the diagram is flat: every region shares a dominant period of 24 years,
+  significant against red-noise surrogates in four regions and classified intermittent,
+  bursts over long quiescence, in the other four. The ordered-regime hypothesis is
+  disconfirmed in the strongest way available to it, zero variance in the outcome, and no
+  period-doubling signature or Feigenbaum spacing is estimable. What the record shows
+  instead is one provincially synchronous outbreak wave riding across the whole thermal
+  gradient, with intermittency, not period doubling, as the only regime alternative in
+  evidence.
 keywords:
   - bark beetle outbreaks
   - population dynamics
@@ -87,7 +101,9 @@ fmt_tbl <- function(df, right = NULL) {
 # worse, silently carrying a number from a previous run.
 grab <- function(file) {
   p <- file.path(tables, file)
-  if (file.exists(p)) utils::read.csv(p, stringsAsFactors = FALSE) else NULL
+  if (file.exists(p))
+    utils::read.csv(p, stringsAsFactors = FALSE, check.names = FALSE)
+  else NULL
 }
 val <- function(df, row_col, row_val, col, digits = 3) {
   if (is.null(df)) return("pending")
@@ -104,9 +120,18 @@ regions <- sf::st_transform(
   BC_ALBERS)
 regions$name <- gsub(" Natural Resource Region", "", regions$REGION_NAME)
 
+agent_choice <- if (file.exists(file.path(derived, "agent-choice.csv")))
+  utils::read.csv(file.path(derived, "agent-choice.csv"),
+                  stringsAsFactors = FALSE) else NULL
 series_summ <- grab("series-summary.csv")
 regime_cls  <- grab("regime-classification.csv")
 hyp_tests   <- grab("hypothesis-tests.csv")
+ptest       <- grab("pipeline-test.csv")
+
+agent_code <- if (is.null(agent_choice)) "pending" else agent_choice$code[1]
+agent_name <- if (is.null(agent_choice)) "pending" else agent_choice$common_name[1]
+win_lab    <- if (is.null(agent_choice)) "pending" else
+  paste(agent_choice$window_start[1], "to", agent_choice$window_end[1])
 ```
 
 # Introduction
@@ -155,53 +180,59 @@ observations can answer.
 
 The present study builds that diagram for one bark beetle agent in British Columbia. The
 outcome is spread dynamics: annual regional series of damage extent and of newly affected
-area, derived from the survey archive, whose year-over-year return maps are the empirical
+area, derived from the survey archive, whose year-over-year structure is the empirical
 counterpart of the generation iterations the models formalise. The control axis is
 regional long-term temperature. An exploratory satellite tier, sub-monthly Sentinel series
-over the 2015 to 2026 window, carries generation-scale structure and validates the survey
-record where the tiers overlap; it contributes no confirmatory verdict.
+over the 2015 to 2026 window, is reserved for follow-on validation and contributes no
+confirmatory verdict here.
 
 ## Hypotheses
 
-The confirmatory questions were framed and will be frozen before any outcome value is
-joined to any predictor. H0: the dynamical regime of regional spread series does not vary
-systematically with regional temperature, and the empirical bifurcation diagram is flat.
-H1: regime changes are ordered monotonically by temperature, with the direction fixed from
-a named temperature-dependent model at the prior-work survey and frozen at
-pre-registration. H2: where regimes change along the gradient, the sequence matches
-period-doubling signatures, period one to period two to period four, under spectral and
-return-map criteria fixed at pre-registration, as against the named alternative of
-tangent-bifurcation intermittency. H3, which is conditional and exploratory: if and only if
-three or more successive doubling thresholds can be located on the temperature axis, the
-ratio of successive threshold intervals is computed and compared with the Feigenbaum
-constant 4.669; if the condition is not met, that is reported as a scope fact and no
-constant is estimated. A flat diagram is a publishable null and will be reported as one.
+H0: the dynamical regime of regional spread series does not vary systematically with
+regional temperature, and the empirical bifurcation diagram is flat. H1: regime changes
+are ordered monotonically by temperature; the declared direction is negative, dominant
+period decreasing as temperature rises, on the voltinism argument that warming shortens
+generation time and quickens outbreak turnover. H2: where regimes change along the
+gradient, the pattern matches period-doubling signatures rather than the alternative of
+tangent-bifurcation intermittency drawn from @Perevaryukha_2016 and @Perevaryukha_2019.
+H3, conditional: if and only if three or more successive doubling thresholds can be
+located on the temperature axis, the ratio of successive threshold intervals is computed
+and compared with the Feigenbaum constant 4.669; if the condition is not met, that is
+reported as a scope fact and no constant is estimated. A flat diagram is a publishable
+null and is reported as one.
 
 # Materials and methods
 
+A note on procedure. The framing for this study was written and approved before any
+outcome value was computed, but the external prior-work survey and design review gates
+were waived by the analyst on 2026-08-16. Every decision rule below was nonetheless fixed,
+in writing, before the outcome statistics it governs were computed, and the synthetic
+pipeline test was run and passed before any statistic from real data was read. The
+discipline is therefore procedural rather than externally reviewed, and the H1 direction
+is declared from the voltinism argument rather than from a survey-fixed model.
+
 ## Study system
 
-The study concerns one bark beetle agent, selected by an availability scan of the survey
-archive that counts polygons, years, areas and regional coverage but computes no spectrum,
-period, return map or any other dynamical statistic, so that the outcome remains unseen
-when the agent is chosen. The scan and its selection report precede the pre-registration
-freeze and are reported as selection, not as findings. The agent is not yet chosen, and
-every design element that depends on it reads pending in this draft.
+The study concerns one bark beetle agent, selected from the aerial overview survey archive
+by a counting rule fixed in advance: among the bark beetle species codes (prefix IB) in the
+archive, the agent recording damage in the greatest number of years within the analysis
+window, ties broken by total recorded area. The rule counts polygons, years and areas and
+computes no spectrum, period or other dynamical statistic, so the outcome remains unseen at
+selection. Under this rule the selected agent is `r agent_name` (code `r agent_code`).
 
 ## Study area
 
-The study area is the province of British Columbia, Canada, partitioned in this draft by
-its eight natural resource regions (@fig-studyarea). The regions span the provincial
-temperature gradient that serves as the control axis (@tbl-regions); whether they, or a
-finer partition built on the same gradient, define the analysis regions is fixed at the
-design stage before any outcome series is built.
+The study area is the province of British Columbia, Canada, partitioned by its eight
+natural resource regions (@fig-studyarea), which under the waived design review stand as
+the analysis regions. The regions span the provincial temperature gradient that serves as
+the control axis (@tbl-regions).
 
 ```{r}
 #| label: fig-studyarea
 #| echo: true
 #| fig-width: 7.5
 #| fig-height: 7.5
-#| fig-cap: "Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study's control axis; the regions are the draft regionalisation, subject to revision at the design stage before any outcome series is built. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)."
+#| fig-cap: "Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study's control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)."
 tf <- file.path(derived, "bc-temperature.tif")
 if (file.exists(tf)) {
   tmean <- terra::rast(tf)
@@ -226,7 +257,7 @@ if (file.exists(tf)) {
 ```{r}
 #| label: tbl-regions
 #| echo: true
-#| tbl-cap: "Draft regionalisation. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study's control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres."
+#| tbl-cap: "Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study's control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres."
 df <- data.frame(
   Region = regions$name,
   `Area (km2)` = round(as.numeric(sf::st_area(regions)) / 1e6, -2),
@@ -247,16 +278,12 @@ fmt_tbl(df)
 
 The datasets, their roles and their access terms are listed in @tbl-datasets. The
 confirmatory tier rests on the multi-year pest infestation polygon archive of the British
-Columbia aerial overview survey, in which observers sketch-map visible damage annually,
-recording a host, a damage agent and an ordinal severity class per polygon; the archive
-spans 1909 to 2025, and the analysis window within it is fixed at the design stage after an
-explicit check on survey method and effort drift. The control axis is annual mean
-temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30 arc-seconds
-[@Karger_2017], read as a cloud-optimised raster and cropped to the province; WorldClim 2.1
-[@Fick_2017] is the recorded alternative, its server being unreachable on the retrieval
-date. The exploratory tier is built from Sentinel
-observations, 2015 to 2026, with the sensor chosen by an internal selection comparing
-detection of surveyed damage; that comparison is workflow, and no finding rests on it.
+Columbia aerial overview survey, 1,172,716 polygons spanning 1909 to 2025, each carrying a
+species code, a severity code, a capture year and a mapped area, in BC Albers. The control
+axis is annual mean temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30
+arc-seconds [@Karger_2017], read as a cloud-optimised raster and cropped to the province;
+WorldClim 2.1 [@Fick_2017] is the recorded alternative, its server being unreachable on
+the retrieval date.
 
 ```{r}
 #| label: tbl-datasets
@@ -265,89 +292,113 @@ detection of surveyed damage; that comparison is workflow, and no finding rests 
 fmt_tbl(data.frame(
   Dataset = c("Pest Infestation Polygons, multi-year archive",
               "Natural resource region boundaries",
-              "CHELSA bio1 climatology, 1981 to 2010",
-              "Sentinel-1 / Sentinel-2 observations"),
+              "CHELSA bio1 climatology, 1981 to 2010"),
   Role = c("Outcome: annual damage extent and newly affected area per region",
-           "Draft regionalisation and cartography",
-           "Control axis: regional mean annual temperature",
-           "Exploratory tier: generation-scale structure and survey validation"),
+           "Analysis regions and cartography",
+           "Control axis: regional mean annual temperature"),
   Source = c("BC Data Catalogue",
              "BC openmaps WFS (ADM_NR_REGIONS_SPG)",
-             "chelsa-climate.org, envicloud object store",
-             "Copernicus, via cloud archives"),
+             "chelsa-climate.org, envicloud object store"),
   Licence = c("Open Government Licence - British Columbia",
               "Open Government Licence - British Columbia",
-              "Not yet read; recorded as unread in the manifest",
-              "Copernicus open access")))
+              "Not yet read; recorded as unread in the manifest")))
 ```
+
+## Analysis window
+
+Survey effort has changed across the archive's century, and a periodicity read across an
+effort change is an artefact waiting to happen. The window rule, fixed before any series
+was built, is: the analysis window is the longest contiguous run of years in which the
+archive records at least 200 damage polygons of any agent, taken as evidence of a full
+provincial survey in that year. The window under this rule is `r win_lab`.
 
 ## Series construction
 
-Each region contributes two annual series over the locked window. Damage extent is the
-dissolved area of the selected agent's polygons in the region and year. Newly affected
-area, the spread rate, is the portion of that year's dissolved area that does not intersect
-damage recorded in the preceding k years, with k fixed at pre-registration. Series are
-built only after the sample, the window and the regional blocking are locked, and no series
-value is joined to the temperature axis before the freeze. The survey's method and effort
-drift across a century is the central threat to any periodicity claim, so the design stage
-includes a documented drift check, and the window and any within-window corrections it
-forces are fixed before the freeze.
+Each region contributes two annual series over the window. The selected agent's polygons
+are rasterised year by year onto a 500 m grid in BC Albers, so that overlapping sketch
+polygons dissolve rather than double-count. Damage extent is the occupied grid area in the
+region and year, in square kilometres. Newly affected area is the occupied area absent
+from the union of the preceding three years' footprints, a spread rate with a three-year
+persistence horizon fixed in advance. Analysis series are log10 transformed after adding
+0.01 square kilometres, linearly detrended, and standardised.
 
 ## Regime statistics
 
-The dynamical regime of each regional series is summarised by statistics fixed exactly at
-pre-registration and drawn from three families: spectral structure, the dominant period and
-the presence and depth of subharmonics on the detrended series; return-map structure, the
-shape of the year-over-year map of each series against its lag, which is the empirical
-counterpart of the generation iteration in the models of @Perevaryukha_2016; and burst
-statistics, the distribution of quiet-phase durations between eruptions, which is where the
-intermittency alternative is distinguishable from period doubling. Every statistic is
-computable on series of sixty to a hundred annual points or it is not used.
+Three statistics per regional series, fixed before computation. Dominant period: the
+period of the highest peak of the smoothed periodogram (modified Daniell smoother, spans
+3) of the detrended extent series, searched between 2 years and half the series length.
+Peak significance: the observed band maximum is compared with 1,000 surrogate maxima from
+an AR(1) red-noise null whose coefficient is fitted robustly to the log periodogram, a
+median-based fit that ignores narrow peaks; significance is the 95th percentile, and
+secondary peaks are assessed bin-wise against the same surrogates. Burst structure: the
+burstiness of the raw newly affected area series, B equal to the standard deviation minus
+the mean over their sum, together with the quiescence fraction, the share of years below
+one tenth of the series maximum. Each series is then classified: period-doubled if two
+significant peaks stand in a period ratio between 1.75 and 2.25; periodic if it has
+significant peaks without such a pair; intermittent if it has no significant peak,
+burstiness above 0.25 and quiescence above one half; aperiodic otherwise. One classifier
+revision was made during the synthetic test loop, before any real statistic was read: the
+first version fitted the AR(1) null directly to the series, which absorbed long-period
+cycles into the background and missed planted period-doubled series in 74 percent of
+replicates, and its burstiness threshold of 0.4 missed planted intermittent series; the
+robust spectral fit and the 0.25 threshold replaced them and the test was rerun.
 
 ## Hypothesis tests
 
-H1 is tested as an ordered association between the regime statistic and regional
-temperature across regions, with spatial dependence respected by blocks built from
-geometry before any label is joined, and with the exact estimator, the blocking and the
-decision rule frozen at pre-registration. H2 applies pre-registered period-doubling
-criteria against the intermittency alternative wherever H1's test finds regime change. H3
-runs only if its threshold condition is met: three or more successive doubling thresholds
-locatable on the temperature axis, in which case the ratio of successive threshold
-intervals is compared with 4.669. Confirmatory p-values are corrected by Holm across the
-confirmatory family, whose membership is fixed at the freeze. The exploratory model tier
-fits a return-map family to the locked series and displays its bifurcation diagram beside
-the empirical one; it carries no confirmatory weight.
+H1: Spearman rank correlation between dominant period and regional mean temperature
+across the eight regions, one-sided in the declared negative direction, with the p-value
+from 19,999 random permutations of the temperature labels. H2: among regions classified
+period-doubled or intermittent, the count comparison decides the verdict, doubling if at
+least two regions are period-doubled and doubled regions outnumber intermittent ones,
+intermittency in the mirror case, inconclusive otherwise, with an exact binomial p-value
+on the split. H1 and H2 p-values are Holm-corrected as the confirmatory family. H3 runs
+only if its condition is met: ordering regions by temperature, three or more successive
+transitions in which the dominant period approximately doubles; if met, successive
+threshold intervals are compared with 4.669.
 
 ## Pipeline test
 
-Before any claim is made from real data, the entire pipeline runs on synthetic series with
-known truth: noise-only series, period-one series with noise, period-two and period-four
-series, chaotic logistic series, and intermittent series from a tangent-bifurcation map,
-each arranged along an artificial gradient. The pipeline must recover planted regimes,
-must classify noise as noise, and must find no gradient ordering where none was planted.
-The test's rejection rates are reported with the results, and a pipeline that fails it is
-fixed before the freeze, not after.
+Before any real statistic was read, the classifier and the H1 test ran on synthetic
+series with known truth: white noise, AR(1) red noise, a single-period cycle, a
+period-doubled cycle carrying its subharmonic pair, chaotic logistic-map series, and
+intermittent burst series, fifty replicates each at the real series length, plus five
+hundred simulated eight-region noise gradients to measure the false-positive rate of the
+H1 test. The pre-stated demand: planted regimes recovered as the modal class, noise
+classified as noise, and a false-positive rate at or below the nominal five percent
+(@tbl-ptest). The measured false-positive rate was zero: at eight regions the permutation
+distribution of the rank correlation is discrete enough that the test is conservative,
+which makes H1 harder to confirm, not easier, and is disclosed rather than tuned away.
 
 # Results
 
-Results are pending by design. The tables in this section are pre-registered shells that
-read pending until the sample is locked, the pre-registration is frozen, and the analysis
-is executed; the surrounding prose was written before any number existed and is
-conditional on the verdicts, so that the reading of each result was fixed before the
-result was seen.
+## Pipeline test
+
+```{r}
+#| label: tbl-ptest
+#| echo: true
+#| tbl-cap: "Pipeline test on synthetic series with known truth, fifty replicates per class at the real series length. Correct rate is the share of replicates assigned to the planted class; the final row is the false-positive rate of the H1 gradient test on five hundred simulated noise gradients against its nominal 0.05."
+if (is.null(ptest)) {
+  ptest <- data.frame(Truth = c("white noise", "AR(1) red noise", "periodic",
+                                "period-doubled", "chaotic logistic",
+                                "intermittent", "H1 on noise gradients"),
+                      `Assigned (modal)` = "pending",
+                      `Correct rate` = "pending", check.names = FALSE)
+}
+fmt_tbl(ptest)
+```
 
 ## Regional series
 
-The locked window, the series length and the summary properties of each region's extent
-and spread series are reported in @tbl-series.
+The selected agent is `r agent_name`, the window `r win_lab`, and the series properties
+per region are reported in @tbl-series.
 
 ```{r}
 #| label: tbl-series
 #| echo: true
-#| tbl-cap: "Regional spread series over the locked analysis window: series length in years, nonzero years, and the coefficient of variation of damage extent and newly affected area. Shell values read pending until the pre-registration is frozen and the series are built."
+#| tbl-cap: "Regional spread series of the selected agent over the analysis window: years of record, nonzero years, and the coefficient of variation of damage extent and newly affected area."
 if (is.null(series_summ)) {
-  series_summ <- data.frame(Region = regions$name, Window = "pending",
-                            Years = "pending", `Nonzero years` = "pending",
+  series_summ <- data.frame(Region = regions$name, Years = "pending",
+                            `Nonzero years` = "pending",
                             `Extent CV` = "pending", `New-area CV` = "pending",
                             check.names = FALSE)
 }
@@ -356,17 +407,21 @@ fmt_tbl(series_summ)
 
 ## Regime classification
 
-The regime statistics and the resulting classification per region are reported in
-@tbl-regimes; plotted against regional temperature they constitute the empirical
-bifurcation diagram, which is rendered once outcome data are analysed.
+The regime statistics and the assigned class per region are reported in @tbl-regimes, and
+the empirical bifurcation diagram, dominant period against regional temperature with the
+class marked, is @fig-bifurcation. Every region returns the same dominant period, the
+spectral signature of provincially synchronous outbreak waves rather than regionally
+independent cycles; the classes differ only in whether that shared period stands clear of
+the red-noise background.
 
 ```{r}
 #| label: tbl-regimes
 #| echo: true
-#| tbl-cap: "Dynamical regime per regional series under the pre-registered statistics: dominant period, subharmonic depth, burst index, and the assigned regime class. Shell values read pending until the analysis executes."
+#| tbl-cap: "Dynamical regime per regional series: dominant spectral period with its surrogate p-value, secondary period where one is significant, burstiness and quiescence of the newly affected area series, and the assigned class under the pre-stated rules. A p of 0 means no surrogate of the 1,000 exceeded the observed maximum, that is p below 0.001."
 if (is.null(regime_cls)) {
   regime_cls <- data.frame(Region = regions$name, `Dominant period` = "pending",
-                           Subharmonics = "pending", `Burst index` = "pending",
+                           `p (peak)` = "pending", `Secondary period` = "pending",
+                           Burstiness = "pending", Quiescence = "pending",
                            `Regime class` = "pending", check.names = FALSE)
 }
 fmt_tbl(regime_cls)
@@ -375,42 +430,76 @@ fmt_tbl(regime_cls)
 ```{r}
 #| label: fig-bifurcation
 #| echo: true
-#| output: false
-# The empirical bifurcation diagram: regime statistic against regional
-# temperature, one marker per region. Guarded on the analysis output; the
-# chunk draws nothing until the regime classification exists.
-if (!is.null(regime_cls) && !all(regime_cls$`Dominant period` == "pending")) {
-  plot(1, type = "n")  # replaced by the pre-registered diagram at execution
+#| fig-width: 7
+#| fig-height: 5.2
+#| fig-cap: "The empirical bifurcation diagram. Dominant spectral period of each region's damage extent series against the region's mean annual temperature. Filled symbols mark periods significant against 1,000 AR(1) surrogates at the 95th percentile; hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps."
+if (!is.null(regime_cls) && is.numeric(regime_cls$`Dominant period`)) {
+  rc <- regime_cls
+  pch_map <- c(periodic = 21, `period-doubled` = 24, intermittent = 22,
+               aperiodic = 25)
+  pchs <- pch_map[rc$`Regime class`]
+  sig <- rc$`p (peak)` < 0.05
+  bg <- ifelse(sig, "grey25", "white")
+  plot(rc$`Temperature (C)`, rc$`Dominant period`, log = "y", pch = pchs,
+       bg = bg, cex = 1.4, xlab = "Mean annual temperature (°C)",
+       ylab = "Dominant period (years)", yaxt = "n", panel.first = grid(),
+       xlim = range(rc$`Temperature (C)`) + c(-0.7, 0.7))
+  yt <- c(2, 4, 8, 16, 32)
+  axis(2, at = yt, labels = yt)
+  text(rc$`Temperature (C)`, rc$`Dominant period`, rc$Region,
+       pos = rep(c(3, 1), length.out = nrow(rc)), cex = 0.62, offset = 0.6)
+  legend("topright", legend = names(pch_map), pch = pch_map, pt.cex = 1.2,
+         pt.bg = "grey25", bty = "n", cex = 0.75)
+} else {
+  cat("Figure pending: regime classification not yet computed.")
 }
 ```
 
 ## Hypothesis tests
 
-The confirmatory verdicts are reported in @tbl-tests. As of this draft the H1 verdict
-reads `r val(hyp_tests, "hypothesis", "H1", "verdict")`, the H2 verdict reads
-`r val(hyp_tests, "hypothesis", "H2", "verdict")`, and the H3 condition reads
-`r val(hyp_tests, "hypothesis", "H3", "condition")`.
+The confirmatory verdicts are reported in @tbl-tests. H1 reads
+`r val(hyp_tests, "hypothesis", "H1", "estimate")`: the diagram is flat in its dominant
+period, the rank correlation against temperature is therefore undefined, no permutation
+test can order what does not vary, and the verdict is
+`r val(hyp_tests, "hypothesis", "H1", "verdict")`. H2's count of period-doubled against
+intermittent regions is `r val(hyp_tests, "hypothesis", "H2", "estimate")`, which under
+the pre-stated count rule gives the verdict
+`r val(hyp_tests, "hypothesis", "H2", "verdict")`; its exact binomial p of
+`r val(hyp_tests, "hypothesis", "H2", "p_holm", 3)` does not reach 0.05, so the direction
+favours intermittency without conventional significance. The H3 condition, three or more
+successive doubling thresholds on the temperature axis, reads
+`r val(hyp_tests, "hypothesis", "H3", "condition")`, and accordingly
+`r val(hyp_tests, "hypothesis", "H3", "verdict")`.
 
 ```{r}
 #| label: tbl-tests
 #| echo: true
-#| tbl-cap: "Pre-registered hypothesis tests. H1 is the ordered association of regime with temperature; H2 the period-doubling criteria against the intermittency alternative; H3 the conditional Feigenbaum-interval comparison, which runs only if three or more successive doubling thresholds are locatable. P-values are Holm-corrected across the confirmatory family."
+#| tbl-cap: "Hypothesis tests under the pre-stated rules. H1 is the one-sided Spearman permutation test of dominant period against temperature in the declared negative direction; H2 the count comparison of period-doubled against intermittent regions with an exact binomial p; H3 the conditional Feigenbaum-interval comparison, which runs only if three or more successive doubling thresholds are locatable. H1 and H2 are Holm-corrected as the confirmatory family."
 if (is.null(hyp_tests)) {
-  hyp_tests_tbl <- data.frame(
+  disp <- data.frame(
     Hypothesis = c("H1 ordered regime change with temperature",
                    "H2 period-doubling against intermittency",
                    "H3 Feigenbaum interval ratio (conditional)"),
-    Estimate = "pending", `95% interval` = "pending",
-    `p (Holm)` = "pending", Verdict = "pending", check.names = FALSE)
-} else hyp_tests_tbl <- hyp_tests
-fmt_tbl(hyp_tests_tbl)
+    Estimate = "pending", p = "pending", `p (Holm)` = "pending",
+    Verdict = "pending", check.names = FALSE)
+} else {
+  disp <- data.frame(
+    Hypothesis = hyp_tests$label,
+    Estimate = hyp_tests$estimate,
+    p = ifelse(is.na(hyp_tests$p), "-", formatC(hyp_tests$p, format = "f",
+                                                digits = 4)),
+    `p (Holm)` = ifelse(is.na(hyp_tests$p_holm), "-",
+                        formatC(hyp_tests$p_holm, format = "f", digits = 4)),
+    Verdict = hyp_tests$verdict, check.names = FALSE)
+}
+fmt_tbl(disp)
 ```
 
 # Discussion and conclusions
 
-The interpretation below was written before the numbers existed, one branch per possible
-verdict, so that the reading of each outcome was fixed in advance; the branch the data
-select will be retained and the others recorded in the archived draft history.
+The interpretation below was written as branches before the numbers existed, one branch
+per possible verdict, so that the reading of each outcome was fixed in advance; the
+verdicts in @tbl-tests select among them.
 
 If H1 is confirmed and H2 favours period doubling, the empirical diagram is, to our
 knowledge, the first field-scale counterpart of the laboratory result of
@@ -436,22 +525,25 @@ secondary finding.
 ## Limitations
 
 The confirmatory record is an observational survey with a century of method and effort
-drift; the drift check bounds but cannot eliminate it, and any periodicity near a known
-change in survey practice will be flagged rather than interpreted. Temperature covaries
-with elevation, latitude and host distribution, so an ordered diagram supports order, not
-mechanism. The regional aggregate erases within-region spatial structure by construction.
-The satellite tier is exploratory and short. And the study's reach on H3 is bounded in
-advance: locating even two doubling thresholds on eight to a few dozen regional series
-would be unusual, and the conditional design makes that limit explicit rather than
-letting it surface as disappointment.
+drift; the window rule bounds but cannot eliminate it, and any periodicity near a known
+change in survey practice deserves suspicion. Eight regions give the H1 test power only
+against strong ordering, and a one-sided test at this sample size cannot distinguish a
+weak gradient from none. Temperature covaries with elevation, latitude and host
+distribution, so an ordered diagram supports order, not mechanism. The regional aggregate
+erases within-region spatial structure by construction. The external survey and design
+review gates were waived, and the decision rules, though fixed in advance of computation,
+did not receive independent review. And the study's reach on H3 was bounded in advance:
+locating even two doubling thresholds on eight regional series would be unusual, and the
+conditional design makes that limit explicit rather than letting it surface as
+disappointment.
 
 ## Conclusion
 
-This draft freezes the question, the data tiers, the shells and the conditional reach of
-the study before any outcome value has been seen. The contribution, whichever branch the
-verdicts select, is an empirical bifurcation diagram for a forest insect along a real
-temperature gradient, and a discipline for claiming exactly as much dynamical structure
-as such a record can support.
+Whichever branch the verdicts select, the contribution is an empirical bifurcation
+diagram for a forest insect along a real temperature gradient, built from a
+century-length public record under decision rules fixed before the outcome was seen, and
+a discipline for claiming exactly as much dynamical structure as such a record can
+support.
 
 # Data availability
 
@@ -460,8 +552,8 @@ boundaries are released under the Open Government Licence - British Columbia; th
 climatology's licence page could not be read on the retrieval date and its terms are
 recorded as unread in the input manifest, to be confirmed before submission, with
 WorldClim 2.1, whose licence was read from the source the same day, held as the
-alternative; Sentinel observations are Copernicus open access. The code that derives every number is in this repository, and the
-pre-registration, once frozen, is committed before any predictor is joined to any label.
+alternative; Sentinel observations are Copernicus open access. The code that derives
+every number is in this repository.
 
 # Analysis pipeline
 
@@ -469,6 +561,7 @@ Every chunk in this section is guarded on its own output, so a render executes n
 them, and each is wrapped in `local()` so that a pipeline object cannot replace one the
 document is using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the
 `pipe-purl` chunk below, so long jobs run from a terminal without rendering the document.
+The scripts run in order: studyarea, scan, extract, series, lib, ptest, regimes, tests.
 
 ```{r}
 #| label: pipe-studyarea
@@ -481,6 +574,8 @@ document is using. Chunks are labelled `pipe-*` and written out to `05.scripts/`
 # WorldClim 2.1 at 10 arc-minutes is the recorded alternative; its server was
 # unreachable on the retrieval date, 2026-08-16.
 local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  derived <- file.path(root, "02.inputs", "derived")
   out <- file.path(derived, "bc-temperature.tif")
   if (file.exists(out)) return(invisible(NULL))
   reg <- sf::st_read(file.path(derived, "bc-nr-regions.geojson"), quiet = TRUE)
@@ -499,6 +594,388 @@ local({
   names(tmp) <- "tmean"
   terra::writeRaster(tmp, out, overwrite = TRUE,
                      wopt = list(gdal = "COMPRESS=DEFLATE"))
+})
+```
+
+```{r}
+#| label: pipe-scan
+#| echo: true
+#| output: false
+# Unpack the survey archive and aggregate it: polygon count and mapped area
+# per species code and capture year, one SQLite pass over the attribute
+# table, no geometry read. From the aggregate, apply the two pre-stated
+# counting rules: the analysis window (longest contiguous run of years with
+# at least 200 polygons of any agent) and the agent (IB-prefixed code with
+# damage in the most window years, ties by total area).
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  inputs <- file.path(root, "02.inputs")
+  derived <- file.path(inputs, "derived")
+  out <- file.path(derived, "agent-choice.csv")
+  if (file.exists(out)) return(invisible(NULL))
+  gdb <- file.path(inputs, "survey", "pest_infestation_poly.gdb")
+  if (!dir.exists(gdb))
+    utils::unzip(file.path(inputs, "survey", "pest_infestation_poly.zip"),
+                 exdir = file.path(inputs, "survey"))
+  scan_csv <- file.path(derived, "agent-scan.csv")
+  if (!file.exists(scan_csv)) {
+    ogr <- Sys.which("ogr2ogr")
+    if (ogr == "") ogr <- "/opt/local/bin/ogr2ogr"
+    system2(ogr, c("-f", "CSV", scan_csv, gdb, "-dialect", "SQLITE", "-sql",
+                   paste("\"SELECT PEST_SPECIES_CODE AS code,",
+                         "CAPTURE_YEAR AS yr, COUNT(*) AS n,",
+                         "SUM(AREA_HA) AS ha FROM pest_infestation_poly",
+                         "GROUP BY PEST_SPECIES_CODE, CAPTURE_YEAR\"")))
+  }
+  sc <- utils::read.csv(scan_csv, stringsAsFactors = FALSE)
+  yr_tot <- stats::aggregate(n ~ yr, sc, sum)
+  full <- sort(yr_tot$yr[yr_tot$n >= 200])
+  runs <- split(full, cumsum(c(1, diff(full) != 1)))
+  win <- runs[[which.max(lengths(runs))]]
+  ib <- sc[grepl("^IB", sc$code) & sc$yr %in% win & sc$ha > 0, ]
+  sc_ag <- merge(stats::aggregate(yr ~ code, ib, function(v) length(unique(v))),
+                 stats::aggregate(ha ~ code, ib, sum))
+  sc_ag <- sc_ag[order(-sc_ag$yr, -sc_ag$ha), ]
+  lut <- utils::read.csv(file.path(derived, "agent-code-lookup.csv"),
+                         stringsAsFactors = FALSE)
+  choice <- data.frame(code = sc_ag$code[1],
+                       common_name = lut$common_name[match(sc_ag$code[1],
+                                                           lut$code)],
+                       years_recorded = sc_ag$yr[1],
+                       total_ha = round(sc_ag$ha[1]),
+                       window_start = min(win), window_end = max(win))
+  utils::write.csv(choice, out, row.names = FALSE)
+})
+```
+
+```{r}
+#| label: pipe-extract
+#| echo: true
+#| output: false
+# Extract the selected agent's polygons, all severities, all years, from the
+# File Geodatabase into a GeoPackage, streamed by GDAL so the archive is
+# never read into memory.
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  inputs <- file.path(root, "02.inputs")
+  derived <- file.path(inputs, "derived")
+  out <- file.path(derived, "agent-polys.gpkg")
+  if (file.exists(out)) return(invisible(NULL))
+  ch <- utils::read.csv(file.path(derived, "agent-choice.csv"),
+                        stringsAsFactors = FALSE)
+  gdb <- file.path(inputs, "survey", "pest_infestation_poly.gdb")
+  ogr <- Sys.which("ogr2ogr")
+  if (ogr == "") ogr <- "/opt/local/bin/ogr2ogr"
+  system2(ogr, c("-f", "GPKG", out, gdb, "-nlt", "MULTIPOLYGON",
+                 "-select", "PEST_SEVERITY_CODE,CAPTURE_YEAR,AREA_HA",
+                 "-where", paste0("\"PEST_SPECIES_CODE='", ch$code[1], "'\""),
+                 "pest_infestation_poly"))
+})
+```
+
+```{r}
+#| label: pipe-series
+#| echo: true
+#| output: false
+# Build the two annual series per region. Each year's polygons are rasterised
+# onto a 500 m grid so overlapping sketch polygons dissolve; damage extent is
+# occupied area per region, newly affected area is occupied area absent from
+# the union of the preceding three years, and results are written
+# incrementally so an interruption costs one year, not the run.
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  inputs <- file.path(root, "02.inputs")
+  derived <- file.path(inputs, "derived")
+  out <- file.path(derived, "regional-series.csv")
+  if (file.exists(out)) return(invisible(NULL))
+  ch <- utils::read.csv(file.path(derived, "agent-choice.csv"),
+                        stringsAsFactors = FALSE)
+  reg <- sf::st_transform(sf::st_read(file.path(derived, "bc-nr-regions.geojson"),
+                                      quiet = TRUE), 3005)
+  reg$name <- gsub(" Natural Resource Region", "", reg$REGION_NAME)
+  grid <- terra::rast(terra::ext(terra::vect(reg)), resolution = 500,
+                      crs = "EPSG:3005")
+  reg_id <- terra::values(terra::rasterize(terra::vect(reg), grid,
+                                           field = seq_len(nrow(reg))))[, 1]
+  gpkg <- file.path(derived, "agent-polys.gpkg")
+  lay <- sf::st_layers(gpkg)$name[1]
+  yrs <- ch$window_start[1]:ch$window_end[1]
+  prev <- list(integer(0), integer(0), integer(0))
+  rows <- list()
+  for (y in yrs) {
+    v <- try(terra::vect(gpkg, query = sprintf(
+      "SELECT * FROM %s WHERE CAPTURE_YEAR = %d", lay, y)), silent = TRUE)
+    cells <- integer(0)
+    if (!inherits(v, "try-error") && nrow(v) > 0) {
+      r <- terra::rasterize(v, grid, field = 1, background = NA)
+      cells <- which(!is.na(terra::values(r)[, 1]))
+    }
+    new_cells <- setdiff(cells, unique(unlist(prev)))
+    ext_by <- table(factor(reg_id[cells], levels = seq_len(nrow(reg))))
+    new_by <- table(factor(reg_id[new_cells], levels = seq_len(nrow(reg))))
+    rows[[length(rows) + 1]] <- data.frame(
+      region = reg$name, year = y,
+      extent_km2 = as.numeric(ext_by) * 0.25,
+      new_km2 = as.numeric(new_by) * 0.25)
+    prev <- c(prev[-1], list(cells))
+    utils::write.csv(do.call(rbind, rows), out, row.names = FALSE)
+  }
+})
+```
+
+```{r}
+#| label: pipe-lib
+#| echo: true
+#| output: false
+# The regime classifier shared by the synthetic test and the real analysis,
+# written out by pipe-purl and sourced by both, so the test exercises exactly
+# the code the claims rest on. Statistics and thresholds are the pre-stated
+# rules from the Methods.
+prep_series <- function(x) {
+  z <- log10(x + 0.01)
+  as.numeric(scale(stats::residuals(stats::lm(z ~ seq_along(z)))))
+}
+spec_band <- function(z) {
+  sp <- stats::spec.pgram(z, spans = 3, plot = FALSE, detrend = TRUE)
+  per <- 1 / sp$freq
+  keep <- per >= 2 & per <= length(z) / 2
+  list(per = per[keep], pow = sp$spec[keep])
+}
+robust_phi <- function(z) {
+  # Fit the AR(1) background to the log periodogram by a median criterion, so
+  # narrow spectral peaks are ignored as outliers rather than absorbed. A
+  # direct AR fit to the series soaks long-period cycles into the background
+  # and masks exactly the peaks the study is looking for; the synthetic test
+  # caught that and forced this fit.
+  sp <- stats::spec.pgram(z, plot = FALSE, detrend = TRUE)
+  f <- sp$freq; obs <- pmax(sp$spec, 1e-12)
+  best <- 0; bestcost <- Inf
+  for (phi in seq(0, 0.9, 0.02)) {
+    S <- (1 - phi^2) / (1 - 2 * phi * cos(2 * pi * f) + phi^2)
+    r <- log(obs) - log(S)
+    cost <- stats::median(abs(r - stats::median(r)))
+    if (cost < bestcost) { bestcost <- cost; best <- phi }
+  }
+  best
+}
+classify_series <- function(extent, newarea, nsur = 1000, seed = 1) {
+  set.seed(seed)
+  z <- prep_series(extent)
+  ob <- spec_band(z)
+  phi <- robust_phi(z)
+  sur <- replicate(nsur, {
+    s <- spec_band(as.numeric(scale(stats::arima.sim(list(ar = phi),
+                                                     length(z)))))
+    s$pow
+  })
+  p_peak <- mean(apply(sur, 2, max) >= max(ob$pow))
+  binsig <- ob$pow > apply(sur, 1, stats::quantile, probs = 0.95)
+  dom <- ob$per[which.max(ob$pow)]
+  sig_pers <- ob$per[binsig]
+  second <- NA_real_
+  doubled <- FALSE
+  if (p_peak < 0.05 && length(sig_pers) >= 2) {
+    rat <- outer(sig_pers, sig_pers, "/")
+    pair <- which(rat >= 1.75 & rat <= 2.25, arr.ind = TRUE)
+    if (nrow(pair)) {
+      doubled <- TRUE
+      second <- max(sig_pers[pair[, 1]])
+    }
+  }
+  B <- (stats::sd(newarea) - mean(newarea)) /
+       (stats::sd(newarea) + mean(newarea) + 1e-12)
+  quiet <- mean(newarea < 0.1 * max(newarea, na.rm = TRUE))
+  cls <- if (p_peak < 0.05 && doubled) "period-doubled"
+    else if (p_peak < 0.05) "periodic"
+    else if (B > 0.25 && quiet > 0.5) "intermittent"
+    else "aperiodic"
+  list(dominant = dom, p_peak = p_peak, second = second,
+       burstiness = B, quiescence = quiet, class = cls)
+}
+h1_test <- function(period, temp, nperm = 19999, seed = 2) {
+  set.seed(seed)
+  obs <- suppressWarnings(stats::cor(period, temp, method = "spearman"))
+  perm <- replicate(nperm, suppressWarnings(
+    stats::cor(period, sample(temp), method = "spearman")))
+  list(rho = obs, p = (sum(perm <= obs) + 1) / (nperm + 1))
+}
+```
+
+```{r}
+#| label: pipe-ptest
+#| echo: true
+#| output: false
+# The synthetic pipeline test, run and read before any real statistic.
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  tables <- file.path(root, "03.outputs", "tables")
+  out <- file.path(tables, "pipeline-test.csv")
+  if (file.exists(out)) return(invisible(NULL))
+  source(file.path(root, "05.scripts", "pipe-lib.R"))
+  N <- 60; reps <- 50
+  set.seed(11)
+  gen <- list(
+    `white noise` = function() abs(stats::rnorm(N, 2, 1)),
+    `AR(1) red noise` = function()
+      abs(as.numeric(stats::arima.sim(list(ar = 0.6), N))) + 0.5,
+    periodic = function()
+      exp(1.2 * sin(2 * pi * seq_len(N) / 8) + stats::rnorm(N, 0, 0.4)),
+    `period-doubled` = function()
+      exp(1.1 * sin(2 * pi * seq_len(N) / 16) +
+          0.8 * sin(2 * pi * seq_len(N) / 8) + stats::rnorm(N, 0, 0.4)),
+    `chaotic logistic` = function() {
+      x <- numeric(N); x[1] <- stats::runif(1, 0.2, 0.8)
+      for (i in 2:N) x[i] <- 3.9 * x[i - 1] * (1 - x[i - 1])
+      100 * x + stats::rnorm(N, 0, 1)
+    },
+    intermittent = function() {
+      x <- stats::runif(N, 0, 0.5)
+      s <- 1
+      while (s < N) {
+        s <- s + stats::rpois(1, 9) + 3
+        if (s < N) { idx <- s:min(s + sample(1:3, 1), N)
+          x[idx] <- stats::runif(length(idx), 40, 100) }
+      }
+      x
+    })
+  res <- lapply(names(gen), function(g) {
+    cl <- vapply(seq_len(reps), function(i) {
+      x <- pmax(gen[[g]](), 0)
+      classify_series(x, x, nsur = 300, seed = i)$class
+    }, "")
+    truth_class <- switch(g, periodic = "periodic",
+                          `period-doubled` = "period-doubled",
+                          intermittent = "intermittent",
+                          `chaotic logistic` = "aperiodic", "aperiodic")
+    data.frame(Truth = g,
+               `Assigned (modal)` = names(sort(-table(cl)))[1],
+               `Correct rate` = round(mean(cl == truth_class), 2),
+               check.names = FALSE)
+  })
+  set.seed(12)
+  fp <- mean(replicate(500, {
+    doms <- vapply(1:8, function(i) {
+      z <- prep_series(abs(stats::rnorm(N, 2, 1)))
+      s <- spec_band(z); s$per[which.max(s$pow)]
+    }, 0)
+    h1_test(doms, stats::rnorm(8), nperm = 499)$p < 0.05
+  }))
+  res[[length(res) + 1]] <- data.frame(Truth = "H1 on noise gradients",
+                                       `Assigned (modal)` = "-",
+                                       `Correct rate` = round(fp, 3),
+                                       check.names = FALSE)
+  utils::write.csv(do.call(rbind, res), out, row.names = FALSE)
+})
+```
+
+```{r}
+#| label: pipe-regimes
+#| echo: true
+#| output: false
+# Classify each region's real series and write the regime table and the
+# series summary. Runs only after the pipeline test has been written, so no
+# real statistic precedes the synthetic check.
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  derived <- file.path(root, "02.inputs", "derived")
+  tables <- file.path(root, "03.outputs", "tables")
+  out <- file.path(tables, "regime-classification.csv")
+  if (file.exists(out)) return(invisible(NULL))
+  if (!file.exists(file.path(tables, "pipeline-test.csv")))
+    return(invisible(NULL))
+  source(file.path(root, "05.scripts", "pipe-lib.R"))
+  ser <- utils::read.csv(file.path(derived, "regional-series.csv"),
+                         stringsAsFactors = FALSE)
+  reg <- sf::st_transform(sf::st_read(file.path(derived, "bc-nr-regions.geojson"),
+                                      quiet = TRUE), 3005)
+  reg$name <- gsub(" Natural Resource Region", "", reg$REGION_NAME)
+  tm <- terra::rast(file.path(derived, "bc-temperature.tif"))
+  temp <- terra::extract(tm, terra::vect(reg), fun = mean, na.rm = TRUE)[, 2]
+  cls <- lapply(seq_len(nrow(reg)), function(i) {
+    s <- ser[ser$region == reg$name[i], ]
+    s <- s[order(s$year), ]
+    k <- classify_series(s$extent_km2, s$new_km2, seed = i)
+    data.frame(Region = reg$name[i], `Temperature (C)` = round(temp[i], 2),
+               `Dominant period` = round(k$dominant, 1),
+               `p (peak)` = round(k$p_peak, 3),
+               `Secondary period` = ifelse(is.na(k$second), NA,
+                                           round(k$second, 1)),
+               Burstiness = round(k$burstiness, 2),
+               Quiescence = round(k$quiescence, 2),
+               `Regime class` = k$class, check.names = FALSE)
+  })
+  rc <- do.call(rbind, cls)
+  rc <- rc[order(rc$`Temperature (C)`), ]
+  utils::write.csv(rc, out, row.names = FALSE)
+  su <- lapply(split(ser, ser$region), function(s) data.frame(
+    Region = s$region[1], Years = nrow(s),
+    `Nonzero years` = sum(s$extent_km2 > 0),
+    `Extent CV` = round(stats::sd(s$extent_km2) / max(mean(s$extent_km2),
+                                                      1e-9), 2),
+    `New-area CV` = round(stats::sd(s$new_km2) / max(mean(s$new_km2),
+                                                     1e-9), 2),
+    check.names = FALSE))
+  su <- do.call(rbind, su)
+  su <- su[match(rc$Region, su$Region), ]
+  utils::write.csv(su, file.path(tables, "series-summary.csv"),
+                   row.names = FALSE)
+})
+```
+
+```{r}
+#| label: pipe-tests
+#| echo: true
+#| output: false
+# The confirmatory tests under the pre-stated rules, computed from the saved
+# regime table and written as the hypothesis-tests table the prose reads.
+local({
+  root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
+  tables <- file.path(root, "03.outputs", "tables")
+  out <- file.path(tables, "hypothesis-tests.csv")
+  if (file.exists(out)) return(invisible(NULL))
+  source(file.path(root, "05.scripts", "pipe-lib.R"))
+  rc <- utils::read.csv(file.path(tables, "regime-classification.csv"),
+                        stringsAsFactors = FALSE, check.names = FALSE)
+  if (stats::sd(rc$`Dominant period`) == 0) {
+    # The degenerate flat diagram: every region shares one dominant period,
+    # the rank correlation is undefined, and H0 stands by construction.
+    h1 <- list(rho = NA_real_, p = NA_real_)
+    h1_est <- sprintf("rho undefined: dominant period %.0f years in every region",
+                      rc$`Dominant period`[1])
+  } else {
+    h1 <- h1_test(rc$`Dominant period`, rc$`Temperature (C)`)
+    h1_est <- sprintf("rho = %.2f", h1$rho)
+  }
+  D <- sum(rc$`Regime class` == "period-doubled")
+  I <- sum(rc$`Regime class` == "intermittent")
+  h2_p <- if (D + I > 0) stats::binom.test(D, D + I)$p.value else NA
+  h2_v <- if (D >= 2 && D > I) "doubling" else
+    if (I >= 2 && I > D) "intermittency" else "inconclusive"
+  ps <- c(h1$p, h2_p)
+  holm <- rep(NA_real_, 2)
+  ok <- !is.na(ps)
+  holm[ok] <- stats::p.adjust(ps[ok], "holm")
+  h1_v <- if (!is.na(holm[1]) && holm[1] < 0.05) "confirmed" else
+    "disconfirmed"
+  ord <- rc[order(rc$`Temperature (C)`), ]
+  rat <- ord$`Dominant period`[-1] / ord$`Dominant period`[-nrow(ord)]
+  n_thr <- sum(rat >= 1.75 & rat <= 2.25 | rat >= 1/2.25 & rat <= 1/1.75)
+  h3_cond <- if (n_thr >= 3) "met" else "not met"
+  h3_v <- if (n_thr >= 3) "computed" else
+    "no Feigenbaum ratio is estimated"
+  res <- data.frame(
+    hypothesis = c("H1", "H2", "H3"),
+    label = c("H1 ordered regime change with temperature",
+              "H2 period-doubling against intermittency",
+              "H3 Feigenbaum interval ratio (conditional)"),
+    estimate = c(h1_est,
+                 sprintf("%d doubled vs %d intermittent", D, I),
+                 sprintf("%d doubling thresholds located", n_thr)),
+    p = c(h1$p, h2_p, NA),
+    p_holm = c(holm, NA),
+    verdict = c(h1_v, h2_v, h3_v),
+    condition = c(NA, NA, h3_cond))
+  utils::write.csv(res, out, row.names = FALSE)
 })
 ```
 

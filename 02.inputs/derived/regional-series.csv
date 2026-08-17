@@ -1,0 +1,521 @@
+"region","year","extent_km2","new_km2"
+"Skeena",1961,0,0
+"Northeast",1961,0,0
+"Thompson-Okanagan",1961,0,0
+"Cariboo",1961,0,0
+"West Coast",1961,0,0
+"South Coast",1961,0,0
+"Omineca",1961,0,0
+"Kootenay-Boundary",1961,0,0
+"Skeena",1962,0,0
+"Northeast",1962,0,0
+"Thompson-Okanagan",1962,0,0
+"Cariboo",1962,0,0
+"West Coast",1962,0,0
+"South Coast",1962,0,0
+"Omineca",1962,0,0
+"Kootenay-Boundary",1962,0,0
+"Skeena",1963,0,0
+"Northeast",1963,0,0
+"Thompson-Okanagan",1963,2.5,2.5
+"Cariboo",1963,0,0
+"West Coast",1963,0,0
+"South Coast",1963,0,0
+"Omineca",1963,0,0
+"Kootenay-Boundary",1963,0,0
+"Skeena",1964,0,0
+"Northeast",1964,0,0
+"Thompson-Okanagan",1964,9.75,8.5
+"Cariboo",1964,37.25,37.25
+"West Coast",1964,0,0
+"South Coast",1964,4,4
+"Omineca",1964,0,0
+"Kootenay-Boundary",1964,0,0
+"Skeena",1965,0,0
+"Northeast",1965,0,0
+"Thompson-Okanagan",1965,8.5,8.5
+"Cariboo",1965,0.75,0.75
+"West Coast",1965,0,0
+"South Coast",1965,0,0
+"Omineca",1965,0,0
+"Kootenay-Boundary",1965,0,0
+"Skeena",1966,0,0
+"Northeast",1966,0,0
+"Thompson-Okanagan",1966,45.5,45.5
+"Cariboo",1966,10,4
+"West Coast",1966,0,0
+"South Coast",1966,0,0
+"Omineca",1966,0,0
+"Kootenay-Boundary",1966,0,0
+"Skeena",1967,0,0
+"Northeast",1967,0,0
+"Thompson-Okanagan",1967,19,16.5
+"Cariboo",1967,1.75,1.25
+"West Coast",1967,0,0
+"South Coast",1967,0,0
+"Omineca",1967,0,0
+"Kootenay-Boundary",1967,4.75,4.75
+"Skeena",1968,0,0
+"Northeast",1968,0,0
+"Thompson-Okanagan",1968,8.75,8.75
+"Cariboo",1968,16.5,13.5
+"West Coast",1968,0,0
+"South Coast",1968,0,0
+"Omineca",1968,0,0
+"Kootenay-Boundary",1968,142,142
+"Skeena",1969,0,0
+"Northeast",1969,0,0
+"Thompson-Okanagan",1969,8,6.25
+"Cariboo",1969,25.25,24.75
+"West Coast",1969,0,0
+"South Coast",1969,0,0
+"Omineca",1969,0,0
+"Kootenay-Boundary",1969,5.25,4.75
+"Skeena",1970,0,0
+"Northeast",1970,0,0
+"Thompson-Okanagan",1970,0.75,0.5
+"Cariboo",1970,0,0
+"West Coast",1970,0,0
+"South Coast",1970,0,0
+"Omineca",1970,0,0
+"Kootenay-Boundary",1970,0,0
+"Skeena",1971,0,0
+"Northeast",1971,0,0
+"Thompson-Okanagan",1971,27.25,25
+"Cariboo",1971,0.5,0.5
+"West Coast",1971,0,0
+"South Coast",1971,0,0
+"Omineca",1971,0,0
+"Kootenay-Boundary",1971,7.5,7.5
+"Skeena",1972,41.5,41.5
+"Northeast",1972,0,0
+"Thompson-Okanagan",1972,37,36.75
+"Cariboo",1972,0,0
+"West Coast",1972,0,0
+"South Coast",1972,8.75,8.75
+"Omineca",1972,0,0
+"Kootenay-Boundary",1972,8,8
+"Skeena",1973,19.75,15.25
+"Northeast",1973,0,0
+"Thompson-Okanagan",1973,63.75,62.25
+"Cariboo",1973,0,0
+"West Coast",1973,0,0
+"South Coast",1973,35.25,35.25
+"Omineca",1973,0,0
+"Kootenay-Boundary",1973,27,27
+"Skeena",1974,14.5,14
+"Northeast",1974,0,0
+"Thompson-Okanagan",1974,117,102.25
+"Cariboo",1974,13.25,13.25
+"West Coast",1974,0,0
+"South Coast",1974,23.75,19
+"Omineca",1974,0,0
+"Kootenay-Boundary",1974,44,39.25
+"Skeena",1975,32.75,28.5
+"Northeast",1975,0,0
+"Thompson-Okanagan",1975,50,35.25
+"Cariboo",1975,146.25,144
+"West Coast",1975,20.25,20.25
+"South Coast",1975,14.75,12.75
+"Omineca",1975,0.75,0.75
+"Kootenay-Boundary",1975,41.75,29.5
+"Skeena",1976,31.75,26.75
+"Northeast",1976,0,0
+"Thompson-Okanagan",1976,150.5,123
+"Cariboo",1976,177.75,136
+"West Coast",1976,22.25,17.75
+"South Coast",1976,0,0
+"Omineca",1976,3.25,3.25
+"Kootenay-Boundary",1976,182.25,147.5
+"Skeena",1977,10.75,9.25
+"Northeast",1977,0,0
+"Thompson-Okanagan",1977,190.5,162.25
+"Cariboo",1977,153,111.75
+"West Coast",1977,30.75,18.5
+"South Coast",1977,4.5,4.5
+"Omineca",1977,0,0
+"Kootenay-Boundary",1977,134.25,78
+"Skeena",1978,32,26.25
+"Northeast",1978,0,0
+"Thompson-Okanagan",1978,138,99
+"Cariboo",1978,475,409.5
+"West Coast",1978,4.5,2.75
+"South Coast",1978,4.25,3.5
+"Omineca",1978,2.25,2.25
+"Kootenay-Boundary",1978,271.25,202.5
+"Skeena",1979,27.75,24.25
+"Northeast",1979,0,0
+"Thompson-Okanagan",1979,209.75,152.5
+"Cariboo",1979,200.5,161
+"West Coast",1979,0.25,0.25
+"South Coast",1979,0.5,0.5
+"Omineca",1979,3.25,3.25
+"Kootenay-Boundary",1979,252.75,165.75
+"Skeena",1980,107.75,99
+"Northeast",1980,0,0
+"Thompson-Okanagan",1980,291.25,202
+"Cariboo",1980,662.5,579.75
+"West Coast",1980,8.25,7
+"South Coast",1980,4.75,4.5
+"Omineca",1980,42.5,42.5
+"Kootenay-Boundary",1980,282.75,190.5
+"Skeena",1981,86.5,71.5
+"Northeast",1981,0,0
+"Thompson-Okanagan",1981,281,180.75
+"Cariboo",1981,1050.25,878
+"West Coast",1981,12.75,12.75
+"South Coast",1981,6.5,6.25
+"Omineca",1981,6.75,5.25
+"Kootenay-Boundary",1981,652.25,531
+"Skeena",1982,71,68.25
+"Northeast",1982,0,0
+"Thompson-Okanagan",1982,99.5,76
+"Cariboo",1982,2683.25,1970.75
+"West Coast",1982,36.25,35.5
+"South Coast",1982,19.5,19.5
+"Omineca",1982,10.5,6
+"Kootenay-Boundary",1982,386.75,235.5
+"Skeena",1983,132.75,113
+"Northeast",1983,0,0
+"Thompson-Okanagan",1983,368,190.75
+"Cariboo",1983,4065.75,2650.75
+"West Coast",1983,39,30.5
+"South Coast",1983,11.5,9.25
+"Omineca",1983,8,5
+"Kootenay-Boundary",1983,163,121.25
+"Skeena",1984,11.75,9.25
+"Northeast",1984,7.5,7.5
+"Thompson-Okanagan",1984,392,271.5
+"Cariboo",1984,4277.25,2688.5
+"West Coast",1984,48.5,38
+"South Coast",1984,27.75,18.5
+"Omineca",1984,24.25,18.25
+"Kootenay-Boundary",1984,219.5,157
+"Skeena",1985,109,104.75
+"Northeast",1985,0,0
+"Thompson-Okanagan",1985,422.25,233
+"Cariboo",1985,1677.25,1156
+"West Coast",1985,0,0
+"South Coast",1985,41,27.5
+"Omineca",1985,3.25,3.25
+"Kootenay-Boundary",1985,141.5,90.75
+"Skeena",1986,138.25,97.75
+"Northeast",1986,0,0
+"Thompson-Okanagan",1986,464.5,267.25
+"Cariboo",1986,13.25,10.5
+"West Coast",1986,0,0
+"South Coast",1986,36.75,22.5
+"Omineca",1986,11.5,10.75
+"Kootenay-Boundary",1986,268.25,206.75
+"Skeena",1987,188.5,173.25
+"Northeast",1987,0,0
+"Thompson-Okanagan",1987,193,121.25
+"Cariboo",1987,36,32.5
+"West Coast",1987,0,0
+"South Coast",1987,12.75,7.75
+"Omineca",1987,41.75,40.75
+"Kootenay-Boundary",1987,221.75,173.5
+"Skeena",1988,116.75,92.5
+"Northeast",1988,0,0
+"Thompson-Okanagan",1988,176.25,93.75
+"Cariboo",1988,12.75,12.25
+"West Coast",1988,0,0
+"South Coast",1988,2.5,1.25
+"Omineca",1988,42,36.25
+"Kootenay-Boundary",1988,259.75,220
+"Skeena",1989,42.25,22.5
+"Northeast",1989,0,0
+"Thompson-Okanagan",1989,115.25,55.75
+"Cariboo",1989,7,4.75
+"West Coast",1989,0,0
+"South Coast",1989,1.75,1
+"Omineca",1989,32,29.75
+"Kootenay-Boundary",1989,308.5,262.25
+"Skeena",1990,42,33.25
+"Northeast",1990,0,0
+"Thompson-Okanagan",1990,60.75,50.75
+"Cariboo",1990,3.75,1.75
+"West Coast",1990,0,0
+"South Coast",1990,5,3.5
+"Omineca",1990,49.25,41.25
+"Kootenay-Boundary",1990,221,167.5
+"Skeena",1991,39.5,30.25
+"Northeast",1991,0,0
+"Thompson-Okanagan",1991,180,154.25
+"Cariboo",1991,5,4.75
+"West Coast",1991,0,0
+"South Coast",1991,4.25,4.25
+"Omineca",1991,94.5,78.5
+"Kootenay-Boundary",1991,145.25,116.75
+"Skeena",1992,50.75,49.5
+"Northeast",1992,0,0
+"Thompson-Okanagan",1992,199.5,158.75
+"Cariboo",1992,3,3
+"West Coast",1992,0.5,0.5
+"South Coast",1992,8.5,6
+"Omineca",1992,84.25,59.5
+"Kootenay-Boundary",1992,94.25,81
+"Skeena",1993,61,56.75
+"Northeast",1993,0,0
+"Thompson-Okanagan",1993,172.75,123.75
+"Cariboo",1993,6.25,6.25
+"West Coast",1993,0,0
+"South Coast",1993,5,3.75
+"Omineca",1993,129.25,89.25
+"Kootenay-Boundary",1993,69.75,61.25
+"Skeena",1994,47.25,31.25
+"Northeast",1994,0,0
+"Thompson-Okanagan",1994,89,73
+"Cariboo",1994,16.5,16.5
+"West Coast",1994,0.5,0.5
+"South Coast",1994,4,3
+"Omineca",1994,130.5,102.5
+"Kootenay-Boundary",1994,31.75,26.75
+"Skeena",1995,71.75,65.25
+"Northeast",1995,0,0
+"Thompson-Okanagan",1995,74,63
+"Cariboo",1995,36.5,35
+"West Coast",1995,0.5,0.5
+"South Coast",1995,5.5,3.25
+"Omineca",1995,20.5,16.25
+"Kootenay-Boundary",1995,65.25,58.25
+"Skeena",1996,51.25,46.5
+"Northeast",1996,0,0
+"Thompson-Okanagan",1996,63.75,50.75
+"Cariboo",1996,80.5,76.75
+"West Coast",1996,0.25,0.25
+"South Coast",1996,6.75,4.75
+"Omineca",1996,147,121
+"Kootenay-Boundary",1996,189.75,169
+"Skeena",1997,0,0
+"Northeast",1997,0,0
+"Thompson-Okanagan",1997,193.5,175.25
+"Cariboo",1997,81.5,72.75
+"West Coast",1997,0,0
+"South Coast",1997,0,0
+"Omineca",1997,0,0
+"Kootenay-Boundary",1997,13.75,11.5
+"Skeena",1998,0,0
+"Northeast",1998,0,0
+"Thompson-Okanagan",1998,189.75,140.25
+"Cariboo",1998,149.25,127.5
+"West Coast",1998,0,0
+"South Coast",1998,0.75,0.75
+"Omineca",1998,0,0
+"Kootenay-Boundary",1998,23.75,23.25
+"Skeena",1999,468.75,464.75
+"Northeast",1999,0,0
+"Thompson-Okanagan",1999,304.25,252.5
+"Cariboo",1999,233,200
+"West Coast",1999,116.75,116.75
+"South Coast",1999,26.75,24.5
+"Omineca",1999,252.5,246.75
+"Kootenay-Boundary",1999,49.25,38
+"Skeena",2000,1215.75,953.75
+"Northeast",2000,1.75,1.75
+"Thompson-Okanagan",2000,200,133.25
+"Cariboo",2000,346,288.5
+"West Coast",2000,178,173
+"South Coast",2000,18.75,14.25
+"Omineca",2000,566.75,462.75
+"Kootenay-Boundary",2000,100.75,88.25
+"Skeena",2001,3283,2380.75
+"Northeast",2001,0.75,0.75
+"Thompson-Okanagan",2001,314.25,226.75
+"Cariboo",2001,923,779.75
+"West Coast",2001,1091.5,862.5
+"South Coast",2001,13,9.25
+"Omineca",2001,2014,1847.25
+"Kootenay-Boundary",2001,93.25,80.25
+"Skeena",2002,4857.5,3066.75
+"Northeast",2002,1,1
+"Thompson-Okanagan",2002,382.5,286.75
+"Cariboo",2002,5400.5,4770
+"West Coast",2002,996.75,678.75
+"South Coast",2002,44,28.25
+"Omineca",2002,6747,5795.5
+"Kootenay-Boundary",2002,212.75,167.75
+"Skeena",2003,5073.5,1204.5
+"Northeast",2003,0,0
+"Thompson-Okanagan",2003,517.75,382.75
+"Cariboo",2003,23421.25,19227.5
+"West Coast",2003,2062,846.5
+"South Coast",2003,45.25,29
+"Omineca",2003,9250.75,5030.5
+"Kootenay-Boundary",2003,262.5,201.25
+"Skeena",2004,7965.25,3189.25
+"Northeast",2004,184,184
+"Thompson-Okanagan",2004,2071.5,1716.5
+"Cariboo",2004,31730,14623.25
+"West Coast",2004,1918.75,339
+"South Coast",2004,107.25,82.25
+"Omineca",2004,17995.75,8919.25
+"Kootenay-Boundary",2004,975.75,828
+"Skeena",2005,12489.25,5362
+"Northeast",2005,157.75,113.5
+"Thompson-Okanagan",2005,5297.5,3990.25
+"Cariboo",2005,39147.25,8080.75
+"West Coast",2005,2533.75,515.5
+"South Coast",2005,186.25,137.75
+"Omineca",2005,24665,8611.5
+"Kootenay-Boundary",2005,2734.25,2339.5
+"Skeena",2006,11912.25,1818
+"Northeast",2006,503.25,372.5
+"Thompson-Okanagan",2006,7183.5,3790
+"Cariboo",2006,41627,2872.75
+"West Coast",2006,1857.75,94.75
+"South Coast",2006,221.5,145.25
+"Omineca",2006,27382.25,6350.25
+"Kootenay-Boundary",2006,1669.75,1028
+"Skeena",2007,11527.75,1947.75
+"Northeast",2007,7338.25,7001
+"Thompson-Okanagan",2007,8902.75,4337.5
+"Cariboo",2007,42088.5,3342.5
+"West Coast",2007,1504.25,78.75
+"South Coast",2007,448.5,339
+"Omineca",2007,26197.5,5106.5
+"Kootenay-Boundary",2007,1255.75,697.5
+"Skeena",2008,8806.75,2057.5
+"Northeast",2008,6171.5,3522
+"Thompson-Okanagan",2008,8459.25,3244.25
+"Cariboo",2008,35133.75,3262.25
+"West Coast",2008,885.75,365
+"South Coast",2008,348,195.75
+"Omineca",2008,9440.75,4367.25
+"Kootenay-Boundary",2008,2840.25,1701.75
+"Skeena",2009,16583.25,4116.75
+"Northeast",2009,17330,9499.5
+"Thompson-Okanagan",2009,5688.25,1759
+"Cariboo",2009,15438.5,187.25
+"West Coast",2009,461.75,12
+"South Coast",2009,212.5,93.25
+"Omineca",2009,32337.25,14798
+"Kootenay-Boundary",2009,1371.75,674.75
+"Skeena",2010,9431.5,581
+"Northeast",2010,18758.25,4981
+"Thompson-Okanagan",2010,2315.75,656.75
+"Cariboo",2010,1400.5,21.25
+"West Coast",2010,66.5,2.25
+"South Coast",2010,147,71.25
+"Omineca",2010,29262,5984.25
+"Kootenay-Boundary",2010,1043.75,506.25
+"Skeena",2011,3590,337.75
+"Northeast",2011,18004.25,5596.75
+"Thompson-Okanagan",2011,881.75,256
+"Cariboo",2011,140.75,4
+"West Coast",2011,28,1
+"South Coast",2011,78.5,33.75
+"Omineca",2011,17544,3627
+"Kootenay-Boundary",2011,595.75,314.75
+"Skeena",2012,3315,693.5
+"Northeast",2012,10779.25,1994.75
+"Thompson-Okanagan",2012,604,286.25
+"Cariboo",2012,127.25,28.25
+"West Coast",2012,2,0
+"South Coast",2012,41.75,28.5
+"Omineca",2012,14866,2247
+"Kootenay-Boundary",2012,371.5,237.5
+"Skeena",2013,2252.5,716.5
+"Northeast",2013,14058.75,5809.75
+"Thompson-Okanagan",2013,199,106.25
+"Cariboo",2013,25.75,13.25
+"West Coast",2013,0,0
+"South Coast",2013,33.75,24.75
+"Omineca",2013,12741,3242.75
+"Kootenay-Boundary",2013,412.75,289.75
+"Skeena",2014,804.25,493.25
+"Northeast",2014,11172.25,4645.5
+"Thompson-Okanagan",2014,87.5,57.75
+"Cariboo",2014,15,7.75
+"West Coast",2014,0.25,0.25
+"South Coast",2014,2.25,1.75
+"Omineca",2014,9598.25,4734
+"Kootenay-Boundary",2014,406.25,297.25
+"Skeena",2015,106,60
+"Northeast",2015,1805.25,316.25
+"Thompson-Okanagan",2015,84,57.75
+"Cariboo",2015,16,7
+"West Coast",2015,0.25,0.25
+"South Coast",2015,2.5,1.5
+"Omineca",2015,963,287.5
+"Kootenay-Boundary",2015,304.75,209.5
+"Skeena",2016,81.75,26.25
+"Northeast",2016,359,101.25
+"Thompson-Okanagan",2016,123.25,81.25
+"Cariboo",2016,39.25,27.75
+"West Coast",2016,6.75,6.75
+"South Coast",2016,11.75,11.75
+"Omineca",2016,765.75,252
+"Kootenay-Boundary",2016,383,264.75
+"Skeena",2017,127,105.25
+"Northeast",2017,244.25,72
+"Thompson-Okanagan",2017,66.5,29
+"Cariboo",2017,76.5,52.75
+"West Coast",2017,13.75,13.25
+"South Coast",2017,12.25,10.25
+"Omineca",2017,535,209.25
+"Kootenay-Boundary",2017,109.5,73.75
+"Skeena",2018,28.75,21.5
+"Northeast",2018,131.5,69.75
+"Thompson-Okanagan",2018,79,38.5
+"Cariboo",2018,146.75,113.75
+"West Coast",2018,19.5,19.5
+"South Coast",2018,3,3
+"Omineca",2018,578,204.75
+"Kootenay-Boundary",2018,148.25,115.25
+"Skeena",2019,32,27.75
+"Northeast",2019,151,134.75
+"Thompson-Okanagan",2019,69.5,35.75
+"Cariboo",2019,420.5,312.25
+"West Coast",2019,84.5,70
+"South Coast",2019,9.5,8
+"Omineca",2019,870.25,459
+"Kootenay-Boundary",2019,134,95
+"Skeena",2020,174,163
+"Northeast",2020,13.5,5.75
+"Thompson-Okanagan",2020,32.25,18.5
+"Cariboo",2020,385,141.5
+"West Coast",2020,115,55.75
+"South Coast",2020,51,46.75
+"Omineca",2020,254.25,41.75
+"Kootenay-Boundary",2020,83.25,56
+"Skeena",2021,41.5,28.25
+"Northeast",2021,32,23
+"Thompson-Okanagan",2021,12,10
+"Cariboo",2021,362.25,145.25
+"West Coast",2021,44.25,44
+"South Coast",2021,5,2.25
+"Omineca",2021,159.25,32.25
+"Kootenay-Boundary",2021,79,58.25
+"Skeena",2022,18.75,8
+"Northeast",2022,0,0
+"Thompson-Okanagan",2022,65.25,60.5
+"Cariboo",2022,317.75,132.25
+"West Coast",2022,6,4
+"South Coast",2022,2.5,2
+"Omineca",2022,29.25,24
+"Kootenay-Boundary",2022,53.75,39.25
+"Skeena",2023,50.25,39.25
+"Northeast",2023,0.25,0.25
+"Thompson-Okanagan",2023,40.75,29.25
+"Cariboo",2023,172.25,27.75
+"West Coast",2023,18.75,12
+"South Coast",2023,6.5,5.5
+"Omineca",2023,18.75,8.75
+"Kootenay-Boundary",2023,116.5,93
+"Skeena",2024,18.5,12.5
+"Northeast",2024,0,0
+"Thompson-Okanagan",2024,59.25,41.25
+"Cariboo",2024,240,78
+"West Coast",2024,29.75,15.25
+"South Coast",2024,2,1.25
+"Omineca",2024,0,0
+"Kootenay-Boundary",2024,103.5,75.25
+"Skeena",2025,184.25,184.25
+"Northeast",2025,1.5,1.5
+"Thompson-Okanagan",2025,21.5,12.25
+"Cariboo",2025,178,36.25
+"West Coast",2025,30,11.5
+"South Coast",2025,0,0
+"Omineca",2025,1,1
+"Kootenay-Boundary",2025,77.25,50.5
