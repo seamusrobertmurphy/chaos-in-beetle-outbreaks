@@ -42,6 +42,8 @@ csl: ../04.references/apa.csl
 #| label: setup
 #| echo: true
 #| output: false
+library(sf)
+library(terra)
 library(flextable)
 
 root <- normalizePath("..")
@@ -49,6 +51,8 @@ inputs <- file.path(root, "02.inputs")
 outputs <- file.path(root, "03.outputs")
 derived <- file.path(inputs, "derived")
 tables <- file.path(outputs, "tables")
+
+BC_ALBERS <- 3005
 
 # Figures are written to 03.outputs/figures as well as embedded, so the README
 # and any submission package reference committed files rather than extracting
@@ -94,46 +98,409 @@ val <- function(df, row_col, row_val, col, digits = 3) {
 }
 num <- function(x, digits = 3) if (is.null(x) || is.na(x)) "pending" else
   formatC(x, format = "f", digits = digits)
+
+regions <- sf::st_transform(
+  sf::st_read(file.path(derived, "bc-nr-regions.geojson"), quiet = TRUE),
+  BC_ALBERS)
+regions$name <- gsub(" Natural Resource Region", "", regions$REGION_NAME)
+
+series_summ <- grab("series-summary.csv")
+regime_cls  <- grab("regime-classification.csv")
+hyp_tests   <- grab("hypothesis-tests.csv")
 ```
 
 # Introduction
 
-PENDING. The framing gate is open and blocking. Nothing is written here until the framing
-document in `docs/science-superpowers/questions/` exists and is approved, and the prior-work
-survey has fixed what this study adds to what exists.
+Simple models of insect population growth are the canonical demonstration that
+deterministic dynamics can be complicated. A single unimodal map of this generation's
+density onto the next passes, as its growth parameter increases, from a stable point
+through a cascade of period doublings into chaos [@May_1976], and the spacing of the
+doubling thresholds obeys a universal scaling: successive parameter intervals shrink by the
+constant 4.669, independent of the map's particular form [@Feigenbaum_1978]. The theory is
+half a century old, and its empirical record in ecology is thin in a specific way. Chaotic
+dynamics have been produced and detected in beetle populations in the laboratory, where the
+control parameter could be set by the experimenter [@Costantino_1997]. In the field, where
+nobody sets the parameter, the corresponding observation would be a gradient: populations
+of one species arrayed along a natural axis of a rate-controlling variable, with the
+dynamical regime read off at each position. That observation, an empirical bifurcation
+diagram, has to our knowledge not been assembled for a forest insect at regional scale.
+This paper attempts it.
+
+Bark beetle outbreaks are a natural candidate for the attempt, for three reasons. First,
+outbreak dynamics have been treated as a nonlinear dynamical system since the classic
+qualitative analysis of the spruce budworm system [@Ludwig_1978], and the modelling
+tradition that followed reproduces observed outbreak records as regimes of low-dimensional
+models. Second, beetles are ectotherms whose generation timing is governed by temperature,
+which makes temperature the natural rate-controlling parameter and a spatial temperature
+gradient the natural axis along which regimes might reorganise. Third, British Columbia
+holds an unusually long and spatially resolved outbreak record, an aerial overview survey
+archive of pest damage polygons spanning the twentieth century, laid across a provincial
+temperature range wide enough to matter to a beetle's development.
+
+What the modelling tradition predicts along such a gradient is genuinely open, and the two
+studies that motivate this one illustrate the openness. @Perevaryukha_2016 builds an
+outbreak as a discrete iteration of generation replacement whose regimes are governed by
+threshold equilibria and a backward tangent bifurcation, and notes explicitly that the
+resulting behaviour "differs from the iterations of quadratic function in Feigenbaum's
+scenario". @Perevaryukha_2019, modelling the sawtooth outbreak records of spruce budworm in
+eastern Canada with delay equations, states equally explicitly that the chaotic dynamics
+obtained are "not related to 'strange attractors'" nor to "Feigenbaum's cascade for
+functional iterations", the operative object being instead a Cantor repeller reached
+through a tangent bifurcation. In other words, the models closest to real outbreak records
+place those records off the period-doubling route and on the intermittency route: long
+quiet phases broken by eruptions, rather than cycles that double. Both, however, are
+scenario models, fit to no data, and whether field records arranged along a real gradient
+side with either scenario is exactly the question a bifurcation diagram built from
+observations can answer.
+
+The present study builds that diagram for one bark beetle agent in British Columbia. The
+outcome is spread dynamics: annual regional series of damage extent and of newly affected
+area, derived from the survey archive, whose year-over-year return maps are the empirical
+counterpart of the generation iterations the models formalise. The control axis is
+regional long-term temperature. An exploratory satellite tier, sub-monthly Sentinel series
+over the 2015 to 2026 window, carries generation-scale structure and validates the survey
+record where the tiers overlap; it contributes no confirmatory verdict.
+
+## Hypotheses
+
+The confirmatory questions were framed and will be frozen before any outcome value is
+joined to any predictor. H0: the dynamical regime of regional spread series does not vary
+systematically with regional temperature, and the empirical bifurcation diagram is flat.
+H1: regime changes are ordered monotonically by temperature, with the direction fixed from
+a named temperature-dependent model at the prior-work survey and frozen at
+pre-registration. H2: where regimes change along the gradient, the sequence matches
+period-doubling signatures, period one to period two to period four, under spectral and
+return-map criteria fixed at pre-registration, as against the named alternative of
+tangent-bifurcation intermittency. H3, which is conditional and exploratory: if and only if
+three or more successive doubling thresholds can be located on the temperature axis, the
+ratio of successive threshold intervals is computed and compared with the Feigenbaum
+constant 4.669; if the condition is not met, that is reported as a scope fact and no
+constant is estimated. A flat diagram is a publishable null and will be reported as one.
 
 # Materials and methods
 
-PENDING. Written from the approved analysis plan, before outcome data are analysed.
+## Study system
+
+The study concerns one bark beetle agent, selected by an availability scan of the survey
+archive that counts polygons, years, areas and regional coverage but computes no spectrum,
+period, return map or any other dynamical statistic, so that the outcome remains unseen
+when the agent is chosen. The scan and its selection report precede the pre-registration
+freeze and are reported as selection, not as findings. The agent is not yet chosen, and
+every design element that depends on it reads pending in this draft.
+
+## Study area
+
+The study area is the province of British Columbia, Canada, partitioned in this draft by
+its eight natural resource regions (@fig-studyarea). The regions span the provincial
+temperature gradient that serves as the control axis (@tbl-regions); whether they, or a
+finer partition built on the same gradient, define the analysis regions is fixed at the
+design stage before any outcome series is built.
+
+```{r}
+#| label: fig-studyarea
+#| echo: true
+#| fig-width: 7.5
+#| fig-height: 7.5
+#| fig-cap: "Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study's control axis; the regions are the draft regionalisation, subject to revision at the design stage before any outcome series is built. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)."
+tf <- file.path(derived, "bc-temperature.tif")
+if (file.exists(tf)) {
+  tmean <- terra::rast(tf)
+  terra::plot(tmean, axes = FALSE, mar = c(1.5, 1.5, 1.5, 6.5),
+              plg = list(title = "Mean annual\ntemperature (°C)", cex = 0.75,
+                         title.cex = 0.75))
+  plot(sf::st_geometry(regions), add = TRUE, border = "grey15", lwd = 1.1)
+  xy <- sf::st_coordinates(suppressWarnings(sf::st_point_on_surface(regions)))
+  # Nudge the two southeastern labels apart; point-on-surface sets them on a
+  # collision course at this aspect.
+  i <- match(c("Kootenay-Boundary", "Thompson-Okanagan"), regions$name)
+  if (!anyNA(i)) {
+    xy[i[1], 1] <- xy[i[1], 1] + 90000;  xy[i[1], 2] <- xy[i[1], 2] - 90000
+    xy[i[2], 1] <- xy[i[2], 1] - 60000;  xy[i[2], 2] <- xy[i[2], 2] + 40000
+  }
+  text(xy[, 1], xy[, 2], regions$name, cex = 0.6, font = 2)
+} else {
+  cat("Figure pending: run 05.scripts/pipe-studyarea.R to build the temperature surface.")
+}
+```
+
+```{r}
+#| label: tbl-regions
+#| echo: true
+#| tbl-cap: "Draft regionalisation. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study's control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres."
+df <- data.frame(
+  Region = regions$name,
+  `Area (km2)` = round(as.numeric(sf::st_area(regions)) / 1e6, -2),
+  check.names = FALSE)
+if (file.exists(tf)) {
+  tmean <- terra::rast(tf)
+  mt <- terra::extract(tmean, terra::vect(regions), fun = mean, na.rm = TRUE)
+  df$`Mean annual temperature (C)` <- round(mt[[2]], 2)
+  df <- df[order(df$`Mean annual temperature (C)`), ]
+} else {
+  df$`Mean annual temperature (C)` <- "pending"
+}
+row.names(df) <- NULL
+fmt_tbl(df)
+```
+
+## Data
+
+The datasets, their roles and their access terms are listed in @tbl-datasets. The
+confirmatory tier rests on the multi-year pest infestation polygon archive of the British
+Columbia aerial overview survey, in which observers sketch-map visible damage annually,
+recording a host, a damage agent and an ordinal severity class per polygon; the archive
+spans 1909 to 2025, and the analysis window within it is fixed at the design stage after an
+explicit check on survey method and effort drift. The control axis is annual mean
+temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30 arc-seconds
+[@Karger_2017], read as a cloud-optimised raster and cropped to the province; WorldClim 2.1
+[@Fick_2017] is the recorded alternative, its server being unreachable on the retrieval
+date. The exploratory tier is built from Sentinel
+observations, 2015 to 2026, with the sensor chosen by an internal selection comparing
+detection of surveyed damage; that comparison is workflow, and no finding rests on it.
+
+```{r}
+#| label: tbl-datasets
+#| echo: true
+#| tbl-cap: "Datasets, their role in the analysis, and their access terms. Licence wording, where read, was read from the source on 2026-08-16 and is recorded verbatim in the input manifest; the CHELSA licence page could not be read on that date and is recorded as unread."
+fmt_tbl(data.frame(
+  Dataset = c("Pest Infestation Polygons, multi-year archive",
+              "Natural resource region boundaries",
+              "CHELSA bio1 climatology, 1981 to 2010",
+              "Sentinel-1 / Sentinel-2 observations"),
+  Role = c("Outcome: annual damage extent and newly affected area per region",
+           "Draft regionalisation and cartography",
+           "Control axis: regional mean annual temperature",
+           "Exploratory tier: generation-scale structure and survey validation"),
+  Source = c("BC Data Catalogue",
+             "BC openmaps WFS (ADM_NR_REGIONS_SPG)",
+             "chelsa-climate.org, envicloud object store",
+             "Copernicus, via cloud archives"),
+  Licence = c("Open Government Licence - British Columbia",
+              "Open Government Licence - British Columbia",
+              "Not yet read; recorded as unread in the manifest",
+              "Copernicus open access")))
+```
+
+## Series construction
+
+Each region contributes two annual series over the locked window. Damage extent is the
+dissolved area of the selected agent's polygons in the region and year. Newly affected
+area, the spread rate, is the portion of that year's dissolved area that does not intersect
+damage recorded in the preceding k years, with k fixed at pre-registration. Series are
+built only after the sample, the window and the regional blocking are locked, and no series
+value is joined to the temperature axis before the freeze. The survey's method and effort
+drift across a century is the central threat to any periodicity claim, so the design stage
+includes a documented drift check, and the window and any within-window corrections it
+forces are fixed before the freeze.
+
+## Regime statistics
+
+The dynamical regime of each regional series is summarised by statistics fixed exactly at
+pre-registration and drawn from three families: spectral structure, the dominant period and
+the presence and depth of subharmonics on the detrended series; return-map structure, the
+shape of the year-over-year map of each series against its lag, which is the empirical
+counterpart of the generation iteration in the models of @Perevaryukha_2016; and burst
+statistics, the distribution of quiet-phase durations between eruptions, which is where the
+intermittency alternative is distinguishable from period doubling. Every statistic is
+computable on series of sixty to a hundred annual points or it is not used.
+
+## Hypothesis tests
+
+H1 is tested as an ordered association between the regime statistic and regional
+temperature across regions, with spatial dependence respected by blocks built from
+geometry before any label is joined, and with the exact estimator, the blocking and the
+decision rule frozen at pre-registration. H2 applies pre-registered period-doubling
+criteria against the intermittency alternative wherever H1's test finds regime change. H3
+runs only if its threshold condition is met: three or more successive doubling thresholds
+locatable on the temperature axis, in which case the ratio of successive threshold
+intervals is compared with 4.669. Confirmatory p-values are corrected by Holm across the
+confirmatory family, whose membership is fixed at the freeze. The exploratory model tier
+fits a return-map family to the locked series and displays its bifurcation diagram beside
+the empirical one; it carries no confirmatory weight.
+
+## Pipeline test
+
+Before any claim is made from real data, the entire pipeline runs on synthetic series with
+known truth: noise-only series, period-one series with noise, period-two and period-four
+series, chaotic logistic series, and intermittent series from a tangent-bifurcation map,
+each arranged along an artificial gradient. The pipeline must recover planted regimes,
+must classify noise as noise, and must find no gradient ordering where none was planted.
+The test's rejection rates are reported with the results, and a pipeline that fails it is
+fixed before the freeze, not after.
 
 # Results
 
-PENDING. Results prose is generated from the saved tables rather than typed, so that it
-cannot say something the numbers do not, and so that it is written before the numbers exist
-without being written to suit them. Every sentence is conditional on a verdict or a sign;
-none assumes a direction.
+Results are pending by design. The tables in this section are pre-registered shells that
+read pending until the sample is locked, the pre-registration is frozen, and the analysis
+is executed; the surrounding prose was written before any number existed and is
+conditional on the verdicts, so that the reading of each result was fixed before the
+result was seen.
+
+## Regional series
+
+The locked window, the series length and the summary properties of each region's extent
+and spread series are reported in @tbl-series.
+
+```{r}
+#| label: tbl-series
+#| echo: true
+#| tbl-cap: "Regional spread series over the locked analysis window: series length in years, nonzero years, and the coefficient of variation of damage extent and newly affected area. Shell values read pending until the pre-registration is frozen and the series are built."
+if (is.null(series_summ)) {
+  series_summ <- data.frame(Region = regions$name, Window = "pending",
+                            Years = "pending", `Nonzero years` = "pending",
+                            `Extent CV` = "pending", `New-area CV` = "pending",
+                            check.names = FALSE)
+}
+fmt_tbl(series_summ)
+```
+
+## Regime classification
+
+The regime statistics and the resulting classification per region are reported in
+@tbl-regimes; plotted against regional temperature they constitute the empirical
+bifurcation diagram, which is rendered once outcome data are analysed.
+
+```{r}
+#| label: tbl-regimes
+#| echo: true
+#| tbl-cap: "Dynamical regime per regional series under the pre-registered statistics: dominant period, subharmonic depth, burst index, and the assigned regime class. Shell values read pending until the analysis executes."
+if (is.null(regime_cls)) {
+  regime_cls <- data.frame(Region = regions$name, `Dominant period` = "pending",
+                           Subharmonics = "pending", `Burst index` = "pending",
+                           `Regime class` = "pending", check.names = FALSE)
+}
+fmt_tbl(regime_cls)
+```
+
+```{r}
+#| label: fig-bifurcation
+#| echo: true
+#| output: false
+# The empirical bifurcation diagram: regime statistic against regional
+# temperature, one marker per region. Guarded on the analysis output; the
+# chunk draws nothing until the regime classification exists.
+if (!is.null(regime_cls) && !all(regime_cls$`Dominant period` == "pending")) {
+  plot(1, type = "n")  # replaced by the pre-registered diagram at execution
+}
+```
+
+## Hypothesis tests
+
+The confirmatory verdicts are reported in @tbl-tests. As of this draft the H1 verdict
+reads `r val(hyp_tests, "hypothesis", "H1", "verdict")`, the H2 verdict reads
+`r val(hyp_tests, "hypothesis", "H2", "verdict")`, and the H3 condition reads
+`r val(hyp_tests, "hypothesis", "H3", "condition")`.
+
+```{r}
+#| label: tbl-tests
+#| echo: true
+#| tbl-cap: "Pre-registered hypothesis tests. H1 is the ordered association of regime with temperature; H2 the period-doubling criteria against the intermittency alternative; H3 the conditional Feigenbaum-interval comparison, which runs only if three or more successive doubling thresholds are locatable. P-values are Holm-corrected across the confirmatory family."
+if (is.null(hyp_tests)) {
+  hyp_tests_tbl <- data.frame(
+    Hypothesis = c("H1 ordered regime change with temperature",
+                   "H2 period-doubling against intermittency",
+                   "H3 Feigenbaum interval ratio (conditional)"),
+    Estimate = "pending", `95% interval` = "pending",
+    `p (Holm)` = "pending", Verdict = "pending", check.names = FALSE)
+} else hyp_tests_tbl <- hyp_tests
+fmt_tbl(hyp_tests_tbl)
+```
 
 # Discussion and conclusions
 
-PENDING. Generated from the verdicts for the same reason the results are: so that the
-reading of the result is fixed before the result exists. Each branch is written to be
-publishable on its own terms, and the null branch is not a consolation paragraph.
+The interpretation below was written before the numbers existed, one branch per possible
+verdict, so that the reading of each outcome was fixed in advance; the branch the data
+select will be retained and the others recorded in the archived draft history.
+
+If H1 is confirmed and H2 favours period doubling, the empirical diagram is, to our
+knowledge, the first field-scale counterpart of the laboratory result of
+@Costantino_1997 for a forest insect: a real control axis along which outbreak dynamics
+reorganise in the ordered way the simplest models predict [@May_1976]. The H3 condition
+then decides how far the claim extends; without three locatable thresholds the Feigenbaum
+comparison remains out of reach, and the paper says so plainly.
+
+If H1 is confirmed and H2 favours intermittency, the field record sides with the scenario
+models rather than the textbook cascade: the tangent-bifurcation route of
+@Perevaryukha_2016 and the transient, eruption-and-quiescence modes of @Perevaryukha_2019
+gain an empirical anchor they have not had, and the practical reading is that outbreak
+onset along the gradient behaves as a threshold phenomenon rather than an accelerating
+cycle.
+
+If H1 is disconfirmed, the diagram is flat: within the resolvable range, the temperature
+axis does not organise the regimes of this agent's spread dynamics. That is a publishable
+null with a direct consequence for the modelling tradition, since a control parameter that
+does not order regimes in the field cannot be carried into management-facing models on
+theoretical grounds alone, and it is reported as a null with no reframing towards a
+secondary finding.
 
 ## Limitations
 
-PENDING.
+The confirmatory record is an observational survey with a century of method and effort
+drift; the drift check bounds but cannot eliminate it, and any periodicity near a known
+change in survey practice will be flagged rather than interpreted. Temperature covaries
+with elevation, latitude and host distribution, so an ordered diagram supports order, not
+mechanism. The regional aggregate erases within-region spatial structure by construction.
+The satellite tier is exploratory and short. And the study's reach on H3 is bounded in
+advance: locating even two doubling thresholds on eight to a few dozen regional series
+would be unusual, and the conditional design makes that limit explicit rather than
+letting it surface as disappointment.
+
+## Conclusion
+
+This draft freezes the question, the data tiers, the shells and the conditional reach of
+the study before any outcome value has been seen. The contribution, whichever branch the
+verdicts select, is an empirical bifurcation diagram for a forest insect along a real
+temperature gradient, and a discipline for claiming exactly as much dynamical structure
+as such a record can support.
 
 # Data availability
 
-PENDING. Public data only unless Seamus says otherwise; sources, licences and retrieval are
-recorded in `02.inputs/README.md` as each dataset arrives.
+All data are public. The pest infestation polygon archive and the natural resource region
+boundaries are released under the Open Government Licence - British Columbia; the CHELSA
+climatology's licence page could not be read on the retrieval date and its terms are
+recorded as unread in the input manifest, to be confirmed before submission, with
+WorldClim 2.1, whose licence was read from the source the same day, held as the
+alternative; Sentinel observations are Copernicus open access. The code that derives every number is in this repository, and the
+pre-registration, once frozen, is committed before any predictor is joined to any label.
 
 # Analysis pipeline
 
-Every chunk in this section is guarded on its own output, so a render executes none of them,
-and each is wrapped in `local()` so that a pipeline object cannot replace one the document is
-using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the `pipe-purl`
-chunk below.
+Every chunk in this section is guarded on its own output, so a render executes none of
+them, and each is wrapped in `local()` so that a pipeline object cannot replace one the
+document is using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the
+`pipe-purl` chunk below, so long jobs run from a terminal without rendering the document.
+
+```{r}
+#| label: pipe-studyarea
+#| echo: true
+#| output: false
+# Build the temperature control surface: CHELSA V2.1 bio1 (annual mean
+# temperature, 1981 to 2010 climatology, 30 arc-seconds), read as a
+# cloud-optimised GeoTIFF over HTTP so only the British Columbia window is
+# transferred, then projected to 1 km BC Albers and masked to the regions.
+# WorldClim 2.1 at 10 arc-minutes is the recorded alternative; its server was
+# unreachable on the retrieval date, 2026-08-16.
+local({
+  out <- file.path(derived, "bc-temperature.tif")
+  if (file.exists(out)) return(invisible(NULL))
+  reg <- sf::st_read(file.path(derived, "bc-nr-regions.geojson"), quiet = TRUE)
+  u <- paste0("/vsicurl/https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
+              "climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif")
+  bio1 <- terra::rast(u)
+  reg_ll <- sf::st_transform(reg, 4326)
+  tmp <- terra::crop(bio1, terra::ext(terra::vect(reg_ll)) + 0.5)
+  # CHELSA distributes bio1 as scaled Kelvin. terra applies the file's scale
+  # and offset tags when present; if the cropped values are still far outside
+  # a plausible Celsius range for BC, apply the documented transform.
+  mm <- unname(terra::minmax(tmp))
+  if (min(mm) > 150) tmp <- tmp * 0.1 - 273.15
+  tmp <- terra::project(tmp, "EPSG:3005", res = 1000)
+  tmp <- terra::mask(tmp, terra::vect(sf::st_transform(reg, 3005)))
+  names(tmp) <- "tmean"
+  terra::writeRaster(tmp, out, overwrite = TRUE,
+                     wopt = list(gdal = "COMPRESS=DEFLATE"))
+})
+```
 
 ```{r}
 #| label: pipe-purl

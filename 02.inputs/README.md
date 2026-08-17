@@ -15,7 +15,8 @@ No outcome analysis is run on any file here until the pre-registration is frozen
 
 | Folder | Dataset | Source | Licence | Notes |
 |---|---|---|---|---|
-| pending | pending | pending | pending | pending |
+| none (remote read) | CHELSA V2.1 bio1 climatology, 1981-2010, 30 arc-second | `os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif`, read as COG over HTTP by `05.scripts/pipe-studyarea.R` 2026-08-16 | **Unread.** The chelsa-climate.org licence page is script-rendered and could not be read on 2026-08-16; no licence file sits in the bucket. Recorded as unread, never assumed. Must be read before submission. | Only the BC window is transferred; cropped, projected to 1 km BC Albers, masked to regions, written to `derived/bc-temperature.tif`. Data citation Karger et al. 2017. |
+| not retrieved | WorldClim 2.1 bioclimatic variables, 10 arc-minute | worldclim.org / geodata.ucdavis.edu | Read from worldclim.org/about.html 2026-08-16: "The data are freely available for academic use and other non-commercial use... Using the data to create maps for publishing of academic research articles is allowed." | Preferred alternative with a read licence; `geodata.ucdavis.edu` was unreachable on 2026-08-16 (connection timeouts on direct probes). Swap back when the server returns if CHELSA's licence stays unread. |
 
 ## Derived
 
@@ -24,7 +25,16 @@ small table the manuscript cites.
 
 | File | Built by | Contents |
 |---|---|---|
-| pending | pending | pending |
+| `bc-nr-regions.geojson` | Copied 2026-08-16 from `budworm-beetle-attribution-test` (formerly `pine-fir-beetle-attribution-test`), where its `sel-12-selection-map.R` fetched it | BC natural resource regions, 8 features, EPSG 3005, simplified at 500 m. Original source: BC openmaps WFS layer `WHSE_ADMIN_BOUNDARIES.ADM_NR_REGIONS_SPG`, Open Government Licence - British Columbia. Hash in `SHA256SUMS.txt`. |
+| `bc-temperature.tif` | `pipe-studyarea` chunk via `05.scripts/pipe-studyarea.R` | WorldClim bio1 annual mean temperature, cropped, projected to EPSG 3005, masked to the regions. Gitignored. |
+
+## Planned
+
+The confirmatory tier's raw input, the multi-year pest infestation polygon archive from the
+BC Data Catalogue (record `450b67bb-02d5-4526-8bc0-ac7924125a1e`), is not yet downloaded.
+Retrieval is already scripted in `budworm-beetle-attribution-test` and enters here after
+the pre-registration locks the design; its licence (OGL-BC) was read from the catalogue API
+2026-08-16 in that repository's manifest.
 
 ## Streaming or on-demand
 
