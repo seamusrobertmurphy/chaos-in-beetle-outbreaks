@@ -48,8 +48,9 @@ __pycache__/
 Thumbs.db
 
 # ---------------------------------------------------------------- literature
-# Publisher PDFs are never committed. CLAUDE.md states the rule; this enforces
-# it, because the rule existed in prose only and two PDFs were committed
-# against it. They remain on disk and are recorded in 04.references/README.md.
+# Publisher PDFs are never committed. The project conventions state the rule;
+# this enforces it, because the rule existed in prose only and two PDFs were
+# committed against it. They remain on disk and are recorded in
+# 04.references/README.md.
 04.references/literature/*.pdf
 04.references/literature/**/*.pdf

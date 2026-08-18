@@ -8,12 +8,14 @@ Aerial forest health surveys are among the longest spatially explicit records of
 
 Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005).
 
-![Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005).](03.outputs/figures/fig-studyarea-1.png)
+<p align="center"><img src="03.outputs/figures/fig-studyarea-1.png" alt="Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)." width="100%"></p>
 
 
 ## Table 1
 
 Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study’s control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres.
+
+<div align="center">
 
 | Region | Area (km2) | Mean annual temperature (C) |
 |---|---|---|
@@ -26,10 +28,14 @@ Analysis regions. The eight natural resource regions of British Columbia with th
 | South Coast | 46,200 | 4.7 |
 | West Coast | 156,700 | 7.04 |
 
+</div>
+
 
 ## Table 2
 
 Datasets, their role in the analysis, and their access terms. Licence wording, where read, was read from the source on 2026-08-16 and is recorded verbatim in the input manifest; the CHELSA licence page could not be read on that date and is recorded as unread.
+
+<div align="center">
 
 | Dataset | Role | Source | Licence |
 |---|---|---|---|
@@ -37,10 +43,14 @@ Datasets, their role in the analysis, and their access terms. Licence wording, w
 | Natural resource region boundaries | Analysis regions and cartography | BC openmaps WFS (ADM_NR_REGIONS_SPG) | Open Government Licence - British Columbia |
 | CHELSA bio1 climatology, 1981 to 2010 | Control axis: regional mean annual temperature | chelsa-climate.org, envicloud object store | Not yet read; recorded as unread in the manifest |
 
+</div>
+
 
 ## Table 3
 
 Calibration of the red-noise null at the real series length of 65 years. The fitted coefficient is biased low at high persistence, which makes surrogates whiter than the data and the peak test permissive. Realised size is the rejection rate of the peak test on pure AR(1) noise carrying no cycle, against a nominal 0.05. Computed by 05.scripts/08-null-calibration.R; the entry at a true coefficient of 0.8 was not run.
+
+<div align="center">
 
 | True phi | Mean fitted phi | Bias | Realised size |
 |---|---|---|---|
@@ -50,10 +60,14 @@ Calibration of the red-noise null at the real series length of 65 years. The fit
 | 0.7 | 0.589 | -0.111 | 0.19 |
 | 0.8 | 0.654 | -0.146 | NA |
 
+</div>
+
 
 ## Table 4
 
 Pipeline test on synthetic series with known truth, fifty replicates per class at the real series length. Correct rate is the share of replicates assigned to the planted class; the final row is the false-positive rate of the H1 gradient test on five hundred simulated noise gradients against its nominal 0.05.
+
+<div align="center">
 
 | Truth | Assigned (modal) | Correct rate |
 |---|---|---|
@@ -65,10 +79,14 @@ Pipeline test on synthetic series with known truth, fifty replicates per class a
 | intermittent | intermittent | 0.5 |
 | H1 on noise gradients | - | 0 |
 
+</div>
+
 
 ## Table 5
 
 Regional spread series of the selected agent over the analysis window: years of record, nonzero years, and the coefficient of variation of damage extent and newly affected area.
+
+<div align="center">
 
 | Region | Years | Nonzero years | Extent CV | New-area CV |
 |---|---|---|---|---|
@@ -81,10 +99,14 @@ Regional spread series of the selected agent over the analysis window: years of 
 | South Coast | 65 | 52 | 2.21 | 2.21 |
 | West Coast | 65 | 40 | 2.55 | 2.66 |
 
+</div>
+
 
 ## Table 6
 
 The outbreak scale recovered here against published estimates for the same species and for comparable conifer systems. Every published figure is quoted from the source named. Supports differ: this study reads an aerial survey series, the others read tree rings, and the two are not interchangeable.
+
+<div align="center">
 
 | Source | System | Record | Estimate |
 |---|---|---|---|
@@ -94,10 +116,14 @@ The outbreak scale recovered here against published estimates for the same speci
 | Axelson et al. 2015 | Western spruce budworm, Cariboo | Tree ring, 435 yr | mean 30 yr; wavelet about 32 yr |
 | Jardon et al. 2003 | Spruce budworm, Quebec | Tree ring, ~130 yr | 25 to 38 yr; 29 to 34 in the 20th century |
 
+</div>
+
 
 ## Table 7
 
 Dynamical regime per regional series: the spectral peak period with the band its neighbouring Fourier periods resolve, the surrogate p-value of the peak, the fitted red-noise coefficient, any significant secondary period, burstiness and quiescence of the newly affected area series, and the assigned class under the pre-stated rules. A band reading “or longer” marks a peak sitting on the longest resolvable period, where the record cannot exclude a longer cycle. A p of 0 means no surrogate of the 1,000 exceeded the observed maximum, that is p below 0.001. Peak p-values in regions with a high fitted coefficient are unreliable; see Table 3.
+
+<div align="center">
 
 | Region | Temperature (C) | Peak period | Resolved band | p (peak) | Fitted phi | Secondary period | Burstiness | Quiescence | Regime class |
 |---|---|---|---|---|---|---|---|---|---|
@@ -110,17 +136,21 @@ Dynamical regime per regional series: the spectral peak period with the band its
 | South Coast | 4.7 | 32.5 | 21.7 or longer | 0.665 | 0.66 | NA | 0.38 | 0.86 | intermittent |
 | West Coast | 7.04 | 21.7 | 16.2 to 32.5 | 0.023 | 0.8 | NA | 0.45 | 0.86 | periodic |
 
+</div>
+
 
 ## Figure 2
 
 The empirical bifurcation diagram. Spectral peak period of each region’s damage extent series against the region’s mean annual temperature, on the record’s own unpadded Fourier grid. Only two period values are resolvable at the outbreak scale in a 65-year record, 32.5 and 21.7 years, and the horizontal dotted lines mark them; the 32.5-year value is the longest the record resolves, so points on it are lower bounds. Filled symbols mark peaks significant against 1,000 AR(1) surrogates at the 95th percentile, and that significance is unreliable where the fitted red-noise coefficient is high (see tbl-nullcal). Hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps.
 
-![The empirical bifurcation diagram. Spectral peak period of each region’s damage extent series against the region’s mean annual temperature, on the record’s own unpadded Fourier grid. Only two period values are resolvable at the outbreak scale in a 65-year record, 32.5 and 21.7 years, and the horizontal dotted lines mark them; the 32.5-year value is the longest the record resolves, so points on it are lower bounds. Filled symbols mark peaks significant against 1,000 AR(1) surrogates at the 95th percentile, and that significance is unreliable where the fitted red-noise coefficient is high (see tbl-nullcal). Hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps.](03.outputs/figures/fig-bifurcation-1.png)
+<p align="center"><img src="03.outputs/figures/fig-bifurcation-1.png" alt="The empirical bifurcation diagram. Spectral peak period of each region’s damage extent series against the region’s mean annual temperature, on the record’s own unpadded Fourier grid. Only two period values are resolvable at the outbreak scale in a 65-year record, 32.5 and 21.7 years, and the horizontal dotted lines mark them; the 32.5-year value is the longest the record resolves, so points on it are lower bounds. Filled symbols mark peaks significant against 1,000 AR(1) surrogates at the 95th percentile, and that significance is unreliable where the fitted red-noise coefficient is high (see tbl-nullcal). Hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps." width="100%"></p>
 
 
 ## Table 8
 
 Why the record cannot resolve a multi-decadal cycle, measured on synthetic series under conditions more favourable than the real data: a clean sinusoid plus Gaussian noise, no zero inflation, no log transform, no detrending. Detection is whether the fitted second-order autoregression returns complex roots, that is any oscillation at all. Signal to noise is the ratio of oscillation amplitude to noise standard deviation. Computed by 05.scripts/12-resolution-limit.R.
+
+<div align="center">
 
 | True period | Cycles in record | Signal to noise | Oscillation detected | Median estimate |
 |---|---|---|---|---|
@@ -135,15 +165,21 @@ Why the record cannot resolve a multi-decadal cycle, measured on synthetic serie
 | 40 | 1.62 | 3 | 0% | none |
 | 40 | 1.62 | 1 | 4% | 5.7 |
 
+</div>
+
 
 ## Table 9
 
 Hypothesis tests under the pre-stated rules. H1 is the one-sided Spearman permutation test of dominant period against temperature in the declared negative direction; H2 the count comparison of period-doubled against intermittent regions with an exact binomial p; H3 the conditional Feigenbaum-interval comparison, which runs only if three or more successive doubling thresholds are locatable. H1 and H2 are Holm-corrected as the confirmatory family.
+
+<div align="center">
 
 | Hypothesis | Estimate | p | p (Holm) | Verdict |
 |---|---|---|---|---|
 | H1 ordered regime change with temperature | rho = -0.50 | 0.1441 | 0.1441 | disconfirmed |
 | H2 period-doubling against intermittency | 0 doubled vs 5 intermittent | 0.0625 | 0.1250 | intermittency |
 | H3 Feigenbaum interval ratio (conditional) | 0 doubling thresholds located | - | - | no Feigenbaum ratio is estimated |
+
+</div>
 
 
