@@ -11,7 +11,7 @@ abstract: >
   dynamics. We ask what such a record can actually support. British Columbia has mapped
   mountain pine beetle (Dendroctonus ponderosae) damage every year since 1961, and from
   1.17 million survey polygons we built annual damage series for each of eight forest
-  regions spanning 7.8 degrees Celsius in mean annual temperature. Three results follow,
+  regions spanning 6.7 degrees Celsius in mean annual temperature. Three results follow,
   and they are consistent with one another. First, the archive recovers the outbreak
   cycle: the spectral peak falls at 32.5 years or longer in six regions and 21.7 years in
   two, which matches a century of independent tree-ring reconstruction for this species,
@@ -184,7 +184,7 @@ The study area is the province of British Columbia, Canada, partitioned by its e
 #| echo: true
 #| fig-width: 7.5
 #| fig-height: 7.5
-#| fig-cap: "Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study's control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)."
+#| fig-cap: "Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the WorldClim 2.1 1970 to 2000 climatology at 2.5 arc-minutes, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study's control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)."
 tf <- file.path(derived, "bc-temperature.tif")
 if (file.exists(tf)) {
   tmean <- terra::rast(tf)
@@ -209,7 +209,7 @@ if (file.exists(tf)) {
 ```{r}
 #| label: tbl-regions
 #| echo: true
-#| tbl-cap: "Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study's control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres."
+#| tbl-cap: "Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the WorldClim 2.1 climatology, the study's control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres."
 df <- data.frame(
   Region = regions$name,
   `Area (km2)` = round(as.numeric(sf::st_area(regions)) / 1e6, -2),
@@ -228,25 +228,25 @@ fmt_tbl(df)
 
 ## Data
 
-The datasets, their roles and their access terms are listed in @tbl-datasets. The confirmatory tier rests on the multi-year pest infestation polygon archive of the British Columbia aerial overview survey, 1,172,716 polygons spanning 1909 to 2025, each carrying a species code, a severity code, a capture year and a mapped area, in BC Albers. The control axis is annual mean temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30 arc-seconds [@Karger_2017], read as a cloud-optimised raster and cropped to the province; WorldClim 2.1 [@Fick_2017] is the recorded alternative, its server being unreachable on the retrieval date.
+The datasets, their roles and their access terms are listed in @tbl-datasets. The confirmatory tier rests on the multi-year pest infestation polygon archive of the British Columbia aerial overview survey, 1,172,716 polygons spanning 1909 to 2025, each carrying a species code, a severity code, a capture year and a mapped area, in BC Albers. The control axis is annual mean temperature (bio1) from the WorldClim 2.1 1970 to 2000 climatology at 2.5 arc-minutes [@Fick_2017], cropped to the province, projected to 1 km and masked to the regions. The study was executed against CHELSA V2.1 [@Karger_2017], which was substituted on 2026-08-18 because CHELSA's licence page is script-rendered and its terms could not be read, so they stood recorded as unread and could not support submission; WorldClim's licence was read from the source that day. The two surfaces are not the same quantity, differing in resolution and in climatology window, and the substitution is reported rather than absorbed: regional means shift by -0.98 to +0.27 degrees Celsius, the gradient narrows from 7.76 to 6.68 degrees, and the rank order of the eight regions is identical, so the rank correlation H1 tests is unchanged.
 
 ```{r}
 #| label: tbl-datasets
 #| echo: true
-#| tbl-cap: "Datasets, their role in the analysis, and their access terms. Licence wording, where read, was read from the source on 2026-08-16 and is recorded verbatim in the input manifest; the CHELSA licence page could not be read on that date and is recorded as unread."
+#| tbl-cap: "Datasets, their role in the analysis, and their access terms. Licence wording was read from each source and is recorded verbatim in the input manifest, on 2026-08-16 for the two provincial datasets and on 2026-08-18 for WorldClim."
 fmt_tbl(data.frame(
   Dataset = c("Pest Infestation Polygons, multi-year archive",
               "Natural resource region boundaries",
-              "CHELSA bio1 climatology, 1981 to 2010"),
+              "WorldClim 2.1 bio1 climatology, 1970 to 2000"),
   Role = c("Outcome: annual damage extent and newly affected area per region",
            "Analysis regions and cartography",
            "Control axis: regional mean annual temperature"),
   Source = c("BC Data Catalogue",
              "BC openmaps WFS (ADM_NR_REGIONS_SPG)",
-             "chelsa-climate.org, envicloud object store"),
+             "worldclim.org / geodata.ucdavis.edu"),
   Licence = c("Open Government Licence - British Columbia",
               "Open Government Licence - British Columbia",
-              "Not yet read; recorded as unread in the manifest")))
+              "Read from worldclim.org 2026-08-18: free for academic and other non-commercial use")))
 ```
 
 ## Analysis window
@@ -547,7 +547,7 @@ Six decades of aerial survey recover the mountain pine beetle outbreak cycle, at
 
 # Data availability
 
-All data are public. The pest infestation polygon archive and the natural resource region boundaries are released under the Open Government Licence - British Columbia; the CHELSA climatology's licence page could not be read on the retrieval date and its terms are recorded as unread in the input manifest, to be confirmed before submission, with WorldClim 2.1, whose licence was read from the source the same day, held as the alternative; Sentinel observations are Copernicus open access. The code that derives every number is in this repository.
+All data are public. The pest infestation polygon archive and the natural resource region boundaries are released under the Open Government Licence - British Columbia; the WorldClim 2.1 climatology is free for academic and other non-commercial use, read from worldclim.org on 2026-08-18 and quoted in the input manifest; Sentinel observations are Copernicus open access. The code that derives every number is in this repository.
 
 # Analysis pipeline
 
@@ -557,26 +557,51 @@ Every chunk in this section is guarded on its own output, so a render executes n
 #| label: pipe-studyarea
 #| echo: true
 #| output: false
-# Build the temperature control surface: CHELSA V2.1 bio1 (annual mean
-# temperature, 1981 to 2010 climatology, 30 arc-seconds), read as a
-# cloud-optimised GeoTIFF over HTTP so only the British Columbia window is
-# transferred, then projected to 1 km BC Albers and masked to the regions.
-# WorldClim 2.1 at 10 arc-minutes is the recorded alternative; its server was
-# unreachable on the retrieval date, 2026-08-16.
+# Build the temperature control surface: WorldClim 2.1 bio1 (annual mean
+# temperature, 1970 to 2000 climatology, 2.5 arc-minutes), downloaded once,
+# cropped to British Columbia, projected to 1 km BC Albers and masked to the
+# regions.
+#
+# Swapped from CHELSA V2.1 on 2026-08-18. CHELSA was used at execution because
+# the WorldClim server was unreachable on 2026-08-16, but CHELSA's licence page
+# is script-rendered and could not be read, so its terms stood recorded as
+# unread and unusable for submission. WorldClim's licence was read from
+# worldclim.org/about.html on 2026-08-18 and states: "The data are freely
+# available for academic use and other non-commercial use... Using the data to
+# create maps for publishing of academic research articles is allowed."
+#
+# Two differences are consequential and are reported rather than absorbed. The
+# resolution is coarser, 2.5 arc-minutes against 30 arc-seconds, which is
+# immaterial for a regional mean over areas of 96,800 to 263,300 square
+# kilometres but is a change. The climatology window differs, 1970 to 2000
+# against 1981 to 2010, so the two surfaces are not the same quantity; the
+# superseded CHELSA raster is retained beside this one for comparison.
 local({
   root <- if (file.exists("01.manuscript")) normalizePath(".") else normalizePath("..")
   derived <- file.path(root, "02.inputs", "derived")
   out <- file.path(derived, "bc-temperature.tif")
   if (file.exists(out)) return(invisible(NULL))
   reg <- sf::st_read(file.path(derived, "bc-nr-regions.geojson"), quiet = TRUE)
-  u <- paste0("/vsicurl/https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
-              "climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif")
-  bio1 <- terra::rast(u)
+  # WorldClim ships one zip per resolution holding all 19 bioclimatic
+  # variables; only bio1 is extracted. The archive is kept outside the
+  # repository and is gitignored.
+  zipf <- file.path(derived, "wc2.1_2.5m_bio.zip")
+  if (!file.exists(zipf)) {
+    # R's default download timeout is 60 s, which a 628 MB archive cannot meet.
+    old_to <- getOption("timeout"); on.exit(options(timeout = old_to), add = TRUE)
+    options(timeout = 3600)
+    utils::download.file(
+      "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_2.5m_bio.zip",
+      zipf, mode = "wb", quiet = TRUE)
+  }
+  tif <- "wc2.1_2.5m_bio_1.tif"
+  if (!file.exists(file.path(derived, tif)))
+    utils::unzip(zipf, files = tif, exdir = derived)
+  bio1 <- terra::rast(file.path(derived, tif))
   reg_ll <- sf::st_transform(reg, 4326)
   tmp <- terra::crop(bio1, terra::ext(terra::vect(reg_ll)) + 0.5)
-  # CHELSA distributes bio1 as scaled Kelvin. terra applies the file's scale
-  # and offset tags when present; if the cropped values are still far outside
-  # a plausible Celsius range for BC, apply the documented transform.
+  # WorldClim bio1 is degrees Celsius already, unlike CHELSA's scaled Kelvin.
+  # The guard stays so a wrong product cannot pass silently.
   mm <- unname(terra::minmax(tmp))
   if (min(mm) > 150) tmp <- tmp * 0.1 - 273.15
   tmp <- terra::project(tmp, "EPSG:3005", res = 1000)

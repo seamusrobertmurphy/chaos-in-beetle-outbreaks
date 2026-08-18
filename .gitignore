@@ -54,3 +54,7 @@ Thumbs.db
 # 04.references/README.md.
 04.references/literature/*.pdf
 04.references/literature/**/*.pdf
+
+# WorldClim archive and extracted band, regenerable from the manifest URL.
+02.inputs/derived/wc2.1_*
+02.inputs/derived/bc-temperature-chelsa.tif

@@ -1,0 +1,4 @@
+"hypothesis","label","estimate","p","p_holm","verdict","condition"
+"H1","H1 ordered regime change with temperature","rho = -0.50",0.1441,0.1441,"disconfirmed",NA
+"H2","H2 period-doubling against intermittency","0 doubled vs 5 intermittent",0.0625,0.125,"intermittency","minimum attainable p = 0.0625 on 5 informative regions"
+"H3","H3 Feigenbaum interval ratio (conditional)","0 doubling thresholds located",NA,NA,"no Feigenbaum ratio is estimated","not met"

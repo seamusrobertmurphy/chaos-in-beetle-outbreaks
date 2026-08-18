@@ -2,44 +2,44 @@
 
 ## Abstract
 
-Aerial forest health surveys are among the longest spatially explicit records of insect outbreaks anywhere, and they are increasingly asked to answer questions about population dynamics. We ask what such a record can actually support. British Columbia has mapped mountain pine beetle (Dendroctonus ponderosae) damage every year since 1961, and from 1.17 million survey polygons we built annual damage series for each of eight forest regions spanning 7.8 degrees Celsius in mean annual temperature. Three results follow, and they are consistent with one another. First, the archive recovers the outbreak cycle: the spectral peak falls at 32.5 years or longer in six regions and 21.7 years in two, which matches a century of independent tree-ring reconstruction for this species, from a record no previous study appears to have used to estimate a period at all. Second, that is close to the limit of what the archive resolves. Sixty-five annual observations offer only two distinct cycle lengths at the outbreak scale, so a periodogram cannot place an outbreak period more finely than a decade. Third, an independent estimator agrees by failing outright: a second-order autoregression, the standard route to a regime label from a short ecological series, recovers an eight-year cycle perfectly and detects nothing at all at 26 years or beyond, because a 65-year record holds only two turns of a 30-year cycle and two turns cannot be told from a trend. The consequence is that a pre-registered test of whether temperature orders outbreak periodicity returns a null that we report as uninformative rather than as evidence: the instrument could not have detected an ordering had one been present. Questions about the period of a multi-decadal outbreak cycle require records measured in centuries, which is why every published estimate for this species comes from tree rings and not from surveys. What the survey archive does well is different, and this is the first demonstration that it does it: it recovers the scale of the cycle, independently and at annual resolution, across a whole province.
+Aerial forest health surveys are among the longest spatially explicit records of insect outbreaks anywhere, and they are increasingly asked to answer questions about population dynamics. We ask what such a record can actually support. British Columbia has mapped mountain pine beetle (Dendroctonus ponderosae) damage every year since 1961, and from 1.17 million survey polygons we built annual damage series for each of eight forest regions spanning 6.7 degrees Celsius in mean annual temperature. Three results follow, and they are consistent with one another. First, the archive recovers the outbreak cycle: the spectral peak falls at 32.5 years or longer in six regions and 21.7 years in two, which matches a century of independent tree-ring reconstruction for this species, from a record no previous study appears to have used to estimate a period at all. Second, that is close to the limit of what the archive resolves. Sixty-five annual observations offer only two distinct cycle lengths at the outbreak scale, so a periodogram cannot place an outbreak period more finely than a decade. Third, an independent estimator agrees by failing outright: a second-order autoregression, the standard route to a regime label from a short ecological series, recovers an eight-year cycle perfectly and detects nothing at all at 26 years or beyond, because a 65-year record holds only two turns of a 30-year cycle and two turns cannot be told from a trend. The consequence is that a pre-registered test of whether temperature orders outbreak periodicity returns a null that we report as uninformative rather than as evidence: the instrument could not have detected an ordering had one been present. Questions about the period of a multi-decadal outbreak cycle require records measured in centuries, which is why every published estimate for this species comes from tree rings and not from surveys. What the survey archive does well is different, and this is the first demonstration that it does it: it recovers the scale of the cycle, independently and at annual resolution, across a whole province.
 
 ## Figure 1
 
-Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005).
+Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the WorldClim 2.1 1970 to 2000 climatology at 2.5 arc-minutes, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005).
 
-<p align="center"><img src="03.outputs/figures/fig-studyarea-1.png" alt="Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the CHELSA 1981 to 2010 climatology at 30 arc-seconds, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)." width="100%"></p>
+<p align="center"><img src="03.outputs/figures/fig-studyarea-1.png" alt="Study area. The eight natural resource regions of British Columbia, Canada, over annual mean temperature from the WorldClim 2.1 1970 to 2000 climatology at 2.5 arc-minutes, cropped to the province, projected to 1 km and masked to the regions. The temperature surface is the study’s control axis and the regions are the analysis units. Region boundaries are the BC openmaps administrative layer, simplified at 500 m. Projection NAD83 / BC Albers (EPSG 3005)." width="100%"></p>
 
 
 ## Table 1
 
-Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the CHELSA climatology, the study’s control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres.
+Analysis regions. The eight natural resource regions of British Columbia with their areas and their mean annual temperature from the WorldClim 2.1 climatology, the study’s control axis. Areas are computed from the simplified boundary geometry and rounded to the nearest hundred square kilometres.
 
 <table width="100%">
 <thead><tr><th width="2000">Region</th><th width="2000">Area (km2)</th><th width="2000">Mean annual temperature (C)</th></tr></thead>
 <tbody>
-<tr><td>Northeast</td><td>175,400</td><td>-0.73</td></tr>
-<tr><td>Omineca</td><td>158,200</td><td>0.01</td></tr>
-<tr><td>Skeena</td><td>263,300</td><td>0.17</td></tr>
-<tr><td>Kootenay-Boundary</td><td>82,300</td><td>1.65</td></tr>
-<tr><td>Cariboo</td><td>82,500</td><td>2.48</td></tr>
-<tr><td>Thompson-Okanagan</td><td>75,100</td><td>3.07</td></tr>
-<tr><td>South Coast</td><td>46,200</td><td>4.7</td></tr>
-<tr><td>West Coast</td><td>156,700</td><td>7.04</td></tr>
+<tr><td>Northeast</td><td>175,400</td><td>-0.62</td></tr>
+<tr><td>Omineca</td><td>158,200</td><td>0.26</td></tr>
+<tr><td>Skeena</td><td>263,300</td><td>0.41</td></tr>
+<tr><td>Kootenay-Boundary</td><td>82,300</td><td>1.92</td></tr>
+<tr><td>Cariboo</td><td>82,500</td><td>2.28</td></tr>
+<tr><td>Thompson-Okanagan</td><td>75,100</td><td>3.29</td></tr>
+<tr><td>South Coast</td><td>46,200</td><td>4.66</td></tr>
+<tr><td>West Coast</td><td>156,700</td><td>6.06</td></tr>
 </tbody>
 </table>
 
 
 ## Table 2
 
-Datasets, their role in the analysis, and their access terms. Licence wording, where read, was read from the source on 2026-08-16 and is recorded verbatim in the input manifest; the CHELSA licence page could not be read on that date and is recorded as unread.
+Datasets, their role in the analysis, and their access terms. Licence wording was read from each source and is recorded verbatim in the input manifest, on 2026-08-16 for the two provincial datasets and on 2026-08-18 for WorldClim.
 
 <table width="100%">
 <thead><tr><th width="2000">Dataset</th><th width="2000">Role</th><th width="2000">Source</th><th width="2000">Licence</th></tr></thead>
 <tbody>
 <tr><td>Pest Infestation Polygons, multi-year archive</td><td>Outcome: annual damage extent and newly affected area per region</td><td>BC Data Catalogue</td><td>Open Government Licence - British Columbia</td></tr>
 <tr><td>Natural resource region boundaries</td><td>Analysis regions and cartography</td><td>BC openmaps WFS (ADM_NR_REGIONS_SPG)</td><td>Open Government Licence - British Columbia</td></tr>
-<tr><td>CHELSA bio1 climatology, 1981 to 2010</td><td>Control axis: regional mean annual temperature</td><td>chelsa-climate.org, envicloud object store</td><td>Not yet read; recorded as unread in the manifest</td></tr>
+<tr><td>WorldClim 2.1 bio1 climatology, 1970 to 2000</td><td>Control axis: regional mean annual temperature</td><td>worldclim.org / geodata.ucdavis.edu</td><td>Read from worldclim.org 2026-08-18: free for academic and other non-commercial use</td></tr>
 </tbody>
 </table>
 
@@ -120,14 +120,14 @@ Dynamical regime per regional series: the spectral peak period with the band its
 <table width="100%">
 <thead><tr><th width="2000">Region</th><th width="2000">Temperature (C)</th><th width="2000">Peak period</th><th width="2000">Resolved band</th><th width="2000">p (peak)</th><th width="2000">Fitted phi</th><th width="2000">Secondary period</th><th width="2000">Burstiness</th><th width="2000">Quiescence</th><th width="2000">Regime class</th></tr></thead>
 <tbody>
-<tr><td>Northeast</td><td>-0.73</td><td>32.5</td><td>21.7 or longer</td><td>0</td><td>0.26</td><td>NA</td><td>0.48</td><td>0.88</td><td>periodic</td></tr>
-<tr><td>Omineca</td><td>0.01</td><td>32.5</td><td>21.7 or longer</td><td>0.727</td><td>0.82</td><td>NA</td><td>0.37</td><td>0.78</td><td>intermittent</td></tr>
-<tr><td>Skeena</td><td>0.17</td><td>32.5</td><td>21.7 or longer</td><td>0.245</td><td>0.74</td><td>NA</td><td>0.37</td><td>0.8</td><td>intermittent</td></tr>
-<tr><td>Kootenay-Boundary</td><td>1.65</td><td>32.5</td><td>21.7 or longer</td><td>0.518</td><td>0.8</td><td>NA</td><td>0.27</td><td>0.77</td><td>intermittent</td></tr>
-<tr><td>Cariboo</td><td>2.48</td><td>21.7</td><td>16.2 to 32.5</td><td>0</td><td>0.46</td><td>NA</td><td>0.49</td><td>0.85</td><td>periodic</td></tr>
-<tr><td>Thompson-Okanagan</td><td>3.07</td><td>32.5</td><td>21.7 or longer</td><td>0.616</td><td>0.86</td><td>NA</td><td>0.41</td><td>0.89</td><td>intermittent</td></tr>
-<tr><td>South Coast</td><td>4.7</td><td>32.5</td><td>21.7 or longer</td><td>0.665</td><td>0.66</td><td>NA</td><td>0.38</td><td>0.86</td><td>intermittent</td></tr>
-<tr><td>West Coast</td><td>7.04</td><td>21.7</td><td>16.2 to 32.5</td><td>0.023</td><td>0.8</td><td>NA</td><td>0.45</td><td>0.86</td><td>periodic</td></tr>
+<tr><td>Northeast</td><td>-0.62</td><td>32.5</td><td>21.7 or longer</td><td>0</td><td>0.26</td><td>NA</td><td>0.48</td><td>0.88</td><td>periodic</td></tr>
+<tr><td>Omineca</td><td>0.26</td><td>32.5</td><td>21.7 or longer</td><td>0.727</td><td>0.82</td><td>NA</td><td>0.37</td><td>0.78</td><td>intermittent</td></tr>
+<tr><td>Skeena</td><td>0.41</td><td>32.5</td><td>21.7 or longer</td><td>0.245</td><td>0.74</td><td>NA</td><td>0.37</td><td>0.8</td><td>intermittent</td></tr>
+<tr><td>Kootenay-Boundary</td><td>1.92</td><td>32.5</td><td>21.7 or longer</td><td>0.518</td><td>0.8</td><td>NA</td><td>0.27</td><td>0.77</td><td>intermittent</td></tr>
+<tr><td>Cariboo</td><td>2.28</td><td>21.7</td><td>16.2 to 32.5</td><td>0</td><td>0.46</td><td>NA</td><td>0.49</td><td>0.85</td><td>periodic</td></tr>
+<tr><td>Thompson-Okanagan</td><td>3.29</td><td>32.5</td><td>21.7 or longer</td><td>0.616</td><td>0.86</td><td>NA</td><td>0.41</td><td>0.89</td><td>intermittent</td></tr>
+<tr><td>South Coast</td><td>4.66</td><td>32.5</td><td>21.7 or longer</td><td>0.665</td><td>0.66</td><td>NA</td><td>0.38</td><td>0.86</td><td>intermittent</td></tr>
+<tr><td>West Coast</td><td>6.06</td><td>21.7</td><td>16.2 to 32.5</td><td>0.023</td><td>0.8</td><td>NA</td><td>0.45</td><td>0.86</td><td>periodic</td></tr>
 </tbody>
 </table>
 
