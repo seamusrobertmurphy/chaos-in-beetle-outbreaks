@@ -1,0 +1,22 @@
+route,query,retrieved,reported_total
+q1a-mpb-period,"""mountain pine beetle"" (periodicity | ""outbreak cycle"" | ""outbreak cycles"" | ""return interval"")",45,45
+q1b-conifer-cycles,"(""spruce budworm"" | ""bark beetle"" | ""spruce beetle"" | ""larch budmoth"") (""outbreak cycle"" | ""outbreak cycles"" | ""outbreak periodicity"" | ""population cycles"" | ""cyclic outbreaks"")",53,53
+q1c-mpb-treering,"""mountain pine beetle"" outbreak (dendrochronology | ""tree-ring"" | ""tree ring"" | reconstruction)",18,18
+q2a-surrogates,"""surrogate data"" (""time series"" | spectral) (ecology | ecological | population)",26,26
+q2b-regime-detect,"(""period doubling"" | ""period-doubling"" | intermittency) (signature | detection | ""time series"") (population | ecological | insect)",1210,1210
+q3a-empirical-bif,"""bifurcation diagram"" (empirical | field | observed | experimental) (population | ecological | insect | outbreak)",213,213
+q3b-feigenbaum-eco,Feigenbaum (ecology | ecological | population | insect | outbreak),93,93
+q4-aos,"""aerial overview survey"" | (""aerial detection survey"" accuracy) | (""sketch mapping"" forest accuracy)",30,30
+q5-synchrony,"(""spatial synchrony"" | ""Moran effect"") (insect | outbreak | ""bark beetle"" | budworm | defoliator)",101,101
+chase-references-Perevaryukha_2016,DOI:10.1134/S0006350916020147,0,0
+chase-citations-Perevaryukha_2016,DOI:10.1134/S0006350916020147,0,0
+chase-references-Perevaryukha_2019,DOI:10.1007/s10559-019-00119-6,0,0
+chase-citations-Perevaryukha_2019,DOI:10.1007/s10559-019-00119-6,0,0
+chase-references-Royama_1984,DOI:10.2307/1942595,0,0
+chase-citations-Royama_1984,DOI:10.2307/1942595,493,493
+chase-references-Aukema_2006,DOI:10.1111/j.2006.0906-7590.04445.x,0,0
+chase-citations-Aukema_2006,DOI:10.1111/j.2006.0906-7590.04445.x,243,243
+chase-references-Logan_Powell_2001,DOI:10.1093/ae/47.3.160,0,0
+chase-citations-Logan_Powell_2001,DOI:10.1093/ae/47.3.160,570,570
+chase-references-Rogers_2022,DOI:10.1038/s41559-022-01787-y,0,0
+chase-citations-Rogers_2022,DOI:10.1038/s41559-022-01787-y,123,123

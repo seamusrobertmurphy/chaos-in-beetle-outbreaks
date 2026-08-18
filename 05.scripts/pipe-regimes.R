@@ -27,8 +27,12 @@ local({
     s <- s[order(s$year), ]
     k <- classify_series(s$extent_km2, s$new_km2, seed = i)
     data.frame(Region = reg$name[i], `Temperature (C)` = round(temp[i], 2),
-               `Dominant period` = round(k$dominant, 1),
+               `Peak period` = round(k$dominant, 1),
+               `Resolved band` = if (k$band_edge)
+                 sprintf("%.1f or longer", k$band_lo) else
+                 sprintf("%.1f to %.1f", k$band_lo, k$band_hi),
                `p (peak)` = round(k$p_peak, 3),
+               `Fitted phi` = round(k$phi, 2),
                `Secondary period` = ifelse(is.na(k$second), NA,
                                            round(k$second, 1)),
                Burstiness = round(k$burstiness, 2),

@@ -1,0 +1,8 @@
+"Truth","Assigned (modal)","Correct rate"
+"white noise","aperiodic",0.98
+"AR(1) red noise","aperiodic",0.94
+"periodic","periodic",1
+"period-doubled","period-doubled",0.72
+"chaotic logistic","aperiodic",0.66
+"intermittent","intermittent",0.5
+"H1 on noise gradients","-",0

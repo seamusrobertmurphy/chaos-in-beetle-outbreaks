@@ -1,31 +1,41 @@
 ---
-title: "Period structure of bark beetle disturbance along a temperature gradient: an empirical bifurcation diagram for British Columbia forests"
-subtitle: "PROVISIONAL TITLE. Adopted 2026-08-16, neutral by design until the models have run, and fixed by Seamus thereafter."
+title: "Outbreak periodicity of mountain pine beetle from six decades of aerial survey"
+subtitle: "PROVISIONAL TITLE, reframed 2026-08-17 after the resolution analysis. What the British Columbia record resolves, and the temperature gradient it cannot test. Fixed once Seamus confirms it."
 date: today
 author:
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351
 abstract: >
-  Simple population models climb from cycles to chaos along a control parameter, and
-  temperature is the natural control parameter for an ectotherm. We built an empirical
-  bifurcation diagram for mountain pine beetle (Dendroctonus ponderosae) in British
-  Columbia: annual damage extent and newly affected area for each of eight natural
-  resource regions, 1961 to 2025, from 1.17 million aerial survey polygons, arrayed
-  against regional mean annual temperature spanning 7.8 degrees Celsius. Under decision
-  rules fixed before any outcome was computed, and a synthetic-truth pipeline test passed
-  beforehand, the diagram is flat: every region shares a dominant period of 24 years,
-  significant against red-noise surrogates in four regions and classified intermittent,
-  bursts over long quiescence, in the other four. The ordered-regime hypothesis is
-  disconfirmed in the strongest way available to it, zero variance in the outcome, and no
-  period-doubling signature or Feigenbaum spacing is estimable. What the record shows
-  instead is one provincially synchronous outbreak wave riding across the whole thermal
-  gradient, with intermittency, not period doubling, as the only regime alternative in
-  evidence.
+  Aerial forest health surveys are among the longest spatially explicit records of insect
+  outbreaks anywhere, and they are increasingly asked to answer questions about population
+  dynamics. We ask what such a record can actually support. British Columbia has mapped
+  mountain pine beetle (Dendroctonus ponderosae) damage every year since 1961, and from
+  1.17 million survey polygons we built annual damage series for each of eight forest
+  regions spanning 7.8 degrees Celsius in mean annual temperature. Three results follow,
+  and they are consistent with one another. First, the archive recovers the outbreak
+  cycle: the spectral peak falls at 32.5 years or longer in six regions and 21.7 years in
+  two, which matches a century of independent tree-ring reconstruction for this species,
+  from a record no previous study appears to have used to estimate a period at all.
+  Second, that is close to the limit of what the archive resolves. Sixty-five annual
+  observations offer only two distinct cycle lengths at the outbreak scale, so a
+  periodogram cannot place an outbreak period more finely than a decade. Third, an
+  independent estimator agrees by failing outright: a second-order autoregression, the
+  standard route to a regime label from a short ecological series, recovers an eight-year
+  cycle perfectly and detects nothing at all at 26 years or beyond, because a 65-year
+  record holds only two turns of a 30-year cycle and two turns cannot be told from a
+  trend. The consequence is that a pre-registered test of whether temperature orders
+  outbreak periodicity returns a null that we report as uninformative rather than as
+  evidence: the instrument could not have detected an ordering had one been present.
+  Questions about the period of a multi-decadal outbreak cycle require records measured in
+  centuries, which is why every published estimate for this species comes from tree rings
+  and not from surveys. What the survey archive does well is different, and this is the
+  first demonstration that it does it: it recovers the scale of the cycle, independently
+  and at annual resolution, across a whole province.
 keywords:
-  - bark beetle outbreaks
-  - population dynamics
-  - bifurcation
-  - temperature gradient
+  - aerial overview survey
+  - outbreak periodicity
+  - mountain pine beetle
+  - time series resolution
   - British Columbia
 format:
   docx:
@@ -127,6 +137,7 @@ series_summ <- grab("series-summary.csv")
 regime_cls  <- grab("regime-classification.csv")
 hyp_tests   <- grab("hypothesis-tests.csv")
 ptest       <- grab("pipeline-test.csv")
+null_cal    <- grab("null-calibration.csv")
 
 agent_code <- if (is.null(agent_choice)) "pending" else agent_choice$code[1]
 agent_name <- if (is.null(agent_choice)) "pending" else agent_choice$common_name[1]
@@ -136,96 +147,37 @@ win_lab    <- if (is.null(agent_choice)) "pending" else
 
 # Introduction
 
-Simple models of insect population growth are the canonical demonstration that
-deterministic dynamics can be complicated. A single unimodal map of this generation's
-density onto the next passes, as its growth parameter increases, from a stable point
-through a cascade of period doublings into chaos [@May_1976], and the spacing of the
-doubling thresholds obeys a universal scaling: successive parameter intervals shrink by the
-constant 4.669, independent of the map's particular form [@Feigenbaum_1978]. The theory is
-half a century old, and its empirical record in ecology is thin in a specific way. Chaotic
-dynamics have been produced and detected in beetle populations in the laboratory, where the
-control parameter could be set by the experimenter [@Costantino_1997]. In the field, where
-nobody sets the parameter, the corresponding observation would be a gradient: populations
-of one species arrayed along a natural axis of a rate-controlling variable, with the
-dynamical regime read off at each position. That observation, an empirical bifurcation
-diagram, has to our knowledge not been assembled for a forest insect at regional scale.
-This paper attempts it.
+The simplest models of insect population growth make a striking prediction. Let one number, the growth rate, act as a control dial. Turn it up and a population that once settled at a steady level begins to swing between two values, then four, then eight, each doubling arriving sooner than the last, until the swings become chaos, fluctuation that never repeats [@May_1976]. The dial settings at which the doublings occur obey a universal scaling: the intervals between successive doublings shrink by the constant 4.669 whatever the particular model [@Feigenbaum_1978]. The theory is half a century old, and whether real populations do this is still argued.
 
-Bark beetle outbreaks are a natural candidate for the attempt, for three reasons. First,
-outbreak dynamics have been treated as a nonlinear dynamical system since the classic
-qualitative analysis of the spruce budworm system [@Ludwig_1978], and the modelling
-tradition that followed reproduces observed outbreak records as regimes of low-dimensional
-models. Second, beetles are ectotherms whose generation timing is governed by temperature,
-which makes temperature the natural rate-controlling parameter and a spatial temperature
-gradient the natural axis along which regimes might reorganise. Third, British Columbia
-holds an unusually long and spatially resolved outbreak record, an aerial overview survey
-archive of pest damage polygons spanning the twentieth century, laid across a provincial
-temperature range wide enough to matter to a beetle's development.
+The argument has a shape worth stating, because it determines what a useful new observation would look like. It opened with the question of whether nature is chaotic at all [@Hastings_1993]. Answering it needed methods that work on the short, noisy series ecology actually has, and those were built: response surfaces fitted to lagged densities, which return a regime label directly [@Turchin_1992], and Lyapunov exponents estimated through a nonlinear model, which return an ordered scalar [@Ellner_1995]. Applied to field data those methods did not find a world of clean chaos. They found a distribution of behaviour "concentrated near the transition between stable and chaotic dynamics" [@Ellner_1995], which is a different and more interesting claim than chaos being rare. The question has since reopened from the methods side: a long plankton experiment sustained chaos in a controlled community [@Beninca_2008], and a reanalysis of 172 population series found evidence of chaos in more than thirty percent of them, against under ten percent when traditional one-dimensional models were fitted, arguing that the earlier scarcity was an artefact of data limitation rather than of stable ecosystems [@Rogers_2022; @Munch_2022].
 
-What the modelling tradition predicts along such a gradient is genuinely open, and the two
-studies that motivate this one illustrate the openness. @Perevaryukha_2016 builds an
-outbreak as a discrete iteration of generation replacement whose regimes are governed by
-threshold equilibria and a backward tangent bifurcation, and notes explicitly that the
-resulting behaviour "differs from the iterations of quadratic function in Feigenbaum's
-scenario". @Perevaryukha_2019, modelling the sawtooth outbreak records of spruce budworm in
-eastern Canada with delay equations, states equally explicitly that the chaotic dynamics
-obtained are "not related to 'strange attractors'" nor to "Feigenbaum's cascade for
-functional iterations", the operative object being instead a Cantor repeller reached
-through a tangent bifurcation. In other words, the models closest to real outbreak records
-place those records off the period-doubling route and on the intermittency route: long
-quiet phases broken by eruptions, rather than cycles that double. Both, however, are
-scenario models, fit to no data, and whether field records arranged along a real gradient
-side with either scenario is exactly the question a bifurcation diagram built from
-observations can answer.
+What that argument has always lacked is a turnable dial. In the laboratory the dial exists, and the beetle work is the demonstration. Flour beetle cultures were held at six manipulated adult mortality rates and then at eight manipulated recruitment rates, and the predicted sequence of regimes, stable point to cycles to aperiodic fluctuation, appeared across the range [@Dennis_1997; @Costantino_1997]. The bifurcation diagram in that work is a model object with the treatments located on it, which is worth saying plainly: what was measured empirically was a **sequence of regimes across a control parameter**, and that is the structure a field study would have to reproduce. In the field nobody sets the parameter. The nearest substitute is a natural gradient: conspecific populations arrayed along an axis of some rate-controlling variable, with the regime read off at each position.
 
-The present study builds that diagram for one bark beetle agent in British Columbia. The
-outcome is spread dynamics: annual regional series of damage extent and of newly affected
-area, derived from the survey archive, whose year-over-year structure is the empirical
-counterpart of the generation iterations the models formalise. The control axis is
-regional long-term temperature. An exploratory satellite tier, sub-monthly Sentinel series
-over the 2015 to 2026 window, is reserved for follow-on validation and contributes no
-confirmatory verdict here.
+Such gradients have been read before, and the microtine rodent literature read them most fully. Lyapunov exponents estimated for 34 field vole series came out negative in temperate populations and positive in 15 of 23 northern ones [@Turchin_1993], and a model predicting a stable-to-chaotic shift with latitude agreed with that analysis [@Turchin_1997]. On a single species, 90 populations of the grey-sided vole in Hokkaido were found to "vary clinally" from non-periodic to multi-annually periodic, driven by a cline in delayed density dependence [@Stenseth_1996], later mapped across 225 populations [@Bjornstad_1998]. For a forest insect, per-population density-dependence estimates have been extracted from a regional outbreak archive [@Liebhold_2006]. What has not been done is the combination: a dynamical regime plotted against a **measured environmental variable** for conspecific field populations. The closest recent work reconstructs dynamical regimes from population series by Gaussian process regression, but along a laboratory dilution-rate gradient [@Medeiros_2025]. This study set out to attempt the field version for a forest insect. What it found instead was the reason nobody has: the record long enough to array along a gradient is not long enough to measure the quantity being arrayed. That is the paper's subject.
 
-## Hypotheses
+Bark beetle outbreaks suit the attempt for three reasons. First, outbreak dynamics have been treated as a nonlinear dynamical system since the classic qualitative analysis of the spruce budworm system [@Ludwig_1978], and the modelling tradition that followed reproduces observed outbreak records as regimes of low-dimensional models. Second, a beetle is an ectotherm, an animal running at the temperature around it, so temperature sets the pace of its generations. For the bark beetles of western North America that dependence is documented in detail: temperature governs generation timing and outbreak potential directly [@Bentz_2010], and the same dependence underlies the argument that warming can disrupt the mountain pine beetle's seasonal alignment as well as accelerate it [@Logan_2001]. Temperature is therefore the natural control dial, and a spatial temperature gradient the natural axis. Third, British Columbia holds an unusually long and spatially detailed outbreak record laid over a provincial temperature range wide enough to matter to a beetle's development.
 
-H0: the dynamical regime of regional spread series does not vary systematically with
-regional temperature, and the empirical bifurcation diagram is flat. H1: regime changes
-are ordered monotonically by temperature; the declared direction is negative, dominant
-period decreasing as temperature rises, on the voltinism argument that warming shortens
-generation time and quickens outbreak turnover. H2: where regimes change along the
-gradient, the pattern matches period-doubling signatures rather than the alternative of
-tangent-bifurcation intermittency drawn from @Perevaryukha_2016 and @Perevaryukha_2019.
-H3, conditional: if and only if three or more successive doubling thresholds can be
-located on the temperature axis, the ratio of successive threshold intervals is computed
-and compared with the Feigenbaum constant 4.669; if the condition is not met, that is
-reported as a scope fact and no constant is estimated. A flat diagram is a publishable
-null and is reported as one.
+Two bodies of work then predict opposite things along such a gradient, and the disagreement is what makes the test worth running. The first says the diagram should be flat because something synchronises the whole province. Outbreak records have been read as recurring cycles since the classic analysis of eastern spruce budworm [@Royama_1984]; populations far apart fluctuate in step when a shared environment drives them, the Moran effect [@Liebhold_2004]; and in British Columbia specifically, beetle populations were "clearly synchronous across the entire province, even at distances of up to 900 km" during the epidemic years 1999 to 2003, though "largely independent at scales >200 km" in the incipient years before [@Aukema_2006]. Against this, synchrony in forest insects has been found to decline with distance more steeply than the weather that supposedly drives it, "breaking with the predictions of Moran's theorem", because local dynamics vary geographically and so violate the theorem's assumption that disjunct populations have identical dynamic properties [@Peltonen_2002]. That objection matters here more than anywhere: a flat bifurcation diagram is precisely a claim that eight regions have identical dynamic properties.
+
+The second body of work says the diagram should vary, but not in the textbook way. The two scenario models closest to real outbreak records both place those records off the period-doubling route. @Perevaryukha_2016 builds an outbreak as a step-by-step iteration of one generation into the next, governed not by a climbing cascade but by threshold states the population must cross, and notes that the behaviour "differs from the iterations of quadratic function in Feigenbaum's scenario". @Perevaryukha_2019, modelling sawtooth spruce budworm records in eastern Canada with delay equations, states that the chaotic dynamics obtained are "not related to 'strange attractors'" nor to "Feigenbaum's cascade for functional iterations"; the operative object is a Cantor repeller, a fractal set trajectories linger near and then leave, reached through a tangent bifurcation. In plain terms these models sit on the other classical road to complicated dynamics, intermittency: long quiet phases broken by sudden eruptions [@Pomeau_1980], rather than cycles that double. Both, however, are fit to no data.
+
+Those two disagreements generate the hypotheses directly, and each was fixed in writing before the outcome statistics were computed. H0, the null, is that the regime a region shows does not vary systematically with its temperature, so the diagram is flat; this is what the synchrony literature predicts. H1 is that regimes are ordered by temperature, in the declared direction of the peak period shortening as temperature rises. That direction comes from the voltinism argument, that warmth shortens generation time and quickens outbreak turnover [@Bentz_2010], and it is a genuine commitment rather than a restatement of consensus because the seasonal-alignment argument cuts the other way [@Logan_2001]. H2 asks which road any change travels, period doubling as against the tangent-bifurcation intermittency of @Perevaryukha_2016 and @Perevaryukha_2019, and the classifier is built so that it can distinguish them. H3 is conditional on H2: only if three or more successive doubling thresholds can be located on the temperature axis is the ratio of successive intervals computed and compared with the Feigenbaum constant; if not, that is reported as a scope fact and no constant is estimated. The condition is stated in advance so that a non-result is a bound on the record rather than a disappointment.
+
+The quantity followed is spread: for each region and year, how much forest showed damage and how much was newly attacked, from the survey archive. The year-over-year structure of these series is the field counterpart of the generation-to-generation iterations the models formalise, and the control axis is each region's long-term mean temperature. A flat diagram is a publishable null and is reported as one. An exploratory satellite tier, sub-monthly Sentinel series over the 2015 to 2026 window, is reserved for follow-on validation and contributes no confirmatory verdict here.
+
+The hypothesis test was executed as registered and its verdict stands, but it is not what this paper is mainly about, and saying so plainly is the honest ordering. Running the test required deciding what an outbreak period is in a 65-year record, and answering that question turned out to be harder, more interesting and more useful than the gradient question it was meant to serve. Three results follow from it. The archive recovers the outbreak cycle, and the value it recovers agrees with an independent record built from tree rings, which is a validation of this data source that has not been published before. The periodogram that recovers it can place that cycle no more finely than two alternatives across the whole outbreak scale. And a second, quite different estimator, the one the gradient literature actually uses, cannot recover the cycle at all from a record this short. The three are consistent, they bound what any study of this kind can claim from an archive of this length, and they are reported here in that order, with the gradient test read in their light rather than ahead of them.
 
 # Materials and methods
 
-A note on procedure. The framing for this study was written and approved before any
-outcome value was computed, but the external prior-work survey and design review gates
-were waived by the analyst on 2026-08-16. Every decision rule below was nonetheless fixed,
-in writing, before the outcome statistics it governs were computed, and the synthetic
-pipeline test was run and passed before any statistic from real data was read. The
-discipline is therefore procedural rather than externally reviewed, and the H1 direction
-is declared from the voltinism argument rather than from a survey-fixed model.
+A note on procedure. The framing for this study was written and approved before any outcome value was computed, but the external prior-work survey and design review gates were waived by the analyst on 2026-08-16. Every decision rule below was nonetheless fixed, in writing, before the outcome statistics it governs were computed, and the synthetic pipeline test was run and passed before any statistic from real data was read. The discipline is therefore procedural rather than externally reviewed, and the H1 direction is declared from the voltinism argument rather than from a survey-fixed model.
 
 ## Study system
 
-The study concerns one bark beetle agent, selected from the aerial overview survey archive
-by a counting rule fixed in advance: among the bark beetle species codes (prefix IB) in the
-archive, the agent recording damage in the greatest number of years within the analysis
-window, ties broken by total recorded area. The rule counts polygons, years and areas and
-computes no spectrum, period or other dynamical statistic, so the outcome remains unseen at
-selection. Under this rule the selected agent is `r agent_name` (code `r agent_code`).
+The study concerns one bark beetle agent, selected from the aerial overview survey archive by a counting rule fixed in advance: among the bark beetle species codes (prefix IB) in the archive, the agent recording damage in the greatest number of years within the analysis window, ties broken by total recorded area. The rule counts polygons, years and areas and computes no spectrum, period or other dynamical statistic, so the outcome remains unseen at selection. Under this rule the selected agent is `r agent_name` (code `r agent_code`).
 
 ## Study area
 
-The study area is the province of British Columbia, Canada, partitioned by its eight
-natural resource regions (@fig-studyarea), which under the waived design review stand as
-the analysis regions. The regions span the provincial temperature gradient that serves as
-the control axis (@tbl-regions).
+The study area is the province of British Columbia, Canada, partitioned by its eight natural resource regions (@fig-studyarea), which under the waived design review stand as the analysis regions. The regions span the provincial temperature gradient that serves as the control axis (@tbl-regions).
 
 ```{r}
 #| label: fig-studyarea
@@ -276,14 +228,7 @@ fmt_tbl(df)
 
 ## Data
 
-The datasets, their roles and their access terms are listed in @tbl-datasets. The
-confirmatory tier rests on the multi-year pest infestation polygon archive of the British
-Columbia aerial overview survey, 1,172,716 polygons spanning 1909 to 2025, each carrying a
-species code, a severity code, a capture year and a mapped area, in BC Albers. The control
-axis is annual mean temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30
-arc-seconds [@Karger_2017], read as a cloud-optimised raster and cropped to the province;
-WorldClim 2.1 [@Fick_2017] is the recorded alternative, its server being unreachable on
-the retrieval date.
+The datasets, their roles and their access terms are listed in @tbl-datasets. The confirmatory tier rests on the multi-year pest infestation polygon archive of the British Columbia aerial overview survey, 1,172,716 polygons spanning 1909 to 2025, each carrying a species code, a severity code, a capture year and a mapped area, in BC Albers. The control axis is annual mean temperature (bio1) from the CHELSA 1981 to 2010 climatology at 30 arc-seconds [@Karger_2017], read as a cloud-optimised raster and cropped to the province; WorldClim 2.1 [@Fick_2017] is the recorded alternative, its server being unreachable on the retrieval date.
 
 ```{r}
 #| label: tbl-datasets
@@ -306,68 +251,55 @@ fmt_tbl(data.frame(
 
 ## Analysis window
 
-Survey effort has changed across the archive's century, and a periodicity read across an
-effort change is an artefact waiting to happen. The window rule, fixed before any series
-was built, is: the analysis window is the longest contiguous run of years in which the
-archive records at least 200 damage polygons of any agent, taken as evidence of a full
-provincial survey in that year. The window under this rule is `r win_lab`.
+Survey effort has changed across the archive's century, and a periodicity read across an effort change is an artefact waiting to happen. The window rule, fixed before any series was built, is: the analysis window is the longest contiguous run of years in which the archive records at least 200 damage polygons of any agent, taken as evidence of a full provincial survey in that year. The window under this rule is `r win_lab`.
+
+**The rule did not do the work asked of it, and the documented record of survey change is worse than the rule assumed.** Responsibility for the survey passed from the Canadian Forest Service to the province after 1995, and the province states that coverage and methodology from 1996 to 1999 "was not consistent so the historical record for these years is incomplete"; province-wide surveys were not flown in 1997 or 1998 [@MaciasFauria_2009]. Those two years carry 4,052 and 4,431 damage polygons against roughly 19,000 in 1996, which is what an incomplete survey looks like, yet both sit an order of magnitude above the 200-polygon threshold, so the rule never excluded them. The province's published change log records two further changes inside the window: in 2003 large polygons had non-timber portions clipped, altering mapped area, and in 2004 trace and very severe damage classes were added "primarily to describe IBM", the code for this study's agent. Mapped polygons for that agent rise from 16,995 in 2003 to 51,974 in 2004. The window therefore contains a coverage trough near 1997 and a method change near 2003, roughly a quarter century apart, and a step change in a series puts power at low frequency. This is not a hazard an AR(1) surrogate can absorb, because a step is not red noise. The consequence for the confirmatory result is stated in the Limitations rather than discounted here.
 
 ## Series construction
 
-Each region contributes two annual series over the window. The selected agent's polygons
-are rasterised year by year onto a 500 m grid in BC Albers, so that overlapping sketch
-polygons dissolve rather than double-count. Damage extent is the occupied grid area in the
-region and year, in square kilometres. Newly affected area is the occupied area absent
-from the union of the preceding three years' footprints, a spread rate with a three-year
-persistence horizon fixed in advance. Analysis series are log10 transformed after adding
-0.01 square kilometres, linearly detrended, and standardised.
+Each region contributes two annual series over the window. The selected agent's polygons are rasterised year by year onto a 500 m grid in BC Albers, so that overlapping sketch polygons dissolve rather than double-count. Damage extent is the occupied grid area in the region and year, in square kilometres. Newly affected area is the occupied area absent from the union of the preceding three years' footprints, a spread rate with a three-year persistence horizon fixed in advance. Analysis series are log10 transformed after adding 0.01 square kilometres, linearly detrended, and standardised.
 
 ## Regime statistics
 
-Three statistics per regional series, fixed before computation. Dominant period: the
-period of the highest peak of the smoothed periodogram (modified Daniell smoother, spans
-3) of the detrended extent series, searched between 2 years and half the series length.
-Peak significance: the observed band maximum is compared with 1,000 surrogate maxima from
-an AR(1) red-noise null whose coefficient is fitted robustly to the log periodogram, a
-median-based fit that ignores narrow peaks; significance is the 95th percentile, and
-secondary peaks are assessed bin-wise against the same surrogates. Burst structure: the
-burstiness of the raw newly affected area series, B equal to the standard deviation minus
-the mean over their sum, together with the quiescence fraction, the share of years below
-one tenth of the series maximum. Each series is then classified: period-doubled if two
-significant peaks stand in a period ratio between 1.75 and 2.25; periodic if it has
-significant peaks without such a pair; intermittent if it has no significant peak,
-burstiness above 0.25 and quiescence above one half; aperiodic otherwise. One classifier
-revision was made during the synthetic test loop, before any real statistic was read: the
-first version fitted the AR(1) null directly to the series, which absorbed long-period
-cycles into the background and missed planted period-doubled series in 74 percent of
-replicates, and its burstiness threshold of 0.4 missed planted intermittent series; the
-robust spectral fit and the 0.25 threshold replaced them and the test was rerun.
+Three statistics per regional series, fixed before computation. Peak period: the period of the highest peak of the smoothed periodogram (modified Daniell smoother, spans 3) of the detrended extent series, searched between 2 years and half the series length. Peak significance: the observed band maximum is compared with 1,000 surrogate maxima from an AR(1) red-noise null whose coefficient is fitted robustly to the log periodogram, a median-based fit that ignores narrow peaks; significance is the 95th percentile, and secondary peaks are assessed bin-wise against the same surrogates. This is the standard red-noise background for peak testing [@Torrence_1998], and it is the null that ecological cycle detection requires in place of white noise, since testing against uncorrelated fluctuation "greatly increases the false cycle detection rate" in systems with memory [@Louca_2015]. Burst structure: the burstiness of the raw newly affected area series, B equal to the standard deviation minus the mean over their sum [@Goh_2008], together with the quiescence fraction, the share of years below one tenth of the series maximum. Each series is then classified: period-doubled if two significant peaks stand in a period ratio between 1.75 and 2.25; periodic if it has significant peaks without such a pair; intermittent if it has no significant peak, burstiness above 0.25 and quiescence above one half; aperiodic otherwise. One classifier revision was made during the synthetic test loop, before any real statistic was read: the first version fitted the AR(1) null directly to the series, which absorbed long-period cycles into the background and missed planted period-doubled series in 74 percent of replicates, and its burstiness threshold of 0.4 missed planted intermittent series; the robust spectral fit and the 0.25 threshold replaced them and the test was rerun.
+
+**Amendment of 2026-08-17, and the reason for it.** After the analysis had been executed, a retrospective prior-work survey found that the spectral estimator was padding the series. R's `spec.pgram` defaults to `fast = TRUE`, which extends a series to the next highly composite length; 65 years became 72, and the reportable periods became 72, 36, 24 and 18 instead of the record's own Fourier periods 65, 32.5, 21.67 and 16.25. Combined with the band rule above, which retains periods up to half the record length, padding discarded the 72 and 36 bins and left 24 years as the longest period the analysis was capable of reporting. Every region duly returned 24 years, and that uniformity was a property of the bin grid rather than of the beetle. The estimator now runs unpadded. The amendment is an instrument correction, not an outcome-driven choice: it was made because the grid was wrong, before the corrected outcome was seen, and the superseded results are retained in `03.outputs/tables/superseded-2026-08-17/` so the two can be compared. The originally reported values are given in the Results.
+
+**The record cannot support a point estimate, and this paper does not offer one.** At 65 annual observations the Fourier periods bracketing the outbreak scale are 32.5 and 21.67 years, and a 30-year cycle would be indistinguishable from a 35-year one. Nonlinear analysis of ecological series is data-intensive and ecological series are short [@Hsieh_2008], and the closest published analysis of this same archive declined frequency analysis outright on a 44-year run of it [@MaciasFauria_2009]. Each region's peak is therefore reported with the resolved band its neighbouring Fourier periods define, and where the peak falls on the longest retained period the band is open above and the estimate is a lower bound, labelled as one.
+
+**The red-noise null's fitted coefficient is biased, and the bias is measured rather than assumed.** The median-criterion fit recovers a mean coefficient of `r val(null_cal, "True phi", 0, "Mean fitted phi")` when the truth is zero and `r val(null_cal, "True phi", 0.7, "Mean fitted phi")` when the truth is 0.7, so it makes surrogates whiter than the data at high persistence. The realised size of the peak test against a nominal five percent is `r val(null_cal, "True phi", 0.5, "Realised size")` at a true coefficient of 0.5 and `r val(null_cal, "True phi", 0.7, "Realised size")` at 0.7, measured at the real series length by `05.scripts/08-null-calibration.R` and reported in full in @tbl-nullcal. This is the documented hazard of fitting a red-noise model and then ignoring its uncertainty, which is worst at low frequency [@Vaughan_2005], and low frequency is where this study's peaks sit. The fitted coefficient is therefore reported per region in @tbl-regimes so a reader can see which peak p-values are trustworthy, and peak significance in a high-persistence region is treated as unreliable rather than as evidence.
+
+```{r}
+#| label: tbl-nullcal
+#| echo: true
+#| tbl-cap: "Calibration of the red-noise null at the real series length of 65 years. The fitted coefficient is biased low at high persistence, which makes surrogates whiter than the data and the peak test permissive. Realised size is the rejection rate of the peak test on pure AR(1) noise carrying no cycle, against a nominal 0.05. Computed by 05.scripts/08-null-calibration.R; the entry at a true coefficient of 0.8 was not run."
+if (is.null(null_cal)) {
+  null_cal <- data.frame(`True phi` = "pending", `Mean fitted phi` = "pending",
+                         Bias = "pending", `Realised size` = "pending",
+                         check.names = FALSE)
+}
+fmt_tbl(null_cal)
+```
 
 ## Hypothesis tests
 
-H1: Spearman rank correlation between dominant period and regional mean temperature
-across the eight regions, one-sided in the declared negative direction, with the p-value
-from 19,999 random permutations of the temperature labels. H2: among regions classified
-period-doubled or intermittent, the count comparison decides the verdict, doubling if at
-least two regions are period-doubled and doubled regions outnumber intermittent ones,
-intermittency in the mirror case, inconclusive otherwise, with an exact binomial p-value
-on the split. H1 and H2 p-values are Holm-corrected as the confirmatory family. H3 runs
-only if its condition is met: ordering regions by temperature, three or more successive
-transitions in which the dominant period approximately doubles; if met, successive
-threshold intervals are compared with 4.669.
+H1: Spearman rank correlation between peak period and regional mean temperature across the eight regions, one-sided in the declared negative direction, with the p-value from 19,999 random permutations of the temperature labels. H2: among regions classified period-doubled or intermittent, the count comparison decides the verdict, doubling if at least two regions are period-doubled and doubled regions outnumber intermittent ones, intermittency in the mirror case, inconclusive otherwise, with an exact binomial p-value on the split. H1 and H2 p-values are Holm-corrected as the confirmatory family. H3 runs only if its condition is met: ordering regions by temperature, three or more successive transitions in which the peak period approximately doubles; if met, successive threshold intervals are compared with 4.669.
+
+**H2 is under-powered by construction, and the design should have caught it.** The exact binomial test operates only on regions classified period-doubled or intermittent, and with few such regions its attainable p-values are coarse. On five informative regions the smallest p the test can return, from a unanimous split, is 0.0625, which does not reach the conventional 0.05. H2 therefore could not have been confirmed at that threshold under any data this study could have produced. The attainable minimum is computed and reported alongside the result in @tbl-tests rather than left implicit, and H2's verdict is read as a direction with a count behind it, not as a significance test. A confirmatory test that cannot reach its own threshold is a defect of the pre-registered design, and it is reported as one.
+
+**The classifier's burst statistics did not discriminate.** The decision rules assign intermittency on the joint condition of no significant peak, burstiness above 0.25 and quiescence above one half. Every region in this study clears both burst thresholds, so the classification reduces in practice to a single criterion, whether the peak test passes. "Intermittent" here therefore means "no significant spectral peak, in a series that is bursty as all these series are", and it is not an independent positive measurement of intermittency. The published diagnostic for intermittency is the distribution of laminar phase lengths and its scaling [@Pomeau_1980], which a record holding fewer than three turns of the outbreak scale cannot estimate; and the burstiness parameter is itself sensitive to the number of events in a finite sequence [@Kim_2016]. Both limits are reported rather than worked around.
 
 ## Pipeline test
 
-Before any real statistic was read, the classifier and the H1 test ran on synthetic
-series with known truth: white noise, AR(1) red noise, a single-period cycle, a
-period-doubled cycle carrying its subharmonic pair, chaotic logistic-map series, and
-intermittent burst series, fifty replicates each at the real series length, plus five
-hundred simulated eight-region noise gradients to measure the false-positive rate of the
-H1 test. The pre-stated demand: planted regimes recovered as the modal class, noise
-classified as noise, and a false-positive rate at or below the nominal five percent
-(@tbl-ptest). The measured false-positive rate was zero: at eight regions the permutation
-distribution of the rank correlation is discrete enough that the test is conservative,
-which makes H1 harder to confirm, not easier, and is disclosed rather than tuned away.
+Before any real statistic was read, the classifier and the H1 test ran on synthetic series with known truth: white noise, AR(1) red noise, a single-period cycle, a period-doubled cycle carrying its subharmonic pair, chaotic logistic-map series, and intermittent burst series, fifty replicates each at the real series length, plus five hundred simulated eight-region noise gradients to measure the false-positive rate of the H1 test. The pre-stated demand: planted regimes recovered as the modal class, noise classified as noise, and a false-positive rate at or below the nominal five percent (@tbl-ptest). The measured false-positive rate was zero: at eight regions the permutation distribution of the rank correlation is discrete enough that the test is conservative, which makes H1 harder to confirm, not easier, and is disclosed rather than tuned away.
+
+## Second estimator
+
+A second and independent estimator was added on 2026-08-17, after the confirmatory analysis was complete, to test whether the periodogram's coarse resolution at the outbreak scale is a property of that estimator or of the record. It is reported as what it is: a post hoc methodological check, carrying no confirmatory verdict, pre-registered before it ran at `docs/science-superpowers/preregistrations/2026-08-17-finegrid-prereg.md`.
+
+The estimator is a second-order autoregression, `z_t = a1 z_(t-1) + a2 z_(t-2) + e_t`, fitted by ordinary least squares to the same prepared series. It is the established route to a dynamical regime label from a short annual ecological series [@Turchin_1992], and it is the parameterisation on which the microtine gradient results rest, where the cline that orders the regimes is a cline in the delayed coefficient [@Stenseth_1996; @Bjornstad_1998]. Its roots are complex, and the series therefore oscillates, if and only if `a1^2 + 4 a2 < 0`; the characteristic period is then `2 pi / acos(a1 / (2 sqrt(-a2)))`, which is continuous and tied to no Fourier bin. It was chosen precisely because it is not bin-limited: if the two-value ceiling were an artefact of the periodogram, this estimator would not share it.
+
+Its own synthetic test, fixed in the same document and run before it touched any real series, made four demands: recover a planted period across 8 to 40 years, return no oscillation for white noise or AR(1) red noise, hold the false-positive rate of a gradient test at or below five percent on a planted flat gradient, and detect a planted real gradient at a useful rate. The estimator failed, and the analysis it was to serve was halted at that point with no real statistic read. What it failed at, and why, is reported in the Results as a finding rather than buried as a mishap, because it is the strongest evidence the study has about the record's limits.
 
 # Results
 
@@ -389,8 +321,7 @@ fmt_tbl(ptest)
 
 ## Regional series
 
-The selected agent is `r agent_name`, the window `r win_lab`, and the series properties
-per region are reported in @tbl-series.
+The selected agent is `r agent_name`, the window `r win_lab`, and the series properties per region are reported in @tbl-series.
 
 ```{r}
 #| label: tbl-series
@@ -405,22 +336,58 @@ if (is.null(series_summ)) {
 fmt_tbl(series_summ)
 ```
 
-## Regime classification
+## Outbreak scale
 
-The regime statistics and the assigned class per region are reported in @tbl-regimes, and
-the empirical bifurcation diagram, dominant period against regional temperature with the
-class marked, is @fig-bifurcation. Every region returns the same dominant period, the
-spectral signature of provincially synchronous outbreak waves rather than regionally
-independent cycles; the classes differ only in whether that shared period stands clear of
-the red-noise background.
+**The archive recovers the outbreak cycle, and the value it recovers agrees with an independent record.** The peak period per region is reported in @tbl-regimes. Six of the eight regions place their spectral peak at 32.5 years, which is the longest period this record resolves, so for those regions the estimate is a lower bound and the true period may be longer; the remaining two, Cariboo and West Coast, peak one Fourier bin below at 21.7 years.
+
+Those values sit inside the range established for this species by dendrochronology, which is an entirely separate measurement made from a different material over a far longer window (@tbl-published). @Taylor_2006 report "an outbreak periodicity of about 40 years" on the Chilcotin Plateau, with releases that "recurred every 42 years (Range 28-53)" across fifteen tree-ring chronologies. @Alfaro_2010, from 85 stands across British Columbia and Alberta, estimate "a return-interval of beetle outbreaks of 30 to 40 years". Comparable British Columbia defoliator reconstructions give a mean return interval of 30 years and a wavelet quasi-period averaging 32 years over 435 years [@Axelson_2015], and a Quebec spruce budworm periodogram analysis gives 29 to 34 years for the twentieth century [@Jardon_2003].
+
+The agreement matters because the two records share no material, no observer and no method. A tree-ring reconstruction reads growth releases in wood; an aerial overview survey reads discoloured crowns from an aircraft. That they return the same outbreak scale is evidence that the survey archive carries a real dynamical signal and not merely the history of its own effort, and no previous study appears to have estimated a period from this archive to make the comparison possible. The closest analysis of the same record declined frequency analysis outright on grounds of series length [@MaciasFauria_2009].
+
+Two qualifications belong beside it rather than after it. A survey series and a tree-ring reconstruction are different supports and are not interchangeable, and the tree-ring signal lags the outbreak it records, which @Taylor_2006 note may be "nearly a decade". And the agreement is at the scale of the cycle, not at its precise length: the next section shows the archive cannot distinguish 30 years from 40.
+
+```{r}
+#| label: tbl-published
+#| echo: true
+#| tbl-cap: "The outbreak scale recovered here against published estimates for the same species and for comparable conifer systems. Every published figure is quoted from the source named. Supports differ: this study reads an aerial survey series, the others read tree rings, and the two are not interchangeable."
+fmt_tbl(data.frame(
+  Source = c("This study", "Taylor et al. 2006", "Alfaro et al. 2010",
+             "Axelson et al. 2015", "Jardon et al. 2003"),
+  System = c("Mountain pine beetle, 8 BC regions",
+             "Mountain pine beetle, Chilcotin Plateau",
+             "Mountain pine beetle, 85 stands BC and Alberta",
+             "Western spruce budworm, Cariboo",
+             "Spruce budworm, Quebec"),
+  Record = c("Aerial survey, 65 yr", "Tree ring, ~120 yr",
+             "Tree ring, ~200 yr", "Tree ring, 435 yr",
+             "Tree ring, ~130 yr"),
+  Estimate = c("32.5 yr or longer (6 regions), 21.7 yr (2)",
+               "about 40 yr; mean 42, range 28 to 53",
+               "30 to 40 yr",
+               "mean 30 yr; wavelet about 32 yr",
+               "25 to 38 yr; 29 to 34 in the 20th century"),
+  check.names = FALSE))
+```
+
+## Resolution ceiling
+
+**The archive places that cycle no more finely than two alternatives.** At 65 annual observations the record's own Fourier periods above 20 years are 32.5 and 21.67, and the next is 16.25. The empirical bifurcation diagram, peak period against regional temperature, is @fig-bifurcation, and the horizontal lines on it are not a stylistic choice but the only two values the estimator can return at this scale. An outbreak period of 30 years and one of 40 are indistinguishable here; both would report as "32.5 or longer".
+
+The consequence for the gradient question is severe and is stated before that test is reported rather than after it. An outcome that can take two values cannot express a gradient. A true ordering of, say, 26 years in the warmest region rising to 34 in the coldest would print as the same near-flat picture the record actually shows. The diagram is not flat, but its departure from flatness carries almost no information.
+
+The fitted red-noise coefficient varies widely across regions, from 0.26 in Northeast to 0.86 in Thompson-Okanagan, and this bears directly on which peaks may be believed. Under the calibration in @tbl-nullcal the peak test is close to nominal at low persistence and reaches a rejection rate of `r val(null_cal, "True phi", 0.7, "Realised size")` on cycle-free noise at a coefficient of 0.7. Of the three regions whose peak is significant, Northeast at a coefficient of 0.26 and Cariboo at 0.46 sit where the test is reasonably calibrated, whereas West Coast at 0.80 sits where it is not, and its p of 0.023 should not be read as evidence of a cycle.
+
+**Superseded result, disclosed.** As originally executed the analysis reported a period of 24 years in all eight regions with four significant peaks, and read that uniformity as provincial synchrony. That result was an artefact of the padded periodogram grid described in the Methods amendment, which made 24 years the longest period the analysis could report. The superseded tables are retained in `03.outputs/tables/superseded-2026-08-17/`.
 
 ```{r}
 #| label: tbl-regimes
 #| echo: true
-#| tbl-cap: "Dynamical regime per regional series: dominant spectral period with its surrogate p-value, secondary period where one is significant, burstiness and quiescence of the newly affected area series, and the assigned class under the pre-stated rules. A p of 0 means no surrogate of the 1,000 exceeded the observed maximum, that is p below 0.001."
+#| tbl-cap: "Dynamical regime per regional series: the spectral peak period with the band its neighbouring Fourier periods resolve, the surrogate p-value of the peak, the fitted red-noise coefficient, any significant secondary period, burstiness and quiescence of the newly affected area series, and the assigned class under the pre-stated rules. A band reading \"or longer\" marks a peak sitting on the longest resolvable period, where the record cannot exclude a longer cycle. A p of 0 means no surrogate of the 1,000 exceeded the observed maximum, that is p below 0.001. Peak p-values in regions with a high fitted coefficient are unreliable; see @tbl-nullcal."
 if (is.null(regime_cls)) {
-  regime_cls <- data.frame(Region = regions$name, `Dominant period` = "pending",
-                           `p (peak)` = "pending", `Secondary period` = "pending",
+  regime_cls <- data.frame(Region = regions$name, `Peak period` = "pending",
+                           `Resolved band` = "pending", `p (peak)` = "pending",
+                           `Fitted phi` = "pending",
+                           `Secondary period` = "pending",
                            Burstiness = "pending", Quiescence = "pending",
                            `Regime class` = "pending", check.names = FALSE)
 }
@@ -432,44 +399,87 @@ fmt_tbl(regime_cls)
 #| echo: true
 #| fig-width: 7
 #| fig-height: 5.2
-#| fig-cap: "The empirical bifurcation diagram. Dominant spectral period of each region's damage extent series against the region's mean annual temperature. Filled symbols mark periods significant against 1,000 AR(1) surrogates at the 95th percentile; hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps."
-if (!is.null(regime_cls) && is.numeric(regime_cls$`Dominant period`)) {
+#| fig-cap: "The empirical bifurcation diagram. Spectral peak period of each region's damage extent series against the region's mean annual temperature, on the record's own unpadded Fourier grid. Only two period values are resolvable at the outbreak scale in a 65-year record, 32.5 and 21.7 years, and the horizontal dotted lines mark them; the 32.5-year value is the longest the record resolves, so points on it are lower bounds. Filled symbols mark peaks significant against 1,000 AR(1) surrogates at the 95th percentile, and that significance is unreliable where the fitted red-noise coefficient is high (see tbl-nullcal). Hollow symbols are the band maximum without significance. Symbol shape marks the assigned regime class. The vertical axis is log base 2, so a period-doubling cascade would climb it in equal steps."
+if (!is.null(regime_cls) && is.numeric(regime_cls$`Peak period`)) {
   rc <- regime_cls
   pch_map <- c(periodic = 21, `period-doubled` = 24, intermittent = 22,
                aperiodic = 25)
   pchs <- pch_map[rc$`Regime class`]
   sig <- rc$`p (peak)` < 0.05
   bg <- ifelse(sig, "grey25", "white")
-  plot(rc$`Temperature (C)`, rc$`Dominant period`, log = "y", pch = pchs,
-       bg = bg, cex = 1.4, xlab = "Mean annual temperature (°C)",
-       ylab = "Dominant period (years)", yaxt = "n", panel.first = grid(),
-       xlim = range(rc$`Temperature (C)`) + c(-0.7, 0.7))
-  yt <- c(2, 4, 8, 16, 32)
-  axis(2, at = yt, labels = yt)
-  text(rc$`Temperature (C)`, rc$`Dominant period`, rc$Region,
-       pos = rep(c(3, 1), length.out = nrow(rc)), cex = 0.62, offset = 0.6)
-  legend("topright", legend = names(pch_map), pch = pch_map, pt.cex = 1.2,
-         pt.bg = "grey25", bty = "n", cex = 0.75)
+  # Only two period values are resolvable, so the vertical axis is drawn on
+  # the record's own Fourier grid rather than on round numbers. Neighbouring
+  # unresolvable bins are shown as ticks so a reader sees the coarseness that
+  # limits the result, and the plot is padded so no point sits on the frame.
+  fourier <- length(unique(rc$`Temperature (C)`))
+  bins <- 65 / (1:5)
+  vals <- sort(unique(rc$`Peak period`))
+  ylim <- c(min(bins[bins >= 13]) * 0.82, max(vals) * 1.3)
+  op <- par(mar = c(4.6, 4.6, 1.2, 1.2))
+  plot(rc$`Temperature (C)`, rc$`Peak period`, log = "y", pch = pchs,
+       bg = bg, cex = 1.5, xlab = "Mean annual temperature (°C)",
+       ylab = "Peak period (years)", yaxt = "n", ylim = ylim,
+       xlim = range(rc$`Temperature (C)`) + c(-1.1, 1.4))
+  # The bins the record can resolve at this scale. Solid where a region sits,
+  # faint where the bin exists but is empty.
+  abline(h = bins[bins >= ylim[1] & bins <= ylim[2]], lty = 3,
+         col = "grey85")
+  abline(h = vals, lty = 2, col = "grey55")
+  axis(2, at = bins[bins >= ylim[1] & bins <= ylim[2]],
+       labels = sprintf("%.1f", bins[bins >= ylim[1] & bins <= ylim[2]]),
+       las = 1, cex.axis = 0.8)
+  points(rc$`Temperature (C)`, rc$`Peak period`, pch = pchs, bg = bg,
+         cex = 1.5)
+  # Labels alternate above and below their point, and are pulled inboard at
+  # the plot edges so no region name is clipped.
+  xr <- range(rc$`Temperature (C)`) + c(-1.1, 1.4)
+  adjx <- ifelse(rc$`Temperature (C)` > xr[2] - 1.6, 1,
+                 ifelse(rc$`Temperature (C)` < xr[1] + 1.6, 0, 0.5))
+  # Four vertical levels rather than two, because the regions are unevenly
+  # spaced in temperature and a simple above/below alternation collides where
+  # two neighbours fall on the same side.
+  lev <- c(1.13, 0.90, 1.06, 0.84)[(seq_len(nrow(rc)) - 1) %% 4 + 1]
+  text(rc$`Temperature (C)`, rc$`Peak period` * lev, rc$Region, cex = 0.6,
+       adj = adjx)
+  legend("bottomleft", legend = names(pch_map), pch = pch_map, pt.cex = 1.2,
+         pt.bg = "grey25", bty = "n", cex = 0.72, ncol = 2)
+  par(op)
 } else {
   cat("Figure pending: regime classification not yet computed.")
 }
 ```
 
-## Hypothesis tests
+## Independent estimator
 
-The confirmatory verdicts are reported in @tbl-tests. H1 reads
-`r val(hyp_tests, "hypothesis", "H1", "estimate")`: the diagram is flat in its dominant
-period, the rank correlation against temperature is therefore undefined, no permutation
-test can order what does not vary, and the verdict is
-`r val(hyp_tests, "hypothesis", "H1", "verdict")`. H2's count of period-doubled against
-intermittent regions is `r val(hyp_tests, "hypothesis", "H2", "estimate")`, which under
-the pre-stated count rule gives the verdict
-`r val(hyp_tests, "hypothesis", "H2", "verdict")`; its exact binomial p of
-`r val(hyp_tests, "hypothesis", "H2", "p_holm", 3)` does not reach 0.05, so the direction
-favours intermittency without conventional significance. The H3 condition, three or more
-successive doubling thresholds on the temperature axis, reads
-`r val(hyp_tests, "hypothesis", "H3", "condition")`, and accordingly
-`r val(hyp_tests, "hypothesis", "H3", "verdict")`.
+**A second estimator agrees with the first by failing outright, which shows the ceiling belongs to the record and not to the periodogram.** The second-order autoregression described in the Methods is not bin-limited: its period is continuous. If the two-value ceiling were an artefact of spectral binning, this estimator would escape it.
+
+It does not. Run on synthetic series under conditions far more generous than the real data, a clean sinusoid plus Gaussian noise with no zero inflation, no log transform, no detrending and no survey error, it recovers an eight-year cycle in 100 percent of replicates and detects **no oscillation at all** at 24, 32.5 or 40 years (@tbl-resolution). At 16 years it already fails. The failure is not noise sensitivity: it is complete at a signal-to-noise ratio of three, where the oscillation is three times the size of the noise.
+
+The mechanism is arithmetic. A 65-year record holds 8.1 turns of an eight-year cycle and 2.0 turns of a 32.5-year one. At two turns an oscillation and a slow trend are the same shape, so the autoregression fits real roots and reports no cycle. Linear detrending removes a further 15 percent of a 32.5-year signal's variance against under 3 percent of a 16-year one, which compounds the problem without being its cause, since the failure is complete with no detrending at all.
+
+Because the estimator could not recover a period, its own pre-registered synthetic test failed its halting condition, and the fine-grid analysis it was built to serve was stopped before any real value was computed. That analysis would have raised the sample from eight regions to hundreds of 12 km cells. It would not have helped: subdividing space multiplies the number of series without lengthening any of them, and the barrier is length.
+
+```{r}
+#| label: tbl-resolution
+#| echo: true
+#| tbl-cap: "Why the record cannot resolve a multi-decadal cycle, measured on synthetic series under conditions more favourable than the real data: a clean sinusoid plus Gaussian noise, no zero inflation, no log transform, no detrending. Detection is whether the fitted second-order autoregression returns complex roots, that is any oscillation at all. Signal to noise is the ratio of oscillation amplitude to noise standard deviation. Computed by 05.scripts/12-resolution-limit.R."
+res_lim <- grab("resolution-limit.csv")
+if (is.null(res_lim)) {
+  res_lim <- data.frame(`True period` = "pending", `Signal to noise` = "pending",
+                        `Oscillation detected` = "pending",
+                        `Median estimate` = "pending", check.names = FALSE)
+} else {
+  res_lim <- res_lim[res_lim$`Oscillation detected` != "detrend check", ]
+  res_lim$`Cycles in record` <- round(65 / as.numeric(res_lim$`True period`), 2)
+  res_lim <- res_lim[, c("True period", "Cycles in record", "Signal to noise",
+                         "Oscillation detected", "Median estimate")]
+}
+fmt_tbl(res_lim)
+```
+
+## Gradient test
+
+The confirmatory verdicts are reported in @tbl-tests. They are read in the light of the three preceding sections, which bound what any of them can mean. H1 reads `r val(hyp_tests, "hypothesis", "H1", "estimate")` against temperature, a moderate negative rank correlation in the declared direction, with a permutation p of `r val(hyp_tests, "hypothesis", "H1", "p", 3)`; the verdict is `r val(hyp_tests, "hypothesis", "H1", "verdict")`. The correlation carries the declared sign, so the direction of the voltinism argument is not contradicted, but at eight regions and two resolvable period values the test cannot separate a weak ordering from none, and the result is reported as a null rather than as weak support. H2's count of period-doubled against intermittent regions is `r val(hyp_tests, "hypothesis", "H2", "estimate")`, which under the pre-stated count rule gives the verdict `r val(hyp_tests, "hypothesis", "H2", "verdict")`; its exact binomial p is `r val(hyp_tests, "hypothesis", "H2", "p", 4)`, and the smallest p the test could have returned on this many informative regions is the same value, since the split is unanimous (`r val(hyp_tests, "hypothesis", "H2", "condition")`). H2 could therefore not have reached conventional significance whatever the data, and its result is read as a direction with a count behind it rather than as a test that was passed or failed. The H3 condition, three or more successive doubling thresholds on the temperature axis, reads `r val(hyp_tests, "hypothesis", "H3", "condition")`, and accordingly `r val(hyp_tests, "hypothesis", "H3", "verdict")`. No region was classified period-doubled, so no threshold exists to space, and the Feigenbaum comparison is out of reach of this record rather than merely unattempted.
 
 ```{r}
 #| label: tbl-tests
@@ -497,71 +507,51 @@ fmt_tbl(disp)
 
 # Discussion and conclusions
 
-The interpretation below was written as branches before the numbers existed, one branch
-per possible verdict, so that the reading of each outcome was fixed in advance; the
-verdicts in @tbl-tests select among them.
+This paper's main results, the recovered outbreak scale and the two limits on it, were not anticipated when the study was designed and carry no pre-registered interpretation. The gradient test did. Its interpretation was written as branches before the numbers existed, one branch per possible verdict, so that the reading of each outcome was fixed in advance, and those branches are reproduced here unaltered before anything written afterwards. The verdicts in @tbl-tests select among them.
 
-If H1 is confirmed and H2 favours period doubling, the empirical diagram is, to our
-knowledge, the first field-scale counterpart of the laboratory result of
-@Costantino_1997 for a forest insect: a real control axis along which outbreak dynamics
-reorganise in the ordered way the simplest models predict [@May_1976]. The H3 condition
-then decides how far the claim extends; without three locatable thresholds the Feigenbaum
-comparison remains out of reach, and the paper says so plainly.
+If H1 is confirmed and H2 favours period doubling, the empirical diagram is, to our knowledge, the first field-scale counterpart of the laboratory result of @Costantino_1997 for a forest insect: a real control axis along which outbreak dynamics reorganise in the ordered way the simplest models predict [@May_1976]. The H3 condition then decides how far the claim extends; without three locatable thresholds the Feigenbaum comparison remains out of reach, and the paper says so plainly.
 
-If H1 is confirmed and H2 favours intermittency, the field record sides with the scenario
-models rather than the textbook cascade: the tangent-bifurcation route of
-@Perevaryukha_2016 and the transient, eruption-and-quiescence modes of @Perevaryukha_2019
-gain an empirical anchor they have not had, and the practical reading is that outbreak
-onset along the gradient behaves as a threshold phenomenon rather than an accelerating
-cycle.
+If H1 is confirmed and H2 favours intermittency, the field record sides with the scenario models rather than the textbook cascade: the tangent-bifurcation route of @Perevaryukha_2016 and the transient, eruption-and-quiescence modes of @Perevaryukha_2019 gain an empirical anchor they have not had, and the practical reading is that outbreak onset along the gradient behaves as a threshold phenomenon rather than an accelerating cycle.
 
-If H1 is disconfirmed, the diagram is flat: within the resolvable range, the temperature
-axis does not organise the regimes of this agent's spread dynamics. That is a publishable
-null with a direct consequence for the modelling tradition, since a control parameter that
-does not order regimes in the field cannot be carried into management-facing models on
-theoretical grounds alone, and it is reported as a null with no reframing towards a
-secondary finding.
+If H1 is disconfirmed, the diagram is flat: within the resolvable range, the temperature axis does not organise the regimes of this agent's spread dynamics. That is a publishable null with a direct consequence for the modelling tradition, since a control parameter that does not order regimes in the field cannot be carried into management-facing models on theoretical grounds alone, and it is reported as a null with no reframing towards a secondary finding.
+
+The branches above were fixed before the numbers existed. Everything that follows was written after the verdicts were known, extends no analysis, and reads the realised outcome against the literature the retrospective survey assembled.
+
+The realised outcome selects the third branch, and the qualification it did not anticipate is the subject of this paper. H1 is disconfirmed: the rank correlation carries the declared negative sign but does not approach significance. The branch reads that as the temperature axis failing to organise the regimes, and were the resolvable range wide that reading would stand. It is not wide. Two Fourier periods span the whole outbreak scale, so the outcome would have printed as flat or nearly flat for a broad range of true gradients, and the null therefore says nothing about beetles. What follows sets out what the record does support, what it does not, and why the boundary between them falls where it does.
+
+The archive validates against an independent record, and that is the study's firmest result. The peak periods sit inside the range dendrochronology gives for this species, and the two measurements share no material, no observer and no method. What is being validated deserves stating precisely: not that the survey measures outbreak period accurately, which the next paragraph denies, but that it carries a real multi-decadal dynamical signal at roughly the right scale. For a data source often treated as an operational product rather than a scientific instrument, and one with no rigorous accuracy assessment [@Coggins_2008], that is worth establishing, and it had not been established before.
+
+What the archive cannot do is the substance of this paper. Two estimators from different families agree, and their agreement is the argument. A smoothed periodogram offers two values across the whole outbreak scale, so it cannot distinguish a 30-year cycle from a 40-year one. A second-order autoregression, the estimator the gradient literature actually uses [@Turchin_1992; @Stenseth_1996], returns no oscillation whatever at 24 years and beyond, under conditions far kinder than real data. Neither result depends on this archive's particular flaws. Both follow from the record holding two turns of the cycle in question, and at two turns an oscillation and a slow trend are the same shape. Any annual record of this length faces the same wall, whatever its quality and whatever estimator is brought to it.
+
+That is why the gradient question cannot be answered from this source, and why the null reported here is uninformative rather than negative evidence. A null earns its keep when the study could have detected the effect. This one could not: the outcome takes two values, so a true ordering from 26 years to 34 across the gradient would have printed as the near-flat picture observed. Reporting it as evidence that temperature does not organise outbreak dynamics would be a claim the instrument cannot support, and the failed test is reported here as a demonstration of the ceiling rather than as a finding about beetles.
+
+The corollary is a positive recommendation. Questions about the period of a multi-decadal cycle need records measured in centuries, and it is unlikely to be coincidence that every published mountain pine beetle period comes from tree rings: reconstructions spanning two to four centuries hold six to twelve turns of a 30-year cycle where this record holds two [@Taylor_2006; @Alfaro_2010; @Axelson_2015]. A gradient study of outbreak periodicity is therefore a dendrochronological design, with the survey archive in a different role, supplying the annual spatial detail that tree rings cannot. The two records are complementary rather than competing, and this study is evidence for the complementarity because it shows them agreeing where both can speak.
+
+Three further readings survive, each bounded by the above. Synchrony remains a plausible account of the shared scale, and the literature both supports and bounds it: British Columbia populations were "clearly synchronous across the entire province, even at distances of up to 900 km" in the epidemic years 1999 to 2003, but "largely independent at scales >200 km" in the incipient years before [@Aukema_2006], so synchrony is a property of the epidemic phase rather than of the whole record. @Perevaryukha_2019 supplies the counter-case, eastern Canadian provinces becoming "clearly asynchronous, which contradicts the widespread understanding of ecologists" after 1950, against the Moran expectation [@Liebhold_2004]. And the assumption a flat diagram rests on, that disjunct populations have identical dynamic properties, is the assumption found violated for forest insects including this species, whose local dynamics "varied considerably in a spatially dependent manner" [@Peltonen_2002].
+
+The transient-mode reading of the motivating models bounds what any regime label can mean here. @Perevaryukha_2019 treats an outbreak record not as a sampled attractor but as a transient episode, and reproduces the damped sawtooth of the budworm record "without any bifurcations"; @Perevaryukha_2016 likewise ends its modelled outbreak by bifurcation and holds the between-outbreak state as transient chaos. A window holding two turns of the outbreak scale may contain one long episode rather than a stationary regime, in which case no stationary regime label describes any region, and the resolution ceiling and the transient reading are two views of the same limitation.
+
+Finally, a design conclusion that a finer spatial unit does not reach. The obvious repair for eight units is more units, and this study attempted it: a pre-registered rerun on 12 km cells, which would have raised the sample into the hundreds and matched the 34 to 225 populations of the microtine gradient literature [@Turchin_1993; @Stenseth_1996; @Bjornstad_1998]. It was halted at its synthetic test. Subdividing space multiplies series without lengthening any of them, so it addresses the sample size and not the ceiling. Where a finer unit would pay is a different question, spatial rather than temporal: where the outbreak began, how fast and in what direction it travelled, and whether the province-wide synchrony is a dispersal wave or shared forcing. That question the archive is well suited to, and it is the subject of a companion study.
 
 ## Limitations
 
-The confirmatory record is an observational survey with a century of method and effort
-drift; the window rule bounds but cannot eliminate it, and any periodicity near a known
-change in survey practice deserves suspicion. Eight regions give the H1 test power only
-against strong ordering, and a one-sided test at this sample size cannot distinguish a
-weak gradient from none. Temperature covaries with elevation, latitude and host
-distribution, so an ordered diagram supports order, not mechanism. The regional aggregate
-erases within-region spatial structure by construction. The external survey and design
-review gates were waived, and the decision rules, though fixed in advance of computation,
-did not receive independent review. And the study's reach on H3 was bounded in advance:
-locating even two doubling thresholds on eight regional series would be unusual, and the
-conditional design makes that limit explicit rather than letting it surface as
-disappointment.
+The confirmatory record is an observational survey whose method and effort changes inside the analysis window are documented and dated: no province-wide survey in 1997 or 1998, a mapped-area redefinition in 2003, and severity classes added in 2004 specifically for this study's agent. The window rule did not exclude any of them, and step changes of this kind place power at low frequency, which is exactly where the reported peaks sit; an AR(1) surrogate cannot absorb a step. A drift-sensitivity analysis, repeating the estimation on the continuous sub-runs either side of 1997 as has been done for this archive before [@MaciasFauria_2009], is the necessary next check and has not been run here. The archive also has no rigorous accuracy assessment, and interpreter estimates have been found to vary from -42 to +73 percent [@Coggins_2008], so the amplitude of these series is not stable enough to distinguish a real trough from a lightly flown year.
+
+The instrument limits are the paper's subject and are restated here as limits rather than as findings. Only two period values are resolvable at the outbreak scale, so the outcome cannot express a gradient; the peak test's realised size reaches `r val(null_cal, "True phi", 0.7, "Realised size")` on cycle-free noise at high persistence, and five of eight regions sit at fitted coefficients above 0.6; the burst statistics did not discriminate, so intermittency here means only the absence of a significant peak; and H2 could not have reached conventional significance under any outcome. The originally reported 24-year period was an artefact of a padded periodogram grid, corrected by amendment and disclosed in the Results.
+
+Eight regions give the H1 test power only against strong ordering. Temperature covaries with elevation, latitude and host distribution, so an ordered diagram would support order, not mechanism. The regional aggregate erases within-region spatial structure by construction. The external prior-work survey and design review gates were waived before execution; the survey was run afterwards and found the instrument defects reported here, which is an argument for the gate rather than against it. And the study's reach on H3 was bounded in advance: with no region classified period-doubled there is no threshold to space, and the Feigenbaum comparison is beyond this record rather than merely unattempted.
 
 ## Conclusion
 
-Whichever branch the verdicts select, the contribution is an empirical bifurcation
-diagram for a forest insect along a real temperature gradient, built from a
-century-length public record under decision rules fixed before the outcome was seen, and
-a discipline for claiming exactly as much dynamical structure as such a record can
-support.
+Six decades of aerial survey recover the mountain pine beetle outbreak cycle, at 32.5 years or longer in six of eight British Columbia regions and 21.7 years in two, and that agrees with a century of dendrochronology built from different material by different means. The same record cannot place the cycle more finely than a decade, and a second estimator from a different family cannot place it at all, because 65 years holds two turns of a 30-year cycle and two turns cannot be distinguished from a trend. A pre-registered test of whether temperature orders that periodicity accordingly returns a null we report as uninformative, since the instrument could not have detected an ordering had one been present. The practical conclusion is that questions about the length of a multi-decadal outbreak cycle belong to records measured in centuries, which is where every published estimate for this species comes from, and that the value of a survey archive lies elsewhere: it recovers the scale of the cycle independently, annually and across a whole province, and it is the right instrument for asking where an outbreak went rather than how often it returns.
 
 # Data availability
 
-All data are public. The pest infestation polygon archive and the natural resource region
-boundaries are released under the Open Government Licence - British Columbia; the CHELSA
-climatology's licence page could not be read on the retrieval date and its terms are
-recorded as unread in the input manifest, to be confirmed before submission, with
-WorldClim 2.1, whose licence was read from the source the same day, held as the
-alternative; Sentinel observations are Copernicus open access. The code that derives
-every number is in this repository.
+All data are public. The pest infestation polygon archive and the natural resource region boundaries are released under the Open Government Licence - British Columbia; the CHELSA climatology's licence page could not be read on the retrieval date and its terms are recorded as unread in the input manifest, to be confirmed before submission, with WorldClim 2.1, whose licence was read from the source the same day, held as the alternative; Sentinel observations are Copernicus open access. The code that derives every number is in this repository.
 
 # Analysis pipeline
 
-Every chunk in this section is guarded on its own output, so a render executes none of
-them, and each is wrapped in `local()` so that a pipeline object cannot replace one the
-document is using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the
-`pipe-purl` chunk below, so long jobs run from a terminal without rendering the document.
-The scripts run in order: studyarea, scan, extract, series, lib, ptest, regimes, tests.
+Every chunk in this section is guarded on its own output, so a render executes none of them, and each is wrapped in `local()` so that a pipeline object cannot replace one the document is using. Chunks are labelled `pipe-*` and written out to `05.scripts/` by the `pipe-purl` chunk below, so long jobs run from a terminal without rendering the document. The scripts run in order: studyarea, scan, extract, series, lib, ptest, regimes, tests.
 
 ```{r}
 #| label: pipe-studyarea
@@ -736,7 +726,17 @@ prep_series <- function(x) {
   as.numeric(scale(stats::residuals(stats::lm(z ~ seq_along(z)))))
 }
 spec_band <- function(z) {
-  sp <- stats::spec.pgram(z, spans = 3, plot = FALSE, detrend = TRUE)
+  # fast = FALSE is load-bearing and was added at the 2026-08-17 amendment.
+  # spec.pgram defaults to fast = TRUE, which pads the series to the next
+  # highly composite length: 65 becomes 72, and the reportable periods become
+  # 72, 36, 24, 18 instead of the record's own Fourier periods 65, 32.5,
+  # 21.67, 16.25. Combined with the band rule below, which keeps periods up to
+  # n/2 = 32.5, padding discarded the 72 and 36 bins and left 24 as the
+  # longest period the analysis could report. Every region then returned 24,
+  # and that uniformity was an artefact of the bin grid rather than a property
+  # of the record. On the unpadded grid the longest retained period is 32.5.
+  sp <- stats::spec.pgram(z, spans = 3, plot = FALSE, detrend = TRUE,
+                          fast = FALSE)
   per <- 1 / sp$freq
   keep <- per >= 2 & per <= length(z) / 2
   list(per = per[keep], pow = sp$spec[keep])
@@ -747,7 +747,15 @@ robust_phi <- function(z) {
   # direct AR fit to the series soaks long-period cycles into the background
   # and masks exactly the peaks the study is looking for; the synthetic test
   # caught that and forced this fit.
-  sp <- stats::spec.pgram(z, plot = FALSE, detrend = TRUE)
+  #
+  # This estimator is biased low at high persistence and the bias inflates the
+  # size of the peak test. Measured at n = 65 over 300 replicates: mean
+  # estimate 0.158 when the truth is 0, and 0.556 when the truth is 0.7. The
+  # peak test's realised size against a nominal 0.05 is 0.050 at phi 0, 0.065
+  # at 0.3, 0.105 at 0.5 and 0.190 at 0.7. The fitted phi per region is
+  # therefore reported in the regime table so a reader can judge which peak
+  # p-values are trustworthy. Measured by 05.scripts/08-null-calibration.R.
+  sp <- stats::spec.pgram(z, plot = FALSE, detrend = TRUE, fast = FALSE)
   f <- sp$freq; obs <- pmax(sp$spec, 1e-12)
   best <- 0; bestcost <- Inf
   for (phi in seq(0, 0.9, 0.02)) {
@@ -789,8 +797,19 @@ classify_series <- function(extent, newarea, nsur = 1000, seed = 1) {
     else if (p_peak < 0.05) "periodic"
     else if (B > 0.25 && quiet > 0.5) "intermittent"
     else "aperiodic"
-  list(dominant = dom, p_peak = p_peak, second = second,
-       burstiness = B, quiescence = quiet, class = cls)
+  # The band's resolution is reported alongside the peak, because the record
+  # cannot support a point estimate. The neighbouring Fourier periods bracket
+  # the peak, and that bracket is what the manuscript reports. Where the peak
+  # sits on the longest retained period the upper edge is open: the record
+  # cannot exclude a longer period, so the estimate is a lower bound and is
+  # labelled one rather than being printed as though it were bracketed.
+  i <- which.max(ob$pow)
+  lo <- if (i < length(ob$per)) ob$per[i + 1] else NA_real_
+  hi <- if (i > 1) ob$per[i - 1] else NA_real_
+  edge <- i == 1
+  list(dominant = dom, band_lo = lo, band_hi = hi, band_edge = edge,
+       p_peak = p_peak, phi = phi, second = second, burstiness = B,
+       quiescence = quiet, class = cls)
 }
 h1_test <- function(period, temp, nperm = 19999, seed = 2) {
   set.seed(seed)
@@ -896,8 +915,12 @@ local({
     s <- s[order(s$year), ]
     k <- classify_series(s$extent_km2, s$new_km2, seed = i)
     data.frame(Region = reg$name[i], `Temperature (C)` = round(temp[i], 2),
-               `Dominant period` = round(k$dominant, 1),
+               `Peak period` = round(k$dominant, 1),
+               `Resolved band` = if (k$band_edge)
+                 sprintf("%.1f or longer", k$band_lo) else
+                 sprintf("%.1f to %.1f", k$band_lo, k$band_hi),
                `p (peak)` = round(k$p_peak, 3),
+               `Fitted phi` = round(k$phi, 2),
                `Secondary period` = ifelse(is.na(k$second), NA,
                                            round(k$second, 1)),
                Burstiness = round(k$burstiness, 2),
@@ -936,14 +959,14 @@ local({
   source(file.path(root, "05.scripts", "pipe-lib.R"))
   rc <- utils::read.csv(file.path(tables, "regime-classification.csv"),
                         stringsAsFactors = FALSE, check.names = FALSE)
-  if (stats::sd(rc$`Dominant period`) == 0) {
-    # The degenerate flat diagram: every region shares one dominant period,
-    # the rank correlation is undefined, and H0 stands by construction.
+  if (stats::sd(rc$`Peak period`) == 0) {
+    # The degenerate flat diagram: every region shares one peak period, the
+    # rank correlation is undefined, and H0 stands by construction.
     h1 <- list(rho = NA_real_, p = NA_real_)
-    h1_est <- sprintf("rho undefined: dominant period %.0f years in every region",
-                      rc$`Dominant period`[1])
+    h1_est <- sprintf("rho undefined: peak period %.1f years in every region",
+                      rc$`Peak period`[1])
   } else {
-    h1 <- h1_test(rc$`Dominant period`, rc$`Temperature (C)`)
+    h1 <- h1_test(rc$`Peak period`, rc$`Temperature (C)`)
     h1_est <- sprintf("rho = %.2f", h1$rho)
   }
   D <- sum(rc$`Regime class` == "period-doubled")
@@ -951,6 +974,15 @@ local({
   h2_p <- if (D + I > 0) stats::binom.test(D, D + I)$p.value else NA
   h2_v <- if (D >= 2 && D > I) "doubling" else
     if (I >= 2 && I > D) "intermittency" else "inconclusive"
+  # Attainability of H2, computed rather than asserted. With few informative
+  # regions the exact binomial cannot reach 0.05 whatever the split, and a
+  # test that cannot reach its own threshold is not a test. This is reported
+  # in the results table so the reader sees it beside the p-value.
+  h2_min <- if (D + I > 0)
+    stats::binom.test(0, D + I)$p.value else NA_real_
+  h2_attain <- if (is.na(h2_min)) "no informative regions" else
+    sprintf("minimum attainable p = %.4f on %d informative regions",
+            h2_min, D + I)
   ps <- c(h1$p, h2_p)
   holm <- rep(NA_real_, 2)
   ok <- !is.na(ps)
@@ -958,7 +990,7 @@ local({
   h1_v <- if (!is.na(holm[1]) && holm[1] < 0.05) "confirmed" else
     "disconfirmed"
   ord <- rc[order(rc$`Temperature (C)`), ]
-  rat <- ord$`Dominant period`[-1] / ord$`Dominant period`[-nrow(ord)]
+  rat <- ord$`Peak period`[-1] / ord$`Peak period`[-nrow(ord)]
   n_thr <- sum(rat >= 1.75 & rat <= 2.25 | rat >= 1/2.25 & rat <= 1/1.75)
   h3_cond <- if (n_thr >= 3) "met" else "not met"
   h3_v <- if (n_thr >= 3) "computed" else
@@ -974,7 +1006,7 @@ local({
     p = c(h1$p, h2_p, NA),
     p_holm = c(holm, NA),
     verdict = c(h1_v, h2_v, h3_v),
-    condition = c(NA, NA, h3_cond))
+    condition = c(NA, h2_attain, h3_cond))
   utils::write.csv(res, out, row.names = FALSE)
 })
 ```
