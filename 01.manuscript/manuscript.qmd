@@ -1,42 +1,45 @@
 ---
-title: "Outbreak periodicity of mountain pine beetle from six decades of aerial survey"
-subtitle: "PROVISIONAL TITLE, reframed 2026-08-17 after the resolution analysis. What the British Columbia record resolves, and the temperature gradient it cannot test. Fixed once Seamus confirms it."
+title: "An empirical bifurcation diagram for mountain pine beetle outbreaks along a temperature gradient"
+subtitle: "PROVISIONAL TITLE. Bifurcation framing restored 2026-08-18. Fixed once Seamus confirms it."
 date: today
 author:
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351
 abstract: >
-  Aerial forest health surveys are among the longest spatially explicit records of insect
-  outbreaks anywhere, and they are increasingly asked to answer questions about population
-  dynamics. We ask what such a record can actually support. British Columbia has mapped
-  mountain pine beetle (Dendroctonus ponderosae) damage every year since 1961, and from
-  1.17 million survey polygons we built annual damage series for each of eight forest
-  regions spanning 6.7 degrees Celsius in mean annual temperature. Three results follow,
-  and they are consistent with one another. First, the archive recovers the outbreak
-  cycle: the spectral peak falls at 32.5 years or longer in six regions and 21.7 years in
-  two, which matches a century of independent tree-ring reconstruction for this species,
-  from a record no previous study appears to have used to estimate a period at all.
-  Second, that is close to the limit of what the archive resolves. Sixty-five annual
-  observations offer only two distinct cycle lengths at the outbreak scale, so a
-  periodogram cannot place an outbreak period more finely than a decade. Third, an
-  independent estimator agrees by failing outright: a second-order autoregression, the
-  standard route to a regime label from a short ecological series, recovers an eight-year
-  cycle perfectly and detects nothing at all at 26 years or beyond, because a 65-year
-  record holds only two turns of a 30-year cycle and two turns cannot be told from a
-  trend. The consequence is that a pre-registered test of whether temperature orders
-  outbreak periodicity returns a null that we report as uninformative rather than as
-  evidence: the instrument could not have detected an ordering had one been present.
-  Questions about the period of a multi-decadal outbreak cycle require records measured in
-  centuries, which is why every published estimate for this species comes from tree rings
-  and not from surveys. What the survey archive does well is different, and this is the
-  first demonstration that it does it: it recovers the scale of the cycle, independently
-  and at annual resolution, across a whole province.
+  Simple population models pass from a stable point through a cascade of period doublings
+  into chaos as a control parameter rises, and the spacing of those doublings obeys a
+  universal constant, 4.669. Whether real populations traverse that route has never been
+  tested in the field along a natural control axis, because doing so requires a bifurcation
+  diagram: conspecific populations arrayed along a measured environmental gradient with the
+  dynamical regime read at each position. We attempt one. Mountain pine beetle
+  (Dendroctonus ponderosae) damage has been mapped every year across British Columbia since
+  1961, and from 1.17 million aerial survey polygons we built annual damage series for eight
+  forest regions spanning 6.7 degrees Celsius in mean annual temperature, then read each
+  region's dynamical regime and plotted it against that axis. Decision rules were fixed
+  before any outcome was computed and the pipeline was tested on synthetic data with known
+  truth. The diagram does not order by temperature: the rank correlation between outbreak
+  period and regional temperature carries the predicted negative sign but does not approach
+  significance, no region shows the doubled period the cascade requires, and the conditional
+  Feigenbaum objective is therefore not estimable, since a constant defined as the limiting
+  ratio of successive doubling intervals needs at least three thresholds and we locate none.
+  The more useful result is why, because it bounds the whole question rather than this
+  attempt at it. A cascade requires at least three distinguishable period levels standing in
+  ratios near two, and 65 annual observations supply exactly two levels at the outbreak
+  scale, 32.5 and 21.7 years, whose ratio is 1.5. An independent estimator that is not
+  bin-limited, a second-order autoregression, recovers an eight-year cycle perfectly and
+  detects no oscillation whatever at 24 years or beyond, because a 65-year record holds two
+  turns of a 30-year cycle and two turns cannot be distinguished from a trend. Detecting a
+  period-doubling cascade in this system therefore requires a record measured in centuries,
+  not decades, and we state the arithmetic that sets that threshold. One positive result
+  survives: the outbreak scale the archive recovers agrees with a century of independent
+  tree-ring reconstruction, from a record no previous study appears to have used to estimate
+  a period at all.
 keywords:
-  - aerial overview survey
-  - outbreak periodicity
+  - bifurcation diagram
+  - period doubling
+  - Feigenbaum constant
   - mountain pine beetle
-  - time series resolution
-  - British Columbia
+  - temperature gradient
 format:
   docx:
     prefer-html: true
@@ -153,7 +156,7 @@ The argument has a shape worth stating, because it determines what a useful new 
 
 What that argument has always lacked is a turnable dial. In the laboratory the dial exists, and the beetle work is the demonstration. Flour beetle cultures were held at six manipulated adult mortality rates and then at eight manipulated recruitment rates, and the predicted sequence of regimes, stable point to cycles to aperiodic fluctuation, appeared across the range [@Dennis_1997; @Costantino_1997]. The bifurcation diagram in that work is a model object with the treatments located on it, which is worth saying plainly: what was measured empirically was a **sequence of regimes across a control parameter**, and that is the structure a field study would have to reproduce. In the field nobody sets the parameter. The nearest substitute is a natural gradient: conspecific populations arrayed along an axis of some rate-controlling variable, with the regime read off at each position.
 
-Such gradients have been read before, and the microtine rodent literature read them most fully. Lyapunov exponents estimated for 34 field vole series came out negative in temperate populations and positive in 15 of 23 northern ones [@Turchin_1993], and a model predicting a stable-to-chaotic shift with latitude agreed with that analysis [@Turchin_1997]. On a single species, 90 populations of the grey-sided vole in Hokkaido were found to "vary clinally" from non-periodic to multi-annually periodic, driven by a cline in delayed density dependence [@Stenseth_1996], later mapped across 225 populations [@Bjornstad_1998]. For a forest insect, per-population density-dependence estimates have been extracted from a regional outbreak archive [@Liebhold_2006]. What has not been done is the combination: a dynamical regime plotted against a **measured environmental variable** for conspecific field populations. The closest recent work reconstructs dynamical regimes from population series by Gaussian process regression, but along a laboratory dilution-rate gradient [@Medeiros_2025]. This study set out to attempt the field version for a forest insect. What it found instead was the reason nobody has: the record long enough to array along a gradient is not long enough to measure the quantity being arrayed. That is the paper's subject.
+Such gradients have been read before, and the microtine rodent literature read them most fully. Lyapunov exponents estimated for 34 field vole series came out negative in temperate populations and positive in 15 of 23 northern ones [@Turchin_1993], and a model predicting a stable-to-chaotic shift with latitude agreed with that analysis [@Turchin_1997]. On a single species, 90 populations of the grey-sided vole in Hokkaido were found to "vary clinally" from non-periodic to multi-annually periodic, driven by a cline in delayed density dependence [@Stenseth_1996], later mapped across 225 populations [@Bjornstad_1998]. For a forest insect, per-population density-dependence estimates have been extracted from a regional outbreak archive [@Liebhold_2006]. What has not been done is the combination: a dynamical regime plotted against a **measured environmental variable** for conspecific field populations. The closest recent work reconstructs dynamical regimes from population series by Gaussian process regression, but along a laboratory dilution-rate gradient [@Medeiros_2025]. This paper attempts the field version for a forest insect.
 
 Bark beetle outbreaks suit the attempt for three reasons. First, outbreak dynamics have been treated as a nonlinear dynamical system since the classic qualitative analysis of the spruce budworm system [@Ludwig_1978], and the modelling tradition that followed reproduces observed outbreak records as regimes of low-dimensional models. Second, a beetle is an ectotherm, an animal running at the temperature around it, so temperature sets the pace of its generations. For the bark beetles of western North America that dependence is documented in detail: temperature governs generation timing and outbreak potential directly [@Bentz_2010], and the same dependence underlies the argument that warming can disrupt the mountain pine beetle's seasonal alignment as well as accelerate it [@Logan_2001]. Temperature is therefore the natural control dial, and a spatial temperature gradient the natural axis. Third, British Columbia holds an unusually long and spatially detailed outbreak record laid over a provincial temperature range wide enough to matter to a beetle's development.
 
@@ -161,11 +164,29 @@ Two bodies of work then predict opposite things along such a gradient, and the d
 
 The second body of work says the diagram should vary, but not in the textbook way. The two scenario models closest to real outbreak records both place those records off the period-doubling route. @Perevaryukha_2016 builds an outbreak as a step-by-step iteration of one generation into the next, governed not by a climbing cascade but by threshold states the population must cross, and notes that the behaviour "differs from the iterations of quadratic function in Feigenbaum's scenario". @Perevaryukha_2019, modelling sawtooth spruce budworm records in eastern Canada with delay equations, states that the chaotic dynamics obtained are "not related to 'strange attractors'" nor to "Feigenbaum's cascade for functional iterations"; the operative object is a Cantor repeller, a fractal set trajectories linger near and then leave, reached through a tangent bifurcation. In plain terms these models sit on the other classical road to complicated dynamics, intermittency: long quiet phases broken by sudden eruptions [@Pomeau_1980], rather than cycles that double. Both, however, are fit to no data.
 
-Those two disagreements generate the hypotheses directly, and each was fixed in writing before the outcome statistics were computed. H0, the null, is that the regime a region shows does not vary systematically with its temperature, so the diagram is flat; this is what the synchrony literature predicts. H1 is that regimes are ordered by temperature, in the declared direction of the peak period shortening as temperature rises. That direction comes from the voltinism argument, that warmth shortens generation time and quickens outbreak turnover [@Bentz_2010], and it is a genuine commitment rather than a restatement of consensus because the seasonal-alignment argument cuts the other way [@Logan_2001]. H2 asks which road any change travels, period doubling as against the tangent-bifurcation intermittency of @Perevaryukha_2016 and @Perevaryukha_2019, and the classifier is built so that it can distinguish them. H3 is conditional on H2: only if three or more successive doubling thresholds can be located on the temperature axis is the ratio of successive intervals computed and compared with the Feigenbaum constant; if not, that is reported as a scope fact and no constant is estimated. The condition is stated in advance so that a non-result is a bound on the record rather than a disappointment.
+**Hypotheses.** Fixed in writing before the outcome statistics were computed, and each one maps to an objective above.
+
+**H0**, the null, is that the dynamical regime a region shows does not vary systematically with its temperature, so the bifurcation diagram is flat. This is what the synchrony literature predicts.
+
+**H1** is that regimes are ordered by temperature, in the declared direction of the outbreak period shortening as temperature rises. The direction comes from the voltinism argument, that warmth shortens generation time and quickens outbreak turnover [@Bentz_2010], and it is a genuine commitment rather than a restatement of consensus, because the seasonal-alignment argument cuts the other way [@Logan_2001].
+
+**H2** asks which route any change travels: period doubling, identified by a significant pair of peaks in a period ratio near two, against the tangent-bifurcation intermittency of @Perevaryukha_2016 and @Perevaryukha_2019, identified by bursts over quiescence. The classifier is built so that it can distinguish them, and its ability to do so is tested on synthetic series before any real series is read.
+
+**H3** is conditional on H2 and is the Feigenbaum objective. If and only if three or more successive doubling thresholds can be located on the temperature axis, the ratio of successive intervals between them is computed and compared with the constant 4.669 [@Feigenbaum_1978]. If the condition is not met, that is reported as a scope fact and no constant is estimated. The condition is registered in advance precisely because a constant is a search target and never a promised result.
+
+A flat diagram is a publishable null and is reported as one.
 
 The quantity followed is spread: for each region and year, how much forest showed damage and how much was newly attacked, from the survey archive. The year-over-year structure of these series is the field counterpart of the generation-to-generation iterations the models formalise, and the control axis is each region's long-term mean temperature. A flat diagram is a publishable null and is reported as one. An exploratory satellite tier, sub-monthly Sentinel series over the 2015 to 2026 window, is reserved for follow-on validation and contributes no confirmatory verdict here.
 
-The hypothesis test was executed as registered and its verdict stands, but it is not what this paper is mainly about, and saying so plainly is the honest ordering. Running the test required deciding what an outbreak period is in a 65-year record, and answering that question turned out to be harder, more interesting and more useful than the gradient question it was meant to serve. Three results follow from it. The archive recovers the outbreak cycle, and the value it recovers agrees with an independent record built from tree rings, which is a validation of this data source that has not been published before. The periodogram that recovers it can place that cycle no more finely than two alternatives across the whole outbreak scale. And a second, quite different estimator, the one the gradient literature actually uses, cannot recover the cycle at all from a record this short. The three are consistent, they bound what any study of this kind can claim from an archive of this length, and they are reported here in that order, with the gradient test read in their light rather than ahead of them.
+**Purpose and objectives.** The purpose is to test whether bark beetle outbreak dynamics traverse the period-doubling route to chaos along a natural temperature gradient, and to establish what the field record can and cannot say about that route. Four objectives follow, in the order the Results report them.
+
+The first is to construct the empirical bifurcation diagram itself: a dynamical regime read from each region's damage series and plotted against that region's mean annual temperature. This object has been built from laboratory data and from models, and to our knowledge not from a field gradient for a forest insect.
+
+The second is to test whether the diagram is ordered by temperature, which is the question of whether a control parameter operates in the field as it does on a dial.
+
+The third is to discriminate the route where regimes do differ, period doubling against the tangent-bifurcation intermittency the scenario models predict, using criteria able to separate them.
+
+The fourth is conditional on the third and is the Feigenbaum objective: if three or more successive doubling thresholds are locatable on the temperature axis, the ratio of successive intervals between them is computed and compared with 4.669. The condition is stated in advance so that failing it is a measured property of the record rather than a disappointment, and where it fails we quantify what a record would need in order to meet it. That quantification is a result about the question, not a substitute for it.
 
 # Materials and methods
 
@@ -336,9 +357,9 @@ if (is.null(series_summ)) {
 fmt_tbl(series_summ)
 ```
 
-## Outbreak scale
+## Bifurcation diagram
 
-**The archive recovers the outbreak cycle, and the value it recovers agrees with an independent record.** The peak period per region is reported in @tbl-regimes. Six of the eight regions place their spectral peak at 32.5 years, which is the longest period this record resolves, so for those regions the estimate is a lower bound and the true period may be longer; the remaining two, Cariboo and West Coast, peak one Fourier bin below at 21.7 years.
+**The diagram is built, and the regime it reads agrees with an independent record.** The peak period per region is reported in @tbl-regimes. Six of the eight regions place their spectral peak at 32.5 years, which is the longest period this record resolves, so for those regions the estimate is a lower bound and the true period may be longer; the remaining two, Cariboo and West Coast, peak one Fourier bin below at 21.7 years.
 
 Those values sit inside the range established for this species by dendrochronology, which is an entirely separate measurement made from a different material over a far longer window (@tbl-published). @Taylor_2006 report "an outbreak periodicity of about 40 years" on the Chilcotin Plateau, with releases that "recurred every 42 years (Range 28-53)" across fifteen tree-ring chronologies. @Alfaro_2010, from 85 stands across British Columbia and Alberta, estimate "a return-interval of beetle outbreaks of 30 to 40 years". Comparable British Columbia defoliator reconstructions give a mean return interval of 30 years and a wavelet quasi-period averaging 32 years over 435 years [@Axelson_2015], and a Quebec spruce budworm periodogram analysis gives 29 to 34 years for the twentieth century [@Jardon_2003].
 
@@ -369,9 +390,9 @@ fmt_tbl(data.frame(
   check.names = FALSE))
 ```
 
-## Resolution ceiling
+## Diagram resolution
 
-**The archive places that cycle no more finely than two alternatives.** At 65 annual observations the record's own Fourier periods above 20 years are 32.5 and 21.67, and the next is 16.25. The empirical bifurcation diagram, peak period against regional temperature, is @fig-bifurcation, and the horizontal lines on it are not a stylistic choice but the only two values the estimator can return at this scale. An outbreak period of 30 years and one of 40 are indistinguishable here; both would report as "32.5 or longer".
+**The diagram can take only two values, which bounds every hypothesis it carries.** At 65 annual observations the record's own Fourier periods above 20 years are 32.5 and 21.67, and the next is 16.25. The empirical bifurcation diagram, peak period against regional temperature, is @fig-bifurcation, and the horizontal lines on it are not a stylistic choice but the only two values the estimator can return at this scale. An outbreak period of 30 years and one of 40 are indistinguishable here; both would report as "32.5 or longer".
 
 The consequence for the gradient question is severe and is stated before that test is reported rather than after it. An outcome that can take two values cannot express a gradient. A true ordering of, say, 26 years in the warmest region rising to 34 in the coldest would print as the same near-flat picture the record actually shows. The diagram is not flat, but its departure from flatness carries almost no information.
 
@@ -449,9 +470,9 @@ if (!is.null(regime_cls) && is.numeric(regime_cls$`Peak period`)) {
 }
 ```
 
-## Independent estimator
+## Cascade detectability
 
-**A second estimator agrees with the first by failing outright, which shows the ceiling belongs to the record and not to the periodogram.** The second-order autoregression described in the Methods is not bin-limited: its period is continuous. If the two-value ceiling were an artefact of spectral binning, this estimator would escape it.
+**A second and independent estimator shows the ceiling belongs to the record rather than to the periodogram, and fixes what a cascade would require.** The second-order autoregression described in the Methods is not bin-limited: its period is continuous. If the two-value ceiling were an artefact of spectral binning, this estimator would escape it.
 
 It does not. Run on synthetic series under conditions far more generous than the real data, a clean sinusoid plus Gaussian noise with no zero inflation, no log transform, no detrending and no survey error, it recovers an eight-year cycle in 100 percent of replicates and detects **no oscillation at all** at 24, 32.5 or 40 years (@tbl-resolution). At 16 years it already fails. The failure is not noise sensitivity: it is complete at a signal-to-noise ratio of three, where the oscillation is three times the size of the noise.
 
@@ -477,7 +498,7 @@ if (is.null(res_lim)) {
 fmt_tbl(res_lim)
 ```
 
-## Gradient test
+## Hypothesis tests
 
 The confirmatory verdicts are reported in @tbl-tests. They are read in the light of the three preceding sections, which bound what any of them can mean. H1 reads `r val(hyp_tests, "hypothesis", "H1", "estimate")` against temperature, a moderate negative rank correlation in the declared direction, with a permutation p of `r val(hyp_tests, "hypothesis", "H1", "p", 3)`; the verdict is `r val(hyp_tests, "hypothesis", "H1", "verdict")`. The correlation carries the declared sign, so the direction of the voltinism argument is not contradicted, but at eight regions and two resolvable period values the test cannot separate a weak ordering from none, and the result is reported as a null rather than as weak support. H2's count of period-doubled against intermittent regions is `r val(hyp_tests, "hypothesis", "H2", "estimate")`, which under the pre-stated count rule gives the verdict `r val(hyp_tests, "hypothesis", "H2", "verdict")`; its exact binomial p is `r val(hyp_tests, "hypothesis", "H2", "p", 4)`, and the smallest p the test could have returned on this many informative regions is the same value, since the split is unanimous (`r val(hyp_tests, "hypothesis", "H2", "condition")`). H2 could therefore not have reached conventional significance whatever the data, and its result is read as a direction with a count behind it rather than as a test that was passed or failed. The H3 condition, three or more successive doubling thresholds on the temperature axis, reads `r val(hyp_tests, "hypothesis", "H3", "condition")`, and accordingly `r val(hyp_tests, "hypothesis", "H3", "verdict")`. No region was classified period-doubled, so no threshold exists to space, and the Feigenbaum comparison is out of reach of this record rather than merely unattempted.
 
@@ -543,7 +564,7 @@ Eight regions give the H1 test power only against strong ordering. Temperature c
 
 ## Conclusion
 
-Six decades of aerial survey recover the mountain pine beetle outbreak cycle, at 32.5 years or longer in six of eight British Columbia regions and 21.7 years in two, and that agrees with a century of dendrochronology built from different material by different means. The same record cannot place the cycle more finely than a decade, and a second estimator from a different family cannot place it at all, because 65 years holds two turns of a 30-year cycle and two turns cannot be distinguished from a trend. A pre-registered test of whether temperature orders that periodicity accordingly returns a null we report as uninformative, since the instrument could not have detected an ordering had one been present. The practical conclusion is that questions about the length of a multi-decadal outbreak cycle belong to records measured in centuries, which is where every published estimate for this species comes from, and that the value of a survey archive lies elsewhere: it recovers the scale of the cycle independently, annually and across a whole province, and it is the right instrument for asking where an outbreak went rather than how often it returns.
+We set out to build an empirical bifurcation diagram for a forest insect along a natural temperature gradient, and to estimate the Feigenbaum constant if the record disclosed a period-doubling cascade. The diagram is built and it is not ordered by temperature: the rank correlation carries the predicted sign without approaching significance, no region shows a doubled period, and the conditional Feigenbaum objective is accordingly not estimable. What the attempt establishes beyond its own null is the threshold any such attempt must clear. A cascade needs at least three distinguishable period levels in ratios near two; a 65-year annual record supplies two levels at a ratio of 1.5, and an estimator that is not bin-limited detects no oscillation at the outbreak scale at all, because two turns of a cycle cannot be told from a trend. Detecting period doubling in this system therefore requires records measured in centuries, which is where every published outbreak period for this species comes from, and no increase in spatial detail substitutes for it, since subdividing space multiplies series without lengthening any of them. The one positive result is that the outbreak scale this archive recovers agrees with a century of independent dendrochronology, which establishes the record as a usable dynamical instrument at the scale it can reach.
 
 # Data availability
 
